@@ -5530,10 +5530,6 @@ button.icon-link {
 
 
 
-.quiz-section .hidden,
-[hidden] {
-
-
 .quiz-section [hidden] {
 
   display: none !important;
@@ -7349,5 +7345,4 @@ button.icon-link {
 
   }
 
-}
 }
