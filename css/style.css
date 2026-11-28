@@ -1,5 +1,3 @@
-<<<<<<< Updated upstream
-=======
 /* ==========================================================================
    Zaverat — Handmade Jewellery Store
    Shared Stylesheet (CSS Variables, Typography, Layout, Header, Footer)
@@ -16494,7 +16492,6 @@ main {
 .wishlist-grid .stock-badge.in-stock,
 .recently-viewed-grid .stock-badge.in-stock {
   background-color: #e6f2ea;
->>>>>>> Stashed changes
   color: var(--color-success);
 }
 
@@ -20117,8 +20114,6 @@ main {
   padding: 16px;
   z-index: 9999;
 }
-<<<<<<< Updated upstream
-=======
 
 .checkout-modal-backdrop.hidden {
   display: none !important;
@@ -33000,21 +32995,25 @@ main {
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 }
+
 .checkout-summary .summary-item img {
   width: 48px;
   height: 48px;
   object-fit: cover;
   border-radius: var(--radius-sm);
 }
+
 .checkout-summary .price-breakdown p {
   display: flex;
   justify-content: space-between;
   margin: 0.25rem 0;
 }
+
 .checkout-summary .price-breakdown .total {
   font-weight: 700;
   font-size: 1.1rem;
 }
+
 .checkout-summary .place-order-btn {
   width: 100%;
   margin-top: 1rem;
@@ -33027,20 +33026,32 @@ main {
   border-radius: var(--radius-sm);
   cursor: pointer;
 }
+
 .checkout-summary .trust-badges {
   margin-top: 1rem;
   font-size: 0.85rem;
   color: var(--color-text-muted);
 }
-.hidden { display: none; }
 
+.hidden {
+  display: none;
+}
+
+/* Cart Fade Slide Animation */
 @keyframes cartFadeSlide {
   from {
     opacity: 0;
     transform: translateY(-4px);
   }
 
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ===== CHECKOUT MODAL STYLES ===== */
+
 .checkout-modal-backdrop {
   position: fixed;
   inset: 0;
@@ -33067,6 +33078,7 @@ main {
   padding: 28px;
   box-shadow: 0 18px 40px rgba(43, 33, 27, 0.25);
 }
+
 
 .checkout-modal-summary {
   background: #F7F3EB;
@@ -33375,7 +33387,7 @@ main {
   color: var(--color-text-muted);
 }
 .hidden { display: none; }
-}
+
 
 /* ===== CHECKOUT MODAL STYLES ===== */
 .checkout-modal-backdrop {
@@ -58910,4 +58922,3 @@ button.icon-link {
   margin: 0.25rem 0;
   font-size: 0.85rem;
 }
->>>>>>> Stashed changes
