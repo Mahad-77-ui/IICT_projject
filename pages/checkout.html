@@ -181,14 +181,17 @@
               </div>
             </form>
 
-            <div id="order-receipt" class="hidden">
-              <h2>Order Confirmation</h2>
+            <div id="order-receipt" class="hidden" hidden>
+              <h2>Order Confirmed</h2>
               <p>Thank you for your purchase! Your order number is <strong id="order-number"></strong>.</p>
-              <button type="button" onclick="window.print()" class="btn">Print Receipt</button>
-              <a href="../index.html" class="btn primary">Continue Shopping</a>
+              <div id="receipt-details" class="receipt-details"></div>
+              <div class="receipt-actions">
+                <button type="button" onclick="window.print()" class="btn">Print Receipt</button>
+                <a href="../index.html" class="btn primary">Continue Shopping</a>
+              </div>
             </div>
 
-            <div id="empty-cart" class="hidden">
+            <div id="empty-cart" class="hidden" hidden>
               <p>Your cart is empty.</p>
               <a href="../pages/shop.html" class="btn">Continue Shopping</a>
             </div>
@@ -226,7 +229,7 @@
   </main>
 
   <!-- Order Confirmation Pop-Up Modal -->
-  <div id="order-confirm-modal" class="checkout-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="order-confirm-modal" class="checkout-modal-backdrop hidden" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="checkout-modal-card">
       <h3 id="modal-title">Confirm Your Zaverat Order</h3>
       <p>Please review your final order details before placing your order:</p>
@@ -345,14 +348,49 @@
     const toggle = (el, show) => {
       if (!el) return;
       el.classList.toggle('hidden', !show);
+      if (show) {
+        el.removeAttribute('hidden');
+      } else {
+        el.setAttribute('hidden', '');
+      }
     };
+
+    const modal = document.getElementById('order-confirm-modal');
+    const openModal = () => {
+      if (!modal) return;
+      toggle(modal, true);
+      document.body.style.overflow = 'hidden';
+    };
+    const closeModal = () => {
+      if (!modal) return;
+      toggle(modal, false);
+      document.body.style.overflow = '';
+    };
+
+    // Ensure modal and receipt are strictly hidden on page load
+    toggle(modal, false);
+    toggle(receipt, false);
+
+    // Modal dismiss controls: Cancel button, backdrop click, Escape key
+    const modalCancelBtn = document.getElementById('modal-cancel');
+    if (modalCancelBtn) modalCancelBtn.addEventListener('click', closeModal);
+    if (modal) {
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeModal();
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden') && !modal.hasAttribute('hidden')) {
+        closeModal();
+      }
+    });
 
     if (cart.length === 0) {
       if (formContainer) formContainer.style.display = 'none';
-      if (emptyMsg) emptyMsg.classList.remove('hidden');
+      toggle(emptyMsg, true);
     } else {
       if (formContainer) formContainer.style.display = '';
-      if (emptyMsg) emptyMsg.classList.add('hidden');
+      toggle(emptyMsg, false);
     }
 
     const renderCart = () => {
@@ -422,12 +460,11 @@
     if (applyPromoBtn) applyPromoBtn.addEventListener('click', applyPromo);
 
     const showError = (el, msg) => {
+      if (!el || !el.parentElement) return;
       let err = el.parentElement.querySelector('.error-msg');
       if (!err) {
         err = document.createElement('div');
         err.className = 'error-msg';
-        err.style.color = 'red';
-        err.style.fontSize = '0.85rem';
         el.parentElement.appendChild(err);
       }
       err.textContent = msg;
@@ -435,6 +472,7 @@
     };
 
     const clearError = el => {
+      if (!el || !el.parentElement) return;
       const err = el.parentElement.querySelector('.error-msg');
       if (err) err.remove();
       el.classList.remove('invalid');
@@ -445,35 +483,81 @@
       const required = ['fullName', 'email', 'phone', 'address', 'city', 'postal'];
       required.forEach(id => {
         const el = document.getElementById(id);
+        if (!el) return;
         clearError(el);
-        if (!el.value.trim()) { showError(el, 'Required'); ok = false; }
+        if (!el.value.trim()) {
+          showError(el, 'This field is required');
+          ok = false;
+        }
       });
+
       const email = document.getElementById('email');
-      if (email.value && !/^\S+@\S+\.\S+$/.test(email.value)) { showError(email, 'Invalid email'); ok = false; }
+      if (email && email.value.trim() && !/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+        showError(email, 'Please enter a valid email address');
+        ok = false;
+      }
+
       const phone = document.getElementById('phone');
-      if (phone.value && !/^(\+?92|0)3[0-9]{9}$/.test(phone.value.replace(/[\s-]/g, ''))) { showError(phone, 'Invalid PK phone'); ok = false; }
-      const payment = document.querySelector('input[name="payment"]:checked').value;
+      if (phone && phone.value.trim()) {
+        const cleanedPhone = phone.value.replace(/[\s\-()]/g, '');
+        if (!/^(\+?92|0)3[0-9]{9}$/.test(cleanedPhone)) {
+          showError(phone, 'Enter a valid Pakistani phone number (e.g. 03001234567 or +923001234567)');
+          ok = false;
+        }
+      }
+
+      const paymentEl = document.querySelector('input[name="payment"]:checked');
+      const payment = paymentEl ? paymentEl.value : 'cod';
       if (payment === 'card') {
-        ['cardNumber', 'expiry', 'cvv'].forEach(id => {
+        const cardFields = ['cardNumber', 'cardName', 'expiry', 'cvv'];
+        cardFields.forEach(id => {
           const el = document.getElementById(id);
+          if (!el) return;
           clearError(el);
-          if (!el.value.trim()) { showError(el, 'Required'); ok = false; }
+          if (!el.value.trim()) {
+            showError(el, 'This field is required');
+            ok = false;
+          }
         });
         const card = document.getElementById('cardNumber');
-        if (card.value && !/^\d{4}\s?\d{4}\s?\d{4}\s?\d{4}$/.test(card.value)) { showError(card, 'Invalid card'); ok = false; }
+        if (card && card.value.trim() && !/^\d{4}\s?\d{4}\s?\d{4}\s?\d{4}$/.test(card.value.trim())) {
+          showError(card, 'Enter a valid 16-digit card number');
+          ok = false;
+        }
         const exp = document.getElementById('expiry');
-        if (exp.value && !/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp.value)) { showError(exp, 'Invalid expiry'); ok = false; }
+        if (exp && exp.value.trim() && !/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp.value.trim())) {
+          showError(exp, 'Enter valid expiry (MM/YY)');
+          ok = false;
+        }
         const cvv = document.getElementById('cvv');
-        if (cvv.value && !/^\d{3}$/.test(cvv.value)) { showError(cvv, 'Invalid CVV'); ok = false; }
+        if (cvv && cvv.value.trim() && !/^\d{3,4}$/.test(cvv.value.trim())) {
+          showError(cvv, 'Enter valid 3- or 4-digit CVV');
+          ok = false;
+        }
       } else if (payment === 'jazzcash') {
         const jazz = document.getElementById('jazzNumber');
-        clearError(jazz);
-        if (!jazz.value.trim()) { showError(jazz, 'Required'); ok = false; }
+        if (jazz) {
+          clearError(jazz);
+          if (!jazz.value.trim()) {
+            showError(jazz, 'This field is required');
+            ok = false;
+          } else {
+            const cleanedJazz = jazz.value.replace(/[\s\-()]/g, '');
+            if (!/^(\+?92|0)3[0-9]{9}$/.test(cleanedJazz)) {
+              showError(jazz, 'Enter a valid Pakistani mobile number');
+              ok = false;
+            }
+          }
+        }
       } else if (payment === 'ibft') {
         ['bankAccount', 'reference'].forEach(id => {
           const el = document.getElementById(id);
+          if (!el) return;
           clearError(el);
-          if (!el.value.trim()) { showError(el, 'Required'); ok = false; }
+          if (!el.value.trim()) {
+            showError(el, 'This field is required');
+            ok = false;
+          }
         });
       }
       return ok;
@@ -488,91 +572,105 @@
 
     // Open confirmation modal on Place Order click
     const placeOrderBtn = document.getElementById('place-order-btn');
-    placeOrderBtn.addEventListener('click', e => {
-      e.preventDefault();
-      form.querySelectorAll('.error-msg').forEach(el => el.remove());
-      if (!validateForm()) {
-        const firstError = form.querySelector('.invalid');
-        if (firstError) {
-          firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          firstError.focus();
+    if (placeOrderBtn) {
+      placeOrderBtn.addEventListener('click', e => {
+        e.preventDefault();
+        if (form) form.querySelectorAll('.error-msg').forEach(el => el.remove());
+        if (!validateForm()) {
+          const firstError = form ? form.querySelector('.invalid') : null;
+          if (firstError) {
+            firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstError.focus();
+          }
+          return;
         }
-        return;
-      }
 
-      const paymentVal = document.querySelector('input[name="payment"]:checked').value;
-      const totals = calculateTotals();
-      document.getElementById('modal-name').textContent = document.getElementById('fullName').value.trim();
-      document.getElementById('modal-city').textContent = document.getElementById('city').value.trim();
-      document.getElementById('modal-payment').textContent = paymentLabels[paymentVal] || paymentVal;
-      document.getElementById('modal-total').textContent = formatPKR(totals.total);
-      document.getElementById('order-confirm-modal').classList.remove('hidden');
-    });
-
-    // Cancel modal
-    document.getElementById('modal-cancel').addEventListener('click', () => {
-      document.getElementById('order-confirm-modal').classList.add('hidden');
-        // Close modal when clicking outside the card (backdrop)
-        document.getElementById('order-confirm-modal').addEventListener('click', e => {
-          if (e.target === e.currentTarget) {
-            e.currentTarget.classList.add('hidden');
-          }
-        });
-        // Close modal on Escape key press
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape' && !document.getElementById('order-confirm-modal').classList.contains('hidden')) {
-            document.getElementById('order-confirm-modal').classList.add('hidden');
-          }
-        });
-    });
+        const paymentVal = document.querySelector('input[name="payment"]:checked').value;
+        const totals = calculateTotals();
+        document.getElementById('modal-name').textContent = document.getElementById('fullName').value.trim();
+        document.getElementById('modal-city').textContent = document.getElementById('city').value.trim();
+        document.getElementById('modal-payment').textContent = paymentLabels[paymentVal] || paymentVal;
+        document.getElementById('modal-total').textContent = formatPKR(totals.total);
+        openModal();
+      });
+    }
 
     // Finalize order on Confirm Order click
-    document.getElementById('modal-confirm').addEventListener('click', () => {
-      const totals = calculateTotals();
-      const order = {
-        tracking: `ZVR-2026-${Math.random().toString(36).substring(2, 6).toUpperCase()}`,
-        items: cart,
-        shippingInfo: {
-          fullName: document.getElementById('fullName').value.trim(),
-          email: document.getElementById('email').value.trim(),
-          phone: document.getElementById('phone').value.trim(),
-          address: document.getElementById('address').value.trim(),
-          apartment: document.getElementById('apartment')?.value.trim() || '',
-          city: document.getElementById('city').value.trim(),
-          postal: document.getElementById('postal').value.trim(),
-          instructions: document.getElementById('instructions')?.value.trim() || '',
-          delivery: document.querySelector('input[name="delivery"]:checked').value,
-          giftNote: giftNoteEl?.value.trim() || ''
-        },
-        paymentMethod: document.querySelector('input[name="payment"]:checked').value,
-        totals,
-        placedAt: new Date().toISOString()
-      };
+    const modalConfirmBtn = document.getElementById('modal-confirm');
+    if (modalConfirmBtn) {
+      modalConfirmBtn.addEventListener('click', () => {
+        closeModal();
+        const totals = calculateTotals();
+        const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+        const trackingCode = `ZVR-2026-${randomSuffix}`;
+        const fullName = document.getElementById('fullName').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const address = document.getElementById('address').value.trim();
+        const apartment = document.getElementById('apartment')?.value.trim() || '';
+        const city = document.getElementById('city').value.trim();
+        const postal = document.getElementById('postal').value.trim();
+        const instructions = document.getElementById('instructions')?.value.trim() || '';
+        const deliveryVal = document.querySelector('input[name="delivery"]:checked').value;
+        const paymentVal = document.querySelector('input[name="payment"]:checked').value;
+        const paymentText = paymentLabels[paymentVal] || paymentVal;
+        const deliveryText = deliveryVal === 'express' ? 'Express Insured Delivery (1–2 Business Days)' : 'Standard Insured Courier (3–5 Business Days)';
 
-      ZaveratStorage.saveCart([]);
-      window.localStorage.setItem('zaverat_last_order', JSON.stringify(order));
+        const order = {
+          tracking: trackingCode,
+          items: cart,
+          shippingInfo: {
+            fullName,
+            email,
+            phone,
+            address,
+            apartment,
+            city,
+            postal,
+            instructions,
+            delivery: deliveryVal,
+            giftNote: giftNoteEl?.value.trim() || ''
+          },
+          paymentMethod: paymentVal,
+          totals,
+          placedAt: new Date().toISOString()
+        };
 
-      const cartBadge = document.getElementById('cart-count');
-      if (cartBadge) cartBadge.textContent = '0';
+        // Clear cart in shared storage & reset navbar badge
+        ZaveratStorage.saveCart([]);
+        window.localStorage.setItem('zaverat_last_order', JSON.stringify(order));
 
-      document.getElementById('order-confirm-modal').classList.add('hidden');
-        // Close modal when clicking outside the card (backdrop)
-        document.getElementById('order-confirm-modal').addEventListener('click', e => {
-          if (e.target === e.currentTarget) {
-            e.currentTarget.classList.add('hidden');
-          }
+        const cartBadge = document.getElementById('cart-count');
+        if (cartBadge) cartBadge.textContent = '0';
+        document.querySelectorAll('.badge-count#cart-count, [data-cart-count]').forEach(b => {
+          b.textContent = '0';
         });
-        // Close modal on Escape key press
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape' && !document.getElementById('order-confirm-modal').classList.contains('hidden')) {
-            document.getElementById('order-confirm-modal').classList.add('hidden');
-          }
-        });
-      form.classList.add('hidden');
-      if (summaryColumn) summaryColumn.classList.add('hidden');
-      receipt.classList.remove('hidden');
-      document.getElementById('order-number').textContent = `#${order.tracking}`;
-    });
+
+        // Hide checkout form and sticky summary
+        if (form) toggle(form, false);
+        if (summaryColumn) toggle(summaryColumn, false);
+
+        // Populate Order Receipt with customer & order details
+        document.getElementById('order-number').textContent = `#${trackingCode}`;
+        const receiptDetails = document.getElementById('receipt-details');
+        if (receiptDetails) {
+          receiptDetails.innerHTML = `
+            <p><strong>Recipient:</strong> <span>${fullName}</span></p>
+            <p><strong>Email:</strong> <span>${email}</span></p>
+            <p><strong>Phone:</strong> <span>${phone}</span></p>
+            <p><strong>Delivery Address:</strong> <span>${address}${apartment ? ', ' + apartment : ''}, ${city} (${postal})</span></p>
+            <p><strong>Shipping Method:</strong> <span>${deliveryText}</span></p>
+            <p><strong>Payment Method:</strong> <span>${paymentText}</span></p>
+            <p><strong>Order Items:</strong> <span>${cart.map(c => `${c.name} × ${c.quantity}`).join(', ')}</span></p>
+            <p style="border-top: 1px dashed var(--color-border); padding-top: 0.6rem; margin-top: 0.6rem; font-weight: 700;"><strong>Total Paid / Due:</strong> <strong style="color: var(--color-primary-dark);">PKR ${formatPKR(totals.total)}</strong></p>
+          `;
+        }
+
+        // Reveal order confirmation receipt
+        toggle(receipt, true);
+        receipt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
   })();
   </script>
 </body>

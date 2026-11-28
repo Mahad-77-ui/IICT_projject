@@ -4076,6 +4076,10 @@ main {
 
 
 
+.hidden,
+
+
+
 [hidden] {
 
   display: none !important;
@@ -5524,6 +5528,10 @@ button.icon-link {
 
    ========================================================================== */
 
+
+
+.quiz-section .hidden,
+[hidden] {
 
 
 .quiz-section [hidden] {
@@ -7090,6 +7098,10 @@ button.icon-link {
 
 }
 
+.checkout-modal-backdrop.hidden,
+.checkout-modal-backdrop[hidden] {
+  display: none !important;
+}
 
 
 .checkout-modal-card {
@@ -7171,6 +7183,17 @@ button.icon-link {
 
 
 /* Order Receipt & Empty State */
+#order-receipt,
+#empty-cart {
+  display: block;
+}
+
+#order-receipt.hidden,
+#order-receipt[hidden],
+#empty-cart.hidden,
+#empty-cart[hidden] {
+  display: none !important;
+}
 
 #order-receipt {
 
@@ -7218,6 +7241,30 @@ button.icon-link {
 
 }
 
+.receipt-details {
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+  margin: 1.5rem auto;
+  max-width: 520px;
+  text-align: left;
+}
+
+.receipt-details p {
+  margin: 0.45rem 0;
+  font-size: 0.92rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.receipt-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
 
 
 #empty-cart {
@@ -7302,4 +7349,5 @@ button.icon-link {
 
   }
 
+}
 }
