@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <radialGradient id="smBg" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#3D1E22"/>
+      <stop offset="60%" stop-color="#220F12"/>
+      <stop offset="100%" stop-color="#100507"/>
+    </radialGradient>
+    <radialGradient id="smAura" cx="50%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#F5E4B7" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#C29963" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="smGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2D6"/>
+      <stop offset="45%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#734415"/>
+    </linearGradient>
+    <linearGradient id="smSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D6A780"/>
+      <stop offset="50%" stop-color="#B07853"/>
+      <stop offset="100%" stop-color="#7B4B2E"/>
+    </linearGradient>
+    <linearGradient id="smAttire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#674228"/>
+      <stop offset="60%" stop-color="#4B2C16"/>
+      <stop offset="100%" stop-color="#241105"/>
+    </linearGradient>
+    <radialGradient id="emeraldStone" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#4EED9B"/>
+      <stop offset="40%" stop-color="#139655"/>
+      <stop offset="100%" stop-color="#022814"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="750" fill="url(#smBg)"/>
+  <rect width="600" height="750" fill="url(#smAura)"/>
+
+  <!-- Arch Frame -->
+  <path d="M50 710 L50 250 C50 110 300 60 300 60 C300 60 550 110 550 250 L550 710 Z" fill="none" stroke="#C29963" stroke-width="1.2" opacity="0.4"/>
+  <path d="M65 710 L65 260 C65 130 300 85 300 85 C300 85 535 130 535 260 L535 710 Z" fill="none" stroke="#C29963" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- Studio Gem Bench in Background -->
+  <path d="M0 580 L600 580 L600 750 L0 750 Z" fill="#180A0D"/>
+  <line x1="0" y1="580" x2="600" y2="580" stroke="#C29963" stroke-width="1" opacity="0.3"/>
+
+  <!-- Portrait: Sara Malik — Gemstone Setting Specialist -->
+  <!-- Shoulders & Luxury Burgundy Raw Silk Attire -->
+  <path d="M110 750 L160 515 C180 465 240 445 300 445 C360 445 420 465 440 515 L490 750 Z" fill="url(#smAttire)" stroke="#5E3A24" stroke-width="1.5"/>
+
+  <!-- Fine Embroidered Gold Dupatta over Shoulder -->
+  <path d="M160 515 C200 490 240 560 220 750 L130 750 Z" fill="#5E3A24" stroke="url(#smGold)" stroke-width="1"/>
+
+  <!-- Neck -->
+  <rect x="270" y="375" width="60" height="90" fill="url(#smSkin)" rx="8"/>
+  <!-- Kundan Gemstone Choker -->
+  <path d="M268 420 Q300 440 332 420" fill="none" stroke="url(#smGold)" stroke-width="4"/>
+  <circle cx="300" cy="435" r="5" fill="url(#emeraldStone)"/>
+
+  <!-- Head & Facial Contours -->
+  <path d="M220 275 C220 175 380 175 380 275 C380 365 340 400 300 400 C260 400 220 365 220 275 Z" fill="url(#smSkin)"/>
+
+  <!-- Hair / Chignon Elegantly Pinned -->
+  <path d="M205 260 C205 140 260 110 300 110 C340 110 395 140 395 260 C395 315 385 330 385 330 C385 250 360 170 300 170 C240 170 215 250 215 330 C215 330 205 315 205 260 Z" fill="#180C0E"/>
+  <!-- Gold Hair Ornament / Pin (Jhummar / Hair comb) -->
+  <circle cx="230" cy="190" r="8" fill="url(#smGold)"/>
+  <line x1="225" y1="195" x2="215" y2="215" stroke="url(#smGold)" stroke-width="1.5"/>
+
+  <!-- Brows & Eyes -->
+  <path d="M250 250 Q270 242 285 250" fill="none" stroke="#220F12" stroke-width="2" stroke-linecap="round"/>
+  <path d="M315 250 Q330 242 350 250" fill="none" stroke="#220F12" stroke-width="2" stroke-linecap="round"/>
+
+  <ellipse cx="268" cy="264" rx="10" ry="5.2" fill="#FFF"/>
+  <circle cx="268" cy="264" r="4.2" fill="#220F12"/>
+  <circle cx="267" cy="262" r="1.3" fill="#FFF"/>
+
+  <ellipse cx="332" cy="264" rx="10" ry="5.2" fill="#FFF"/>
+  <circle cx="332" cy="264" r="4.2" fill="#220F12"/>
+  <circle cx="331" cy="262" r="1.3" fill="#FFF"/>
+
+  <!-- Nose -->
+  <path d="M298 262 L296 300 Q302 306 308 300" fill="none" stroke="#874D32" stroke-width="1.8"/>
+
+  <!-- Lips -->
+  <path d="M285 335 Q300 341 315 335" fill="none" stroke="#A84C42" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M288 335 Q300 348 312 335" fill="none" stroke="#8E3C34" stroke-width="2"/>
+
+  <!-- Earrings: Emerald Drop Studs -->
+  <g transform="translate(216, 305)">
+    <circle cx="0" cy="0" r="4" fill="url(#smGold)"/>
+    <circle cx="0" cy="14" r="5" fill="url(#emeraldStone)"/>
+  </g>
+  <g transform="translate(384, 305)">
+    <circle cx="0" cy="0" r="4" fill="url(#smGold)"/>
+    <circle cx="0" cy="14" r="5" fill="url(#emeraldStone)"/>
+  </g>
+
+  <!-- Gemstone Setting Loupe & Bezel Rocker in Foreground -->
+  <g transform="translate(380, 570) rotate(-18)">
+    <circle cx="0" cy="0" r="24" fill="url(#smGold)" stroke="#3D1E22" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="#88B8C8" opacity="0.4"/>
+    <path d="M18 -12 L50 -2 L18 12 Z" fill="#5E3A24"/>
+    <!-- Faceted Gem resting beside loupe -->
+    <polygon points="-50,-10 -30,-25 -10,-10 -20,15 -40,15" fill="url(#emeraldStone)" stroke="#FFF" stroke-width="0.8"/>
+  </g>
+
+  <!-- Bottom Vignette -->
+  <rect x="0" y="660" width="600" height="90" fill="url(#smBg)" opacity="0.8"/>
+  <text x="300" y="700" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="14" fill="#C29963" letter-spacing="3">GEMSTONE SETTING MASTER</text>
+</svg>
