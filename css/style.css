@@ -2232,3 +2232,354 @@ button.icon-link {
 }
   }
 }
+/* ==========================================================================
+
+   Member 3 (26i-3093): Size Guide — Interactive Tool Styles
+   Scoped under .sg-* prefix; uses only existing CSS variables.
+
+   ========================================================================== */
+
+/* ── Tab Bar ── */
+
+.sg-tab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0;
+}
+
+.sg-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  transition: color var(--transition), border-color var(--transition), background-color var(--transition);
+}
+
+.sg-tab:hover {
+  color: var(--color-primary);
+  background-color: var(--color-surface-alt);
+}
+
+.sg-tab.is-active {
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
+  background-color: var(--color-surface);
+}
+
+/* ── Two-column layout ── */
+
+.sg-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .sg-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Calculator Card ── */
+
+.sg-calc-card {
+  position: sticky;
+  top: 90px;
+}
+
+.sg-panel {}
+
+.sg-hint {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.sg-label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.sg-field-wrap {
+  margin-bottom: 1rem;
+}
+
+.sg-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  -moz-appearance: textfield;
+}
+
+.sg-input::-webkit-inner-spin-button,
+.sg-input::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+.sg-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(140, 90, 60, 0.15);
+}
+
+.sg-input.is-invalid {
+  border-color: var(--color-danger);
+  background-color: #fdf5f5;
+}
+
+.sg-error {
+  margin: 0.35rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--color-danger);
+}
+
+/* ── Result Box ── */
+
+.sg-result {
+  margin-top: 1rem;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.sg-result-inner {
+  background: linear-gradient(135deg, var(--color-accent-soft) 0%, #fdf9f1 100%);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+}
+
+.sg-result-size {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+
+.sg-size-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.sg-size-value {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+  line-height: 1;
+}
+
+.sg-result-meta {
+  flex: 1 1 100%;
+  font-size: 0.84rem;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}
+
+.sg-save-btn {
+  flex: 1 1 100%;
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.2rem;
+}
+
+/* ── Saved Row ── */
+
+.sg-saved-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  padding: 0.65rem 1rem;
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+}
+
+.sg-saved-label {
+  color: var(--color-text-muted);
+}
+
+.sg-saved-label strong {
+  color: var(--color-primary-dark);
+  font-size: 1rem;
+}
+
+.sg-clear-btn {
+  font-size: 0.82rem;
+  padding: 0.3rem 0.75rem;
+  flex-shrink: 0;
+}
+
+/* ── Necklace tips list ── */
+
+.sg-necklace-tips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.sg-necklace-tips li {
+  padding: 0.65rem 1rem;
+  background-color: var(--color-surface-alt);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 0.93rem;
+}
+
+/* ── Chart / Right column ── */
+
+.sg-chart-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sg-chart-heading {
+  font-size: 1.1rem;
+  margin-bottom: 0.85rem;
+  color: var(--color-text);
+}
+
+/* ── Sizing Table ── */
+
+.sg-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.sg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background-color: var(--color-surface);
+}
+
+.sg-table thead {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+.sg-table thead th {
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.sg-table tbody tr {
+  border-bottom: 1px solid var(--color-border);
+  transition: background-color var(--transition);
+}
+
+.sg-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.sg-table tbody tr:hover {
+  background-color: var(--color-accent-soft);
+}
+
+.sg-table tbody td {
+  padding: 0.55rem 0.85rem;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.sg-table tbody tr:nth-child(even) {
+  background-color: var(--color-bg);
+}
+
+.sg-table tbody tr:nth-child(even):hover {
+  background-color: var(--color-accent-soft);
+}
+
+.sg-cell-us,
+.sg-cell-pk {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+/* Highlighted row (matches calculator result) */
+.sg-row-highlight {
+  background-color: #fcecd8 !important;
+  box-shadow: inset 3px 0 0 var(--color-primary);
+}
+
+/* ── Necklace SVG visual ── */
+
+.sg-necklace-svg-wrap {
+  background: linear-gradient(170deg, var(--color-surface-alt) 0%, #fdf9f4 100%);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: center;
+}
+
+.sg-necklace-svg {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+/* ── Section spacing ── */
+
+.sg-section {
+  padding-bottom: 4rem;
+}
+
+/* ── Responsive: stack on small screens ── */
+
+@media (max-width: 560px) {
+  .sg-tab {
+    font-size: 0.85rem;
+    padding: 0.55rem 0.85rem;
+  }
+
+  .sg-size-value {
+    font-size: 1.6rem;
+  }
+
+  .sg-calc-card {
+    position: static;
+  }
+}
