@@ -414,14 +414,18 @@
       </ul>
 
       <div class="nav-actions">
+        <button class="search-trigger icon-link" type="button" aria-label="Open product search" aria-controls="searchModal" aria-expanded="false">
+          <span aria-hidden="true">&#128269;</span>
+          <span class="label-text">Search</span>
+        </button>
         <a class="icon-link" href="../pages/wishlist.html" aria-label="Wishlist">
           <span class="label-text">Wishlist</span>
           <span class="badge-count" id="wishlist-count">0</span>
         </a>
-        <a class="icon-link" href="../pages/cart.html" aria-label="Shopping Cart">
+        <button class="cart-drawer-trigger icon-link" type="button" aria-label="Open shopping cart" aria-controls="cartDrawer" aria-expanded="false">
           <span class="label-text">Cart</span>
           <span class="badge-count" id="cart-count">0</span>
-        </a>
+        </button>
       </div>
     </nav>
   </header>
@@ -565,12 +569,46 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; <span data-current-year>2026</span> Zaverat &mdash; Group 07 (CL1000 ICT Final Project). All rights reserved.</p>
-        <p class="ai-disclosure">AI Image Disclosure: All product illustrations on this site use custom-crafted inline/file SVG vector artwork created for academic prototyping.</p>
+        <p class="ai-disclosure">AI Image Disclosure: Product and heritage jewellery photography on this site uses real/AI-assisted stock-style imagery created for academic prototyping.</p>
       </div>
     </div>
   </footer>
 
   <div class="shop-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <div id="searchModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="searchModalTitle" hidden>
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <h2 id="searchModalTitle">Search Handcrafted Pieces</h2>
+        <button class="modal-close" type="button" aria-label="Close search modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label class="sr-only" for="globalSearchInput">Search jewellery</label>
+        <input id="globalSearchInput" type="search" placeholder="Search necklaces, rings, kundan, silver...">
+        <div id="searchResults" class="search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <aside id="cartDrawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartDrawerTitle" hidden>
+    <div class="cart-drawer-header">
+      <h2 id="cartDrawerTitle">Your Jewellery Bag</h2>
+      <button class="cart-drawer-close" type="button" aria-label="Close cart drawer">&times;</button>
+    </div>
+    <div id="cartDrawerBody" class="cart-drawer-body">
+      <p>Your bag is currently empty.</p>
+    </div>
+    <div class="cart-drawer-footer">
+      <div class="cart-drawer-subtotal">
+        <span>Subtotal</span>
+        <strong id="cartDrawerSubtotal">Rs. 0</strong>
+      </div>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a class="btn btn-outline" href="../pages/cart.html">View Cart</a>
+        <a class="btn btn-primary" href="../pages/checkout.html">Checkout</a>
+      </div>
+    </div>
+  </aside>
 
   <script src="../js/data.js"></script>
   <script src="../js/storage.js"></script>
