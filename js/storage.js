@@ -5,11 +5,14 @@
 
 (function (window) {
   const KEYS = {
-    CART: "zaverat_cart",
-    WISHLIST: "zaverat_wishlist",
+    CART:            "zaverat_cart",
+    WISHLIST:        "zaverat_wishlist",
     RECENTLY_VIEWED: "zaverat_recently_viewed",
-    QUIZ_STATE: "zaverat_quiz_state",
-    BUILDER_STATE: "zaverat_builder_state"
+    QUIZ_STATE:      "zaverat_quiz_state",
+    BUILDER_STATE:   "zaverat_builder_state",
+    // Member 6 (26i-3091) additions — reviews persistence
+    USER_REVIEWS:    "zaverat_user_reviews",
+    HELPFUL_VOTES:   "zaverat_helpful_votes"
   };
 
   function readJSON(key, fallback) {
@@ -105,6 +108,38 @@
     },
     saveBuilderState(state) {
       writeJSON(KEYS.BUILDER_STATE, state);
+    },
+
+    // ── Reviews (Member 6 · 26i-3091) ────────────────────────────────────────
+    // User-submitted reviews are stored as an array of plain objects.
+    // Schema mirrors window.ZAVERAT_DATA.reviews but adds: title, helpfulCount.
+    getUserReviews() {
+      return readJSON(KEYS.USER_REVIEWS, []);
+    },
+    saveUserReview(reviewObj) {
+      const list = this.getUserReviews();
+      list.unshift(reviewObj); // newest first
+      writeJSON(KEYS.USER_REVIEWS, list);
+      return list;
+    },
+
+    // Helpful votes: stored as a Set serialised to an array of review IDs.
+    getHelpfulVotes() {
+      return readJSON(KEYS.HELPFUL_VOTES, []);
+    },
+    toggleHelpfulVote(reviewId) {
+      const votes = this.getHelpfulVotes();
+      const idx   = votes.indexOf(reviewId);
+      if (idx === -1) {
+        votes.push(reviewId);
+      } else {
+        votes.splice(idx, 1);
+      }
+      writeJSON(KEYS.HELPFUL_VOTES, votes);
+      return votes;
+    },
+    hasVotedHelpful(reviewId) {
+      return this.getHelpfulVotes().includes(reviewId);
     }
   };
 
