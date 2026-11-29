@@ -48,7 +48,7 @@
     <section class="page-hero">
       <div class="container">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a> <span>/</span> <a href="../pages/shop.html">Shop</a> <span>/</span> <span>Product Detail</span>
+          <a href="../index.html">Home</a> <span>/</span> <a href="../pages/shop.html">Shop</a> <span>/</span> <span id="detailBreadcrumbTitle"></span>
         </nav>
         <span class="eyebrow">Member 1 &middot; 26i-3090 (Muhammad Bilal Mahad Sarwar)</span>
         <h1>Product Detail View</h1>
@@ -58,10 +58,58 @@
 
     <section class="section">
       <div class="container">
-        <div class="placeholder-panel">
-          <h2>Single Product Workspace</h2>
-          <p>Placeholder for product image gallery, material specifications, <code>ZaveratStorage.addToCart()</code>, <code>ZaveratStorage.toggleWishlist()</code>, and recently viewed tracking.</p>
+        <div id="productDetailContainer" class="product-detail">
+          <div class="left-column">
+            <div class="gallery">
+              <img id="detailMainImage" src="" alt="Product Image" class="main-image"/>
+              <div class="stock-pill" id="detailStockPill"></div>
+              <div class="thumbnails" id="detailThumbnails">
+                <!-- Thumbnails injected via JS -->
+              </div>
+            </div>
+          </div>
+          <div class="right-column">
+            <div class="product-meta">
+              <span class="eyebrow" id="detailMetalEyebrow"></span>
+              <h1 id="detailTitle"></h1>
+              <div class="rating" id="detailRating"></div>
+              <div class="price" id="detailPrice"></div>
+              <p class="description" id="detailDescription"></p>
+            </div>
+            <div class="selectors">
+              <label for="detailFinishSelect">Finish / Metal</label>
+              <select id="detailFinishSelect"></select>
+              <label for="detailSizeSelect">Size</label>
+              <select id="detailSizeSelect"></select>
+            </div>
+            <div class="quantity-stepper">
+              <button id="detailQtyMinus" aria-label="Decrease quantity">-</button>
+              <input type="number" id="detailQtyInput" value="1" min="1"/>
+              <button id="detailQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <div class="actions">
+              <button id="detailAddToCartBtn" class="primary">Add to Cart</button>
+              <button id="detailWishlistBtn" class="secondary">Save to Wishlist</button>
+            </div>
+            <div class="artisan-box" id="detailArtisanBox">
+              <p class="hallmark">Hallmark Guarantee</p>
+              <p class="artisan-info"></p>
+              <p class="shipping-note">Free insured shipping</p>
+            </div>
+          </div>
         </div>
+
+        <!-- Recently Viewed -->
+        <section class="section" id="recentlyViewedSection">
+          <h2>Recently Viewed Pieces</h2>
+          <div class="grid" id="recentlyViewedGrid"></div>
+        </section>
+
+        <!-- More From This Collection -->
+        <section class="section" id="relatedProductsSection">
+          <h2>More From This Collection</h2>
+          <div class="grid" id="relatedProductsGrid"></div>
+        </section>
       </div>
     </section>
   </main>
@@ -117,5 +165,158 @@
   <script src="../js/data.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const qs = (s, el=document)=>el.querySelector(s);
+  const qsa = (s, el=document)=>Array.from(el.querySelectorAll(s));
+  const setText = (el, txt)=>{ if(el) el.textContent=txt; };
+  const createEl = (tag, cls)=>{ const e=document.createElement(tag); if(cls) e.className=cls; return e; };
+
+  // Resolve product
+  const params = new URLSearchParams(window.location.search);
+  const pid = params.get('id');
+  const product = (window.ZAVERAT_DATA.products.find(p=>p.id===pid)) || window.ZAVERAT_DATA.products[0];
+
+  // Title & breadcrumb
+  document.title = `${product.name} — Zaverat`;
+  setText(qs('#detailBreadcrumbTitle'), product.name);
+
+  // Main image
+  const mainImg = qs('#detailMainImage');
+  if(mainImg){ mainImg.src = '../' + product.image; mainImg.alt = product.name; }
+
+  // Stock pill
+  const stockPill = qs('#detailStockPill');
+  if(stockPill){
+    stockPill.textContent = product.inStock ? 'In Stock' : 'Out of Stock';
+    stockPill.classList.toggle('out-of-stock', !product.inStock);
+  }
+
+  // Eyebrow
+  setText(qs('#detailMetalEyebrow'), `${product.category} • ${product.metal}`);
+
+  // Title & description
+  setText(qs('#detailTitle'), product.name);
+  setText(qs('#detailDescription'), product.description);
+
+  // Price
+  const priceEl = qs('#detailPrice');
+  if(priceEl){
+    const cur = window.ZAVERAT_DATA.brand.currency || 'PKR';
+    priceEl.textContent = `${cur} ${product.price.toLocaleString('en-PK')}`;
+  }
+
+  // Rating
+  const ratingEl = qs('#detailRating');
+  if(ratingEl){
+    const full = Math.floor(product.rating);
+    const half = product.rating - full >= 0.5;
+    let html = '';
+    for(let i=0;i<full;i++) html += '<span class="star">★</span>';
+    if(half) html += '<span class="star half">★</span>';
+    const empty = 5 - full - (half?1:0);
+    for(let i=0;i<empty;i++) html += '<span class="star empty">☆</span>';
+    ratingEl.innerHTML = `${html} <small>(${product.reviewsCount})</small>`;
+  }
+
+  // Thumbnails (single for now)
+  const thumbs = qs('#detailThumbnails');
+  if(thumbs){
+    const btn = createEl('button','thumb-btn');
+    btn.type='button';
+    const img = createEl('img');
+    img.src = '../' + product.image;
+    img.alt = product.name;
+    btn.appendChild(img);
+    btn.classList.add('active');
+    btn.addEventListener('click',()=>{ mainImg.src = img.src; qsa('.thumb-btn.active').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); });
+    thumbs.appendChild(btn);
+  }
+
+  // Finish selector
+  const finishSel = qs('#detailFinishSelect');
+  if(finishSel){
+    const opt = createEl('option');
+    opt.value = product.metal;
+    opt.textContent = product.metal;
+    finishSel.appendChild(opt);
+  }
+
+  // Size selector
+  const sizeSel = qs('#detailSizeSelect');
+  if(sizeSel){
+    ['Adjustable','16 in','18 in','Size Guide'].forEach(s=>{ const o=createEl('option'); o.value=s; o.textContent=s; sizeSel.appendChild(o); });
+  }
+
+  // Quantity stepper
+  const qtyInput = qs('#detailQtyInput');
+  const minus = qs('#detailQtyMinus');
+  const plus = qs('#detailQtyPlus');
+  const clamp = v=>Math.min(10,Math.max(1,v));
+  if(minus) minus.addEventListener('click',()=>{ qtyInput.value = clamp(Number(qtyInput.value)-1); });
+  if(plus) plus.addEventListener('click',()=>{ qtyInput.value = clamp(Number(qtyInput.value)+1); });
+
+  // Add to Cart
+  const addBtn = qs('#detailAddToCartBtn');
+  if(addBtn){
+    if(!product.inStock){ addBtn.disabled=true; addBtn.textContent='Out of Stock'; }
+    addBtn.addEventListener('click',()=>{ const qty=clamp(Number(qtyInput.value)); window.ZaveratStorage.addToCart(product.id, qty); const badge=qs('#cart-count'); if(badge) badge.textContent = window.ZaveratStorage.getCartCount(); showToast(`Added ${qty} × ${product.name} to cart. <a href="../pages/cart.html">View Cart</a>`); });
+  }
+
+  // Wishlist
+  const wishBtn = qs('#detailWishlistBtn');
+  const updateWish = saved=>{ if(wishBtn){ wishBtn.textContent = saved ? 'Saved in Wishlist' : 'Save to Wishlist'; wishBtn.classList.toggle('saved', saved); } };
+  if(wishBtn){
+    const saved = window.ZaveratStorage.getWishlist().includes(product.id);
+    updateWish(saved);
+    wishBtn.addEventListener('click',()=>{ const list = window.ZaveratStorage.toggleWishlist(product.id); const now = list.includes(product.id); updateWish(now); const badge = qs('#wishlist-count'); if(badge) badge.textContent = window.ZaveratStorage.getWishlistCount(); showToast(now? 'Saved to wishlist.' : 'Removed from wishlist.'); });
+  }
+
+  // Recently viewed tracking
+  if(window.ZaveratStorage && typeof window.ZaveratStorage.addRecentlyViewed==='function'){
+    window.ZaveratStorage.addRecentlyViewed(product.id);
+  }
+
+  // Render shelves
+  const renderCard = p=>{ const card = createEl('div','shop-product-card'); const media = createEl('div','shop-product-media'); const a = createEl('a'); a.href = `product-detail.html?id=${p.id}`; const img = createEl('img'); img.src = '../' + p.image; img.alt = p.name; a.appendChild(img); media.appendChild(a); if(p.badge){ const b = createEl('div','shop-product-badge'); b.textContent = p.badge; media.appendChild(b); } const name = createEl('h3'); const nameA = createEl('a'); nameA.href = `product-detail.html?id=${p.id}`; nameA.textContent = p.name; name.appendChild(nameA); const price = createEl('p'); const cur = window.ZAVERAT_DATA.brand.currency || 'PKR'; price.textContent = `${cur} ${p.price.toLocaleString('en-PK')}`; card.appendChild(media); card.appendChild(name); card.appendChild(price); return card; };
+
+  const rvGrid = qs('#recentlyViewedGrid');
+  if(rvGrid){
+    const ids = window.ZaveratStorage.getRecentlyViewed();
+    const items = ids.map(id=>window.ZAVERAT_DATA.products.find(p=>p.id===id)).filter(p=>p && p.id!==product.id).slice(0,6);
+    rvGrid.innerHTML=''; items.forEach(p=>rvGrid.appendChild(renderCard(p)));
+  }
+  const relGrid = qs('#relatedProductsGrid');
+  if(relGrid){
+    const related = window.ZAVERAT_DATA.products.filter(p=>p.category===product.category && p.id!==product.id).slice(0,4);
+    relGrid.innerHTML=''; related.forEach(p=>relGrid.appendChild(renderCard(p)));
+  }
+
+  // Toast
+  const toastContainer = createEl('div','toast-container');
+  document.body.appendChild(toastContainer);
+  function showToast(msg){ const t=createEl('div','toast'); t.innerHTML=msg; toastContainer.appendChild(t); setTimeout(()=>t.remove(),4000); }
+});
+</script>
+<style>
+.product-detail{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.left-column .gallery{position:relative;}
+.main-image{width:100%;height:auto;border-radius:var(--radius-sm);border:1px solid var(--color-border);}
+.thumbnails{display:flex;gap:0.5rem;margin-top:0.5rem;}
+.thumbnails button{border:none;background:none;padding:0;cursor:pointer;}
+.thumbnails img{width:60px;height:60px;object-fit:cover;border-radius:var(--radius-sm);border:1px solid var(--color-border);}
+.thumbnails button.active img{border-color:var(--color-primary);}
+.stock-pill{display:inline-block;padding:0.2rem 0.5rem;border-radius:999px;background:var(--color-surface);font-size:0.85rem;margin-top:0.5rem;}
+.stock-pill.out-of-stock{background:#f8d7da;color:#721c24;}
+.selectors label,.quantity-stepper button,.actions button{display:block;margin-top:0.75rem;}
+.selectors select,.quantity-stepper input{width:100%;padding:0.5rem;border:1px solid var(--color-border);border-radius:var(--radius-sm);}
+.quantity-stepper{display:flex;align-items:center;gap:0.5rem;margin-top:0.75rem;}
+.quantity-stepper button{width:2rem;height:2rem;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-sm);cursor:pointer;}
+.actions button{width:100%;margin-top:0.5rem;}
+.toast-container{position:fixed;bottom:1rem;right:1rem;display:flex;flex-direction:column;gap:0.5rem;z-index:1000;}
+.toast{background:var(--color-surface);border:1px solid var(--color-border);padding:0.75rem 1rem;border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);font-size:0.9rem;}
+.toast a{color:var(--color-primary);text-decoration:underline;}
+.description{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;}
+</style>
 </body>
 </html>
