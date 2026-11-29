@@ -50,21 +50,157 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">Home</a> <span>/</span> <span>Materials</span>
         </nav>
-        <span class="eyebrow">Member 3 &middot; 26i-3093 (Fatima Ajmal Abbasi)</span>
         <h1>Materials &amp; Gemstones</h1>
         <p class="lead">Explore the 925 sterling silver, recycled brass, kundan glass, and natural stones used across our collections.</p>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" aria-labelledby="guide-heading">
       <div class="container">
-        <div class="placeholder-panel">
-          <h2>Metals, Stones &amp; Purity Guide</h2>
-          <p>Placeholder for material cards, gemstone origin notes, skin-sensitivity ratings, and comparison table.</p>
+        <div class="materials-toolbar">
+          <div class="materials-toolbar-top">
+            <div>
+              <h2 id="guide-heading" style="margin-bottom: 0.25rem;">Metals, Stones &amp; Purity Guide</h2>
+              <p style="margin: 0; color: var(--color-text-muted);">
+                Filter by category, search by origin or skin safety, inspect details, and save personal material notes.
+              </p>
+            </div>
+            <button type="button" class="filter-tab" id="savedFilterBtn" aria-pressed="false">
+              <span>Saved Bookmarks</span>
+              <span class="badge-count" id="bookmarkedCount">0</span>
+            </button>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="filter-tabs" id="categoryTabs" role="group" aria-label="Filter materials by category">
+            <button type="button" class="filter-tab is-active" data-category="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-tab" data-category="Precious Metals" aria-pressed="false">Precious Metals</button>
+            <button type="button" class="filter-tab" data-category="Natural Gemstones" aria-pressed="false">Natural Gemstones</button>
+            <button type="button" class="filter-tab" data-category="Traditional Craft" aria-pressed="false">Traditional Craft</button>
+          </div>
+
+          <!-- Live Search Input -->
+          <div class="materials-search-row">
+            <div class="materials-search-field">
+              <label for="materialSearchInput" class="sr-only">Search materials by name, origin, purity, or skin sensitivity</label>
+              <input
+                type="search"
+                id="materialSearchInput"
+                class="materials-search-input"
+                placeholder="Search e.g. Swat Emerald, Nickel-Free, Vermeil, Lahore..."
+                autocomplete="off"
+              >
+              <button type="button" class="btn btn-outline" id="clearSearchBtn" hidden>Clear</button>
+            </div>
+          </div>
+
+          <div class="materials-status-bar" aria-live="polite">
+            <span id="materialsCount">Showing 9 of 9 materials</span>
+            <span id="activeFilterLabel">Category: All</span>
+          </div>
+        </div>
+
+        <!-- Material Cards Grid -->
+        <div class="materials-grid" id="materialsGrid"></div>
+
+        <!-- Empty State Message -->
+        <div class="empty-state-panel" id="materialsEmptyState" role="status" aria-live="polite" hidden>
+          <h3>No matching materials found</h3>
+          <p>No Zaverat metals, gemstones, or craft finishes matched your current search or filter selection.</p>
+          <button type="button" class="btn btn-primary" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purity & Skin-Sensitivity Comparison Table -->
+    <section class="section section-alt" aria-labelledby="comparison-heading">
+      <div class="container">
+        <span class="eyebrow">Quick Reference</span>
+        <h2 id="comparison-heading">Purity &amp; Skin-Sensitivity Comparison Table</h2>
+        <p class="lead" style="margin-bottom: 1.5rem;">
+          Compare everyday durability, tarnish resistance, skin safety, and price tier across our core metals, gemstones, and craft finishes.
+        </p>
+
+        <div class="comparison-table-wrap">
+          <table class="comparison-table">
+            <caption class="sr-only">Comparison of Zaverat metals, gemstones, and traditional craft materials by purity, durability, tarnish resistance, skin safety, and price tier.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Material</th>
+                <th scope="col">Category</th>
+                <th scope="col">Purity / Grade</th>
+                <th scope="col">Durability</th>
+                <th scope="col">Tarnish Resistance</th>
+                <th scope="col">Skin Safety</th>
+                <th scope="col">Price Tier</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonTableBody"></tbody>
+          </table>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- Material Details & Personal Note Modal -->
+  <div class="material-modal-backdrop" id="materialModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="material-modal">
+      <div class="modal-header">
+        <div class="material-title-wrap">
+          <span class="material-swatch" id="modalSwatch" aria-hidden="true"></span>
+          <div>
+            <span class="meta-pill" id="modalCategory">Category</span>
+            <h2 id="modalTitle" style="margin: 0.35rem 0 0;">Material Name</h2>
+          </div>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="Close material details">&times;</button>
+      </div>
+
+      <p id="modalDescription" style="color: var(--color-text-muted); margin-bottom: 1.15rem;"></p>
+
+      <div class="modal-detail-grid">
+        <div class="modal-detail-box">
+          <span>Origin</span>
+          <strong id="modalOrigin"></strong>
+        </div>
+        <div class="modal-detail-box">
+          <span>Purity / Grade</span>
+          <strong id="modalPurity"></strong>
+        </div>
+        <div class="modal-detail-box">
+          <span>Skin-Sensitivity Rating</span>
+          <strong id="modalSkinSafety"></strong>
+        </div>
+        <div class="modal-detail-box">
+          <span>Best Suited For</span>
+          <strong id="modalBestFor"></strong>
+        </div>
+      </div>
+
+      <div class="modal-detail-box" style="margin-bottom: 1rem;">
+        <span>Artisan Care Guide</span>
+        <p id="modalCareTip" style="margin: 0.25rem 0 0;"></p>
+      </div>
+
+      <div class="modal-note-box">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem;">
+          <label for="materialNoteInput" style="font-weight: 700;">Personal Material Note</label>
+          <button type="button" class="btn btn-outline btn-bookmark" id="modalBookmarkBtn" aria-pressed="false">Bookmark Material</button>
+        </div>
+        <textarea
+          id="materialNoteInput"
+          class="modal-note-textarea"
+          maxlength="200"
+          placeholder="Add a reminder (e.g., Great for sensitive ears, ask for 18-inch chain in Custom Builder)..."
+        ></textarea>
+        <div class="modal-note-actions">
+          <button type="button" class="btn btn-primary" id="saveNoteBtn">Save Material Note</button>
+          <button type="button" class="btn btn-outline" id="clearNoteBtn">Clear Note</button>
+          <span class="modal-feedback" id="modalNoteFeedback" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -117,5 +253,571 @@
   <script src="../js/data.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/app.js"></script>
+  <script>
+    /**
+     * Zaverat — Materials & Gemstones Guide Controller
+     * Modular vanilla JavaScript for category filtering, live search,
+     * accessible details modal, localStorage bookmarks/notes, and comparison table.
+     */
+    (function () {
+      // 1. Zaverat Materials & Gemstones Data Array
+      const ZAVERAT_MATERIALS = [
+        {
+          id: "925-sterling-silver",
+          name: "925 Sterling Silver",
+          category: "Precious Metals",
+          swatch: "linear-gradient(135deg, #eef2f5, #9aa3ab)",
+          origin: "Lahore & Taxila Silversmith Guilds",
+          purity: "92.5% Pure Silver, 7.5% Copper (Hallmarked 925)",
+          skinRating: "Hypoallergenic / Nickel-Free",
+          skinLevel: "safe",
+          careTip: "Wipe with a dry microfibre cloth after wear and store in a sealed anti-tarnish pouch.",
+          durability: "Good (Mohs 2.5–3)",
+          tarnishResistance: "Moderate (Polishes Easily)",
+          priceTier: "Mid-Range ($$)",
+          bestFor: "Daily rings, Lahori jhumkas, engraved lockets",
+          description: "Our signature precious metal alloyed with pure copper instead of nickel so it stays gentle on sensitive skin while holding crisp filigree detail."
+        },
+        {
+          id: "18k-gold-vermeil",
+          name: "18k Gold Vermeil",
+          category: "Precious Metals",
+          swatch: "linear-gradient(135deg, #f6e2a4, #c6922c)",
+          origin: "Karachi & Lahore Plating Workshops",
+          purity: "2.5 Micron 18k Gold over 925 Sterling Silver",
+          skinRating: "Hypoallergenic / Nickel-Free",
+          skinLevel: "safe",
+          careTip: "Put jewellery on after perfume and lotion; avoid swimming or abrasive polishing cloths.",
+          durability: "Good (Thick 2.5um Layer)",
+          tarnishResistance: "High (Rich Gold Surface)",
+          priceTier: "Premium ($$$)",
+          bestFor: "Heirloom pendants, bridal studs, custom cuffs",
+          description: "Unlike thin flash plating over brass, Zaverat vermeil bonds a thick 2.5-micron layer of 18-karat gold onto solid 925 sterling silver."
+        },
+        {
+          id: "recycled-brass",
+          name: "Recycled Brass",
+          category: "Precious Metals",
+          swatch: "linear-gradient(135deg, #e2c07d, #9b6f2b)",
+          origin: "Chitral & Peshawar Reclaimed Metal Artisans",
+          purity: "Lead-Free & Cadmium-Free Reclaimed Copper-Zinc",
+          skinRating: "Nickel-Free (Coat Inner Band if Sensitive)",
+          skinLevel: "caution",
+          careTip: "Keep dry after wear; restore warm antique shine with a soft cloth and mild lemon buff.",
+          durability: "High (Strong & Malleable)",
+          tarnishResistance: "Low–Moderate (Warm Patina)",
+          priceTier: "Accessible ($)",
+          bestFor: "Hammered cuffs, statement chokers, filigree bangles",
+          description: "Reclaimed and hand-forged by northern artisans, recycled brass reduces mining demand and develops a rich antique golden-brown patina."
+        },
+        {
+          id: "freshwater-pearl",
+          name: "Freshwater Pearl",
+          category: "Natural Gemstones",
+          swatch: "linear-gradient(135deg, #ffffff, #e8dfd1)",
+          origin: "Cultured River Farms (Grade AA Selection)",
+          purity: "Natural Organic Nacre (High Luster Grade AA)",
+          skinRating: "Hypoallergenic / Biocompatible",
+          skinLevel: "safe",
+          careTip: "Last on, first off — wipe gently with a damp soft cloth and avoid vinegar or ultrasonic cleaners.",
+          durability: "Delicate (Mohs 2.5–4.5)",
+          tarnishResistance: "High (Protect from Acids)",
+          priceTier: "Mid-Range ($$)",
+          bestFor: "Jhumka drops, bridal chandbalis, minimal pendants",
+          description: "Hand-matched for smooth oval symmetry and warm ivory iridescence, each pearl adds soft luminosity to traditional and modern pieces."
+        },
+        {
+          id: "swat-emerald",
+          name: "Swat Emerald",
+          category: "Natural Gemstones",
+          swatch: "linear-gradient(135deg, #4da674, #1c5838)",
+          origin: "Mingora & Swat Valley, Khyber Pakhtunkhwa",
+          purity: "Natural Chromium-Rich Beryl (Hand-Faceted)",
+          skinRating: "Hypoallergenic / Inert Mineral",
+          skinLevel: "safe",
+          careTip: "Clean only with lukewarm water and mild soap; avoid steam cleaners and sudden heat changes.",
+          durability: "High (Mohs 7.5–8)",
+          tarnishResistance: "Permanent (Color-Stable)",
+          priceTier: "Heirloom ($$$$)",
+          bestFor: "Bespoke signet rings, solitaire necklaces, heirloom sets",
+          description: "Renowned globally for deep velvety green saturation, our Swat emeralds are ethically sourced and bezel-set to protect natural crystal inclusions."
+        },
+        {
+          id: "ruby",
+          name: "Ruby",
+          category: "Natural Gemstones",
+          swatch: "linear-gradient(135deg, #d14d62, #7a1b2b)",
+          origin: "Hunza & Gilgit-Baltistan Valleys",
+          purity: "Natural Corundum (Deep Crimson Hue)",
+          skinRating: "Hypoallergenic / Inert Mineral",
+          skinLevel: "safe",
+          careTip: "Brush gently behind the setting with a soft toothbrush and warm soapy water, then pat dry.",
+          durability: "Exceptional (Mohs 9)",
+          tarnishResistance: "Permanent (Scratch-Resistant)",
+          priceTier: "Heirloom ($$$$)",
+          bestFor: "Everyday heirloom rings, kundan-inspired pendants",
+          description: "Second only to diamond in hardness, northern Pakistan rubies bring fiery crimson warmth and lifetime durability to daily-wear rings."
+        },
+        {
+          id: "lapis-lazuli",
+          name: "Lapis Lazuli",
+          category: "Natural Gemstones",
+          swatch: "linear-gradient(135deg, #3f6bc2, #1b3263)",
+          origin: "Badakhshan & Northern Heritage Traders",
+          purity: "Natural Lazurite with Natural Pyrite Flecks",
+          skinRating: "Hypoallergenic / Nickel-Free",
+          skinLevel: "safe",
+          careTip: "Never soak in water or chemical dips; wipe dry immediately with a soft cloth.",
+          durability: "Moderate (Mohs 5–5.5)",
+          tarnishResistance: "High (Porous Stone)",
+          priceTier: "Mid-Range ($$)",
+          bestFor: "Signet cabochons, Chitrali cuffs, talisman pendants",
+          description: "Valued for celestial ultramarine blue speckled with natural golden pyrite, lapis lazuli is cut into smooth cabochons for bold silver and brass settings."
+        },
+        {
+          id: "kundan-glass",
+          name: "Kundan Glass",
+          category: "Traditional Craft",
+          swatch: "linear-gradient(135deg, #fff6df, #d7b46a)",
+          origin: "Walled City of Lahore Heritage Workshops",
+          purity: "Hand-Cut Lead-Free Glass with 24k Foil Backing",
+          skinRating: "Nickel-Free (Sealed Metal Bezel)",
+          skinLevel: "safe",
+          careTip: "Never submerge in water so the inner gold foil stays luminous; buff only the surface lightly.",
+          durability: "Moderate (Protect from Drops)",
+          tarnishResistance: "High (Keep Moisture Away)",
+          priceTier: "Mid-Range ($$)",
+          bestFor: "Mehrunisa chokers, festive bridal earrings",
+          description: "Crafted using centuries-old Mughal foil-backing methods, hand-cut glass stones sit atop reflective 24k gold leaf to catch candlelight."
+        },
+        {
+          id: "meenakari-enamel",
+          name: "Meenakari Enamel",
+          category: "Traditional Craft",
+          swatch: "linear-gradient(135deg, #c95f4a, #2d6b66)",
+          origin: "Multan & Lahore Enamel Artisans",
+          purity: "Kiln-Fired Lead-Free Mineral Glass Glaze",
+          skinRating: "Hypoallergenic / Vitreous Glaze",
+          skinLevel: "safe",
+          careTip: "Store individually in a padded box to avoid chipping and wipe gently with a dry cloth.",
+          durability: "Moderate (Vitreous Surface)",
+          tarnishResistance: "High (Fade-Proof Color)",
+          priceTier: "Premium ($$$)",
+          bestFor: "Reverse choker detailing, festive bangles, earrings",
+          description: "Powdered mineral pigments are hand-painted into engraved metal recesses and kiln-fired to fuse jewel-toned enamel onto silver or brass."
+        }
+      ];
+
+      // 2. LocalStorage Key & Filter State
+      const STORAGE_KEY = "zaverat_materials_saved";
+      let activeCategory = "All";
+      let searchQuery = "";
+      let showSavedOnly = false;
+      let activeModalMaterialId = null;
+      let lastTriggerButton = null;
+
+      // Saved state format: { bookmarks: ["id", ...], notes: { "id": "text" } }
+      function loadSavedData() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return { bookmarks: [], notes: {} };
+          const parsed = JSON.parse(raw);
+          return {
+            bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+            notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {}
+          };
+        } catch (err) {
+          return { bookmarks: [], notes: {} };
+        }
+      }
+
+      function persistSavedData(data) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+          // Ignore storage quota or private-browsing restrictions
+        }
+      }
+
+      let savedData = loadSavedData();
+
+      // 3. Cached DOM Elements
+      const categoryTabs = document.querySelectorAll("#categoryTabs .filter-tab");
+      const savedFilterBtn = document.getElementById("savedFilterBtn");
+      const bookmarkedCountEl = document.getElementById("bookmarkedCount");
+      const searchInput = document.getElementById("materialSearchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const materialsCountEl = document.getElementById("materialsCount");
+      const activeFilterLabelEl = document.getElementById("activeFilterLabel");
+      const materialsGrid = document.getElementById("materialsGrid");
+      const emptyStatePanel = document.getElementById("materialsEmptyState");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const comparisonTableBody = document.getElementById("comparisonTableBody");
+
+      // Modal elements
+      const modalBackdrop = document.getElementById("materialModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const modalSwatch = document.getElementById("modalSwatch");
+      const modalCategory = document.getElementById("modalCategory");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalDescription = document.getElementById("modalDescription");
+      const modalOrigin = document.getElementById("modalOrigin");
+      const modalPurity = document.getElementById("modalPurity");
+      const modalSkinSafety = document.getElementById("modalSkinSafety");
+      const modalBestFor = document.getElementById("modalBestFor");
+      const modalCareTip = document.getElementById("modalCareTip");
+      const modalBookmarkBtn = document.getElementById("modalBookmarkBtn");
+      const materialNoteInput = document.getElementById("materialNoteInput");
+      const saveNoteBtn = document.getElementById("saveNoteBtn");
+      const clearNoteBtn = document.getElementById("clearNoteBtn");
+      const modalNoteFeedback = document.getElementById("modalNoteFeedback");
+
+      // 4. Utility Helpers
+      function escapeHtml(value) {
+        return String(value == null ? "" : value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function isBookmarked(materialId) {
+        return savedData.bookmarks.includes(materialId);
+      }
+
+      function getSavedNote(materialId) {
+        return typeof savedData.notes[materialId] === "string" ? savedData.notes[materialId] : "";
+      }
+
+      function getFilteredMaterials() {
+        const term = searchQuery.trim().toLowerCase();
+
+        return ZAVERAT_MATERIALS.filter((item) => {
+          const matchesCategory = activeCategory === "All" || item.category === activeCategory;
+          const matchesSaved = !showSavedOnly || isBookmarked(item.id) || Boolean(getSavedNote(item.id).trim());
+
+          if (!matchesCategory || !matchesSaved) return false;
+          if (!term) return true;
+
+          const searchableText = [
+            item.name,
+            item.category,
+            item.origin,
+            item.purity,
+            item.skinRating,
+            item.careTip,
+            item.description,
+            getSavedNote(item.id)
+          ]
+            .join(" ")
+            .toLowerCase();
+
+          return searchableText.includes(term);
+        });
+      }
+
+      // 5. Render Functions
+      function updateStatusIndicators(visibleCount) {
+        bookmarkedCountEl.textContent = String(savedData.bookmarks.length);
+        materialsCountEl.textContent =
+          "Showing " + visibleCount + " of " + ZAVERAT_MATERIALS.length + " materials";
+
+        const labels = ["Category: " + activeCategory];
+        if (showSavedOnly) labels.push("Saved Only");
+        if (searchQuery.trim()) labels.push('Search: "' + searchQuery.trim() + '"');
+        activeFilterLabelEl.textContent = labels.join(" · ");
+
+        clearSearchBtn.hidden = searchQuery.length === 0;
+      }
+
+      function renderMaterialCards() {
+        const filtered = getFilteredMaterials();
+        updateStatusIndicators(filtered.length);
+
+        if (filtered.length === 0) {
+          materialsGrid.innerHTML = "";
+          materialsGrid.hidden = true;
+          emptyStatePanel.hidden = false;
+          return;
+        }
+
+        materialsGrid.hidden = false;
+        emptyStatePanel.hidden = true;
+
+        materialsGrid.innerHTML = filtered
+          .map((item) => {
+            const bookmarked = isBookmarked(item.id);
+            const noteText = getSavedNote(item.id).trim();
+            const safetyClass = item.skinLevel === "caution" ? "is-caution" : "is-safe";
+
+            const noteHtml = noteText
+              ? '<div class="material-note-preview"><strong>Saved Note:</strong> ' +
+                escapeHtml(noteText) +
+                "</div>"
+              : "";
+
+            return (
+              '<article class="card material-card' +
+              (bookmarked ? " is-bookmarked" : "") +
+              '">' +
+              '<div class="material-card-header">' +
+              '<div class="material-title-wrap">' +
+              '<span class="material-swatch" style="background: ' +
+              escapeHtml(item.swatch) +
+              ';" aria-hidden="true"></span>' +
+              "<div>" +
+              '<span class="meta-pill">' +
+              escapeHtml(item.category) +
+              "</span>" +
+              "<h3>" +
+              escapeHtml(item.name) +
+              "</h3>" +
+              "</div>" +
+              "</div>" +
+              "</div>" +
+              '<dl class="material-specs">' +
+              '<div class="material-spec-row"><dt>Origin</dt><dd>' +
+              escapeHtml(item.origin) +
+              "</dd></div>" +
+              '<div class="material-spec-row"><dt>Purity / Grade</dt><dd>' +
+              escapeHtml(item.purity) +
+              "</dd></div>" +
+              '<div class="material-spec-row"><dt>Skin-Sensitivity Rating</dt><dd><span class="safety-badge ' +
+              safetyClass +
+              '">' +
+              escapeHtml(item.skinRating) +
+              "</span></dd></div>" +
+              '<div class="material-spec-row"><dt>Care Tip</dt><dd>' +
+              escapeHtml(item.careTip) +
+              "</dd></div>" +
+              "</dl>" +
+              noteHtml +
+              '<div class="material-card-actions">' +
+              '<button type="button" class="btn btn-primary" data-action="details" data-id="' +
+              escapeHtml(item.id) +
+              '">View Details</button>' +
+              '<button type="button" class="btn btn-outline btn-bookmark' +
+              (bookmarked ? " is-bookmarked" : "") +
+              '" data-action="bookmark" data-id="' +
+              escapeHtml(item.id) +
+              '" aria-pressed="' +
+              String(bookmarked) +
+              '">' +
+              (bookmarked ? "★ Bookmarked" : "☆ Bookmark") +
+              "</button>" +
+              "</div>" +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      function renderComparisonTable() {
+        comparisonTableBody.innerHTML = ZAVERAT_MATERIALS.map((item) => {
+          const safetyClass = item.skinLevel === "caution" ? "is-caution" : "is-safe";
+          return (
+            "<tr>" +
+            '<th scope="row">' +
+            escapeHtml(item.name) +
+            "</th>" +
+            "<td>" +
+            escapeHtml(item.category) +
+            "</td>" +
+            "<td>" +
+            escapeHtml(item.purity) +
+            "</td>" +
+            "<td>" +
+            escapeHtml(item.durability) +
+            "</td>" +
+            "<td>" +
+            escapeHtml(item.tarnishResistance) +
+            "</td>" +
+            '<td><span class="safety-badge ' +
+            safetyClass +
+            '">' +
+            escapeHtml(item.skinRating) +
+            "</span></td>" +
+            "<td>" +
+            escapeHtml(item.priceTier) +
+            "</td>" +
+            "</tr>"
+          );
+        }).join("");
+      }
+
+      // 6. Bookmark & Modal Logic
+      function toggleBookmark(materialId) {
+        if (isBookmarked(materialId)) {
+          savedData.bookmarks = savedData.bookmarks.filter((id) => id !== materialId);
+        } else {
+          savedData.bookmarks = [...savedData.bookmarks, materialId];
+        }
+        persistSavedData(savedData);
+        renderMaterialCards();
+        syncModalBookmarkButton();
+      }
+
+      function syncModalBookmarkButton() {
+        if (!activeModalMaterialId) return;
+        const bookmarked = isBookmarked(activeModalMaterialId);
+        modalBookmarkBtn.classList.toggle("is-bookmarked", bookmarked);
+        modalBookmarkBtn.setAttribute("aria-pressed", String(bookmarked));
+        modalBookmarkBtn.textContent = bookmarked ? "★ Bookmarked" : "☆ Bookmark Material";
+      }
+
+      function openDetailsModal(materialId, triggerEl) {
+        const material = ZAVERAT_MATERIALS.find((item) => item.id === materialId);
+        if (!material) return;
+
+        activeModalMaterialId = materialId;
+        lastTriggerButton = triggerEl || null;
+
+        modalSwatch.style.background = material.swatch;
+        modalCategory.textContent = material.category;
+        modalTitle.textContent = material.name;
+        modalDescription.textContent = material.description;
+        modalOrigin.textContent = material.origin;
+        modalPurity.textContent = material.purity;
+        modalSkinSafety.textContent = material.skinRating;
+        modalBestFor.textContent = material.bestFor;
+        modalCareTip.textContent = material.careTip;
+
+        materialNoteInput.value = getSavedNote(materialId);
+        modalNoteFeedback.textContent = "";
+        syncModalBookmarkButton();
+
+        modalBackdrop.hidden = false;
+        closeModalBtn.focus();
+      }
+
+      function closeDetailsModal() {
+        modalBackdrop.hidden = true;
+        activeModalMaterialId = null;
+        if (lastTriggerButton && typeof lastTriggerButton.focus === "function") {
+          lastTriggerButton.focus();
+        }
+      }
+
+      function resetAllFilters() {
+        activeCategory = "All";
+        searchQuery = "";
+        showSavedOnly = false;
+        searchInput.value = "";
+
+        categoryTabs.forEach((tab) => {
+          const isAll = tab.dataset.category === "All";
+          tab.classList.toggle("is-active", isAll);
+          tab.setAttribute("aria-pressed", String(isAll));
+        });
+
+        savedFilterBtn.classList.remove("is-active");
+        savedFilterBtn.setAttribute("aria-pressed", "false");
+        renderMaterialCards();
+      }
+
+      // 7. Event Listeners
+      categoryTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeCategory = tab.dataset.category || "All";
+          categoryTabs.forEach((btn) => {
+            const selected = btn === tab;
+            btn.classList.toggle("is-active", selected);
+            btn.setAttribute("aria-pressed", String(selected));
+          });
+          renderMaterialCards();
+        });
+      });
+
+      savedFilterBtn.addEventListener("click", () => {
+        showSavedOnly = !showSavedOnly;
+        savedFilterBtn.classList.toggle("is-active", showSavedOnly);
+        savedFilterBtn.setAttribute("aria-pressed", String(showSavedOnly));
+        renderMaterialCards();
+      });
+
+      searchInput.addEventListener("input", (event) => {
+        searchQuery = event.target.value;
+        renderMaterialCards();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        searchInput.focus();
+        renderMaterialCards();
+      });
+
+      resetFiltersBtn.addEventListener("click", resetAllFilters);
+
+      // Event delegation for card "View Details" and "Bookmark" buttons
+      materialsGrid.addEventListener("click", (event) => {
+        const actionBtn = event.target.closest("button[data-action]");
+        if (!actionBtn) return;
+
+        const materialId = actionBtn.dataset.id;
+        if (actionBtn.dataset.action === "details") {
+          openDetailsModal(materialId, actionBtn);
+        } else if (actionBtn.dataset.action === "bookmark") {
+          toggleBookmark(materialId);
+        }
+      });
+
+      modalBookmarkBtn.addEventListener("click", () => {
+        if (!activeModalMaterialId) return;
+        toggleBookmark(activeModalMaterialId);
+      });
+
+      saveNoteBtn.addEventListener("click", () => {
+        if (!activeModalMaterialId) return;
+        const noteText = materialNoteInput.value.trim();
+
+        if (noteText) {
+          savedData.notes[activeModalMaterialId] = noteText;
+          // Auto-bookmark when saving a personal note so it appears in Saved Bookmarks
+          if (!isBookmarked(activeModalMaterialId)) {
+            savedData.bookmarks = [...savedData.bookmarks, activeModalMaterialId];
+          }
+          modalNoteFeedback.textContent = "Note saved to this browser.";
+        } else {
+          delete savedData.notes[activeModalMaterialId];
+          modalNoteFeedback.textContent = "Empty note cleared.";
+        }
+
+        persistSavedData(savedData);
+        syncModalBookmarkButton();
+        renderMaterialCards();
+      });
+
+      clearNoteBtn.addEventListener("click", () => {
+        if (!activeModalMaterialId) return;
+        materialNoteInput.value = "";
+        delete savedData.notes[activeModalMaterialId];
+        persistSavedData(savedData);
+        modalNoteFeedback.textContent = "Saved note removed.";
+        renderMaterialCards();
+      });
+
+      closeModalBtn.addEventListener("click", closeDetailsModal);
+
+      modalBackdrop.addEventListener("click", (event) => {
+        if (event.target === modalBackdrop) {
+          closeDetailsModal();
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !modalBackdrop.hidden) {
+          closeDetailsModal();
+        }
+      });
+
+      // 8. Initialize Page on Load
+      document.addEventListener("DOMContentLoaded", () => {
+        renderMaterialCards();
+        renderComparisonTable();
+      });
+    })();
+  </script>
 </body>
 </html>

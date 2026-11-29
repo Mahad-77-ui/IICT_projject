@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="gstdBg" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#442516"/>
+      <stop offset="60%" stop-color="#24130B"/>
+      <stop offset="100%" stop-color="#0E0604"/>
+    </radialGradient>
+    <radialGradient id="sunbeam" cx="50%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#FFE8B5" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#C29963" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#C29963" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="brassLamp" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0D4"/>
+      <stop offset="45%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#6E4017"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#gstdBg)"/>
+  <rect x="20" y="20" width="760" height="560" fill="none" stroke="#C29963" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Atmospheric Studio Arched Window (South Asian Jharokha Arch) -->
+  <g transform="translate(400, 60)">
+    <path d="M-140 220 L-140 100 C-140 0 0 -40 0 -40 C0 -40 140 0 140 100 L140 220 Z" fill="#2E180E" stroke="#C29963" stroke-width="1.5" opacity="0.8"/>
+    <!-- Jaali Latticework in window -->
+    <g opacity="0.18" stroke="#FFE4AD" stroke-width="1">
+      <line x1="-120" y1="20" x2="120" y2="20"/>
+      <line x1="-120" y1="60" x2="120" y2="60"/>
+      <line x1="-120" y1="100" x2="120" y2="100"/>
+      <line x1="-120" y1="140" x2="120" y2="140"/>
+      <line x1="-120" y1="180" x2="120" y2="180"/>
+      <line x1="-80" y1="0" x2="-80" y2="220"/>
+      <line x1="-40" y1="-20" x2="-40" y2="220"/>
+      <line x1="0" y1="-35" x2="0" y2="220"/>
+      <line x1="40" y1="-20" x2="40" y2="220"/>
+      <line x1="80" y1="0" x2="80" y2="220"/>
+    </g>
+  </g>
+
+  <!-- Sunbeam wash pouring into the atelier -->
+  <polygon points="400,20 100,600 700,600" fill="url(#sunbeam)"/>
+
+  <!-- Hanging Brass Jeweller's Work Lamp -->
+  <g transform="translate(240, 0)">
+    <line x1="0" y1="0" x2="0" y2="140" stroke="#C29963" stroke-width="2"/>
+    <path d="M-35 180 L35 180 L20 140 L-20 140 Z" fill="url(#brassLamp)" stroke="#5E3A24" stroke-width="1.5"/>
+    <ellipse cx="0" cy="180" rx="35" ry="12" fill="#FFF2CF"/>
+    <circle cx="0" cy="185" r="14" fill="#FFF"/>
+  </g>
+
+  <!-- Second Work Lamp Right -->
+  <g transform="translate(560, 0)">
+    <line x1="0" y1="0" x2="0" y2="140" stroke="#C29963" stroke-width="2"/>
+    <path d="M-35 180 L35 180 L20 140 L-20 140 Z" fill="url(#brassLamp)" stroke="#5E3A24" stroke-width="1.5"/>
+    <ellipse cx="0" cy="180" rx="35" ry="12" fill="#FFF2CF"/>
+    <circle cx="0" cy="185" r="14" fill="#FFF"/>
+  </g>
+
+  <!-- Main Wooden Jeweller Benches Array (Rows of 3 Craft Bays) -->
+  <rect x="0" y="380" width="800" height="220" fill="#1C0E06"/>
+  <line x1="0" y1="380" x2="800" y2="380" stroke="#C29963" stroke-width="1.5" opacity="0.4"/>
+
+  <!-- Bay 1 Left -->
+  <g transform="translate(140, 380)">
+    <polygon points="-50,0 50,0 35,90 -35,90" fill="#2E170C" stroke="#5E3A24" stroke-width="1"/>
+    <!-- Bench pin -->
+    <polygon points="-15,0 15,0 10,40 -10,40" fill="#422212"/>
+    <!-- Leather sweeps skin catch tray -->
+    <path d="M-70 20 Q0 120 70 20" fill="none" stroke="#674228" stroke-width="4"/>
+  </g>
+
+  <!-- Bay 2 Center -->
+  <g transform="translate(400, 380)">
+    <polygon points="-60,0 60,0 45,100 -45,100" fill="#2E170C" stroke="#5E3A24" stroke-width="1"/>
+    <!-- Bench pin -->
+    <polygon points="-18,0 18,0 12,45 -12,45" fill="#422212"/>
+    <!-- Mandrel resting on bench -->
+    <line x1="-70" y1="15" x2="-25" y2="10" stroke="#D0D0D0" stroke-width="6"/>
+  </g>
+
+  <!-- Bay 3 Right -->
+  <g transform="translate(660, 380)">
+    <polygon points="-50,0 50,0 35,90 -35,90" fill="#2E170C" stroke="#5E3A24" stroke-width="1"/>
+    <!-- Bench pin -->
+    <polygon points="-15,0 15,0 10,40 -10,40" fill="#422212"/>
+    <circle cx="35" cy="20" r="12" fill="#C29963" opacity="0.7"/>
+  </g>
+
+  <!-- Tool Rack along rear wall -->
+  <rect x="100" y="300" width="600" height="20" rx="3" fill="#2C150A" stroke="#5E3A24" stroke-width="1"/>
+  <!-- Hanging pliers & hammers -->
+  <g opacity="0.8">
+    <line x1="140" y1="310" x2="140" y2="350" stroke="#888" stroke-width="5"/>
+    <line x1="200" y1="310" x2="200" y2="355" stroke="#C29963" stroke-width="4"/>
+    <line x1="260" y1="310" x2="260" y2="360" stroke="#888" stroke-width="5"/>
+    <line x1="540" y1="310" x2="540" y2="355" stroke="#C29963" stroke-width="4"/>
+    <line x1="600" y1="310" x2="600" y2="350" stroke="#888" stroke-width="5"/>
+    <line x1="660" y1="310" x2="660" y2="360" stroke="#C29963" stroke-width="5"/>
+  </g>
+
+  <!-- Title Overlay Plaque -->
+  <g transform="translate(50, 60)">
+    <text font-family="'Palatino Linotype', serif" font-size="14" fill="#C29963" letter-spacing="3">THE HERITAGE ATELIER</text>
+  </g>
+</svg>
