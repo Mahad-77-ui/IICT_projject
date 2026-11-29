@@ -58,9 +58,248 @@
 
     <section class="section">
       <div class="container">
-        <div class="placeholder-panel">
-          <h2>Order Lookup &amp; Progress Timeline</h2>
-          <p>Placeholder for order ID lookup form and step-by-step status tracker (Order Placed &rarr; Crafting &rarr; Quality Check &rarr; Dispatched &rarr; Delivered).</p>
+        <!-- 1. Order Lookup Bar Card -->
+        <div class="card track-lookup-card">
+          <form class="track-lookup-form" id="track-form" onsubmit="return false;">
+            <div class="track-search-row">
+              <div class="track-input-wrap">
+                <svg class="track-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="text"
+                  id="track-order-id"
+                  class="track-input"
+                  placeholder="Order Tracking ID (ZVR-2026-24XX)"
+                  value="ZVR-2026-2401"
+                  aria-label="Order Tracking ID"
+                  required
+                >
+              </div>
+              <button type="submit" id="track-submit-btn" class="btn btn-primary track-btn">
+                Track Order
+              </button>
+            </div>
+
+            <!-- Quick Clickable Sample Order ID Pills -->
+            <div class="track-samples-row">
+              <span class="track-samples-label">Quick Sample IDs:</span>
+              <div class="track-samples-pills">
+                <button type="button" class="track-pill is-active" data-id="ZVR-2026-2401">
+                  <strong>ZVR-2026-2401</strong> <span class="track-pill-status">(In Transit)</span>
+                </button>
+                <button type="button" class="track-pill" data-id="ZVR-2026-1984">
+                  <strong>ZVR-2026-1984</strong> <span class="track-pill-status">(Delivered)</span>
+                </button>
+                <button type="button" class="track-pill" data-id="ZVR-2026-2510">
+                  <strong>ZVR-2026-2510</strong> <span class="track-pill-status">(Artisan Crafting)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Inline Error Container -->
+            <div id="track-error" class="track-error-msg" hidden role="alert">
+              Order ID not found. Please verify your tracking ID or try one of the sample orders above.
+            </div>
+          </form>
+        </div>
+
+        <!-- 2. 5-Stage Progress Stepper & Status Timeline Card -->
+        <div class="card track-progress-card" id="track-progress-panel">
+          <div class="track-progress-header">
+            <div>
+              <span class="track-eyebrow">Shipment Status</span>
+              <h2 class="track-status-title" id="track-status-heading">Dispatched &mdash; In Transit</h2>
+            </div>
+            <div class="track-status-meta">
+              <span class="track-badge-live">Live Courier Sync</span>
+              <span class="track-est-badge">Est. Delivery: <strong id="track-est-date">Nov 30, 2026</strong></span>
+            </div>
+          </div>
+
+          <!-- 5-Stage Stepper -->
+          <div class="track-stepper-wrap">
+            <ol class="track-stepper" id="track-stepper" aria-label="Order progress">
+              <!-- Stage 1: Completed -->
+              <li class="track-step is-completed">
+                <div class="track-step-node">
+                  <span class="track-step-icon" aria-hidden="true">&#10003;</span>
+                </div>
+                <div class="track-step-content">
+                  <span class="track-step-name">1. Order Placed</span>
+                  <span class="track-step-time">Nov 25 &middot; Confirmed</span>
+                </div>
+                <div class="track-step-arrow" aria-hidden="true">&rarr;</div>
+              </li>
+
+              <!-- Stage 2: Completed -->
+              <li class="track-step is-completed">
+                <div class="track-step-node">
+                  <span class="track-step-icon" aria-hidden="true">&#10003;</span>
+                </div>
+                <div class="track-step-content">
+                  <span class="track-step-name">2. Artisan Crafting</span>
+                  <span class="track-step-time">Nov 26 &middot; Handcrafted</span>
+                </div>
+                <div class="track-step-arrow" aria-hidden="true">&rarr;</div>
+              </li>
+
+              <!-- Stage 3: Completed -->
+              <li class="track-step is-completed">
+                <div class="track-step-node">
+                  <span class="track-step-icon" aria-hidden="true">&#10003;</span>
+                </div>
+                <div class="track-step-content">
+                  <span class="track-step-name">3. Quality Check</span>
+                  <span class="track-step-time">Nov 27 &middot; 18k Assay Passed</span>
+                </div>
+                <div class="track-step-arrow" aria-hidden="true">&rarr;</div>
+              </li>
+
+              <!-- Stage 4: Active Current Stage -->
+              <li class="track-step is-active" aria-current="step">
+                <div class="track-step-node">
+                  <span class="track-step-pulse" aria-hidden="true"></span>
+                  <span class="track-step-icon" aria-hidden="true">&#9679;</span>
+                </div>
+                <div class="track-step-content">
+                  <span class="track-step-name">4. Dispatched (In Transit)</span>
+                  <span class="track-step-time">Nov 28 &middot; On Route</span>
+                </div>
+                <div class="track-step-arrow" aria-hidden="true">&rarr;</div>
+              </li>
+
+              <!-- Stage 5: Upcoming Stage -->
+              <li class="track-step is-upcoming">
+                <div class="track-step-node">
+                  <span class="track-step-icon" aria-hidden="true">5</span>
+                </div>
+                <div class="track-step-content">
+                  <span class="track-step-name">5. Delivered</span>
+                  <span class="track-step-time">Pending Delivery</span>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- 3-Column Milestone Status Cards Row -->
+          <div class="track-milestones-row" id="track-milestones-row">
+            <!-- Milestone 1 -->
+            <div class="track-milestone-card">
+              <div class="track-milestone-tag">Progress Status Tracker</div>
+              <div class="track-milestone-date">Nov 26, 2026 &middot; 11:30 AM</div>
+              <div class="track-milestone-hub">Islamabad Heritage Studio</div>
+              <p class="track-milestone-note">Handcrafted &amp; stone-set by Ustad Kamran at the bench. Raw gold vermeil casting passed structural review.</p>
+            </div>
+
+            <!-- Milestone 2 -->
+            <div class="track-milestone-card">
+              <div class="track-milestone-tag">Progress Status Tracker</div>
+              <div class="track-milestone-date">Nov 27, 2026 &middot; 04:15 PM</div>
+              <div class="track-milestone-hub">Zaverat QA &amp; Assay Lab, Rawalpindi</div>
+              <p class="track-milestone-note">Passed 10-point structural integrity, gemstone prong alignment, and foil-backing quality inspection.</p>
+            </div>
+
+            <!-- Milestone 3 -->
+            <div class="track-milestone-card is-active-milestone">
+              <div class="track-milestone-tag">Tracking Timeline</div>
+              <div class="track-milestone-date">Nov 28, 2026 &middot; 09:40 AM</div>
+              <div class="track-milestone-hub">TCS Hub &middot; F-7/2 Islamabad Express</div>
+              <p class="track-milestone-note">Parcel secured in tamper-evident insured lockbox and assigned to courier vehicle for priority residential transit.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Order Details & Delivery Info Card -->
+        <div class="card track-details-card" id="track-details-panel">
+          <h2 class="track-card-title">Order Details &amp; Delivery Info</h2>
+
+          <div class="track-details-grid">
+            <!-- Left Details: Shipping & Customer Information -->
+            <div class="track-details-col">
+              <h3 class="track-subheading">Shipping &amp; Recipient Details</h3>
+              <dl class="track-info-list">
+                <div class="track-info-row">
+                  <dt>Tracking Code</dt>
+                  <dd><span class="track-code-pill" id="track-display-code">ZVR-2026-2401</span></dd>
+                </div>
+                <div class="track-info-row">
+                  <dt>Recipient</dt>
+                  <dd id="track-recipient-name">Hasana Fatima</dd>
+                </div>
+                <div class="track-info-row">
+                  <dt>Contact</dt>
+                  <dd id="track-recipient-contact">+92 300 2026960 &middot; hasana@example.com</dd>
+                </div>
+                <div class="track-info-row">
+                  <dt>Delivery Address</dt>
+                  <dd id="track-delivery-address">House 14, Street 28, Sector F-7/2, Islamabad</dd>
+                </div>
+                <div class="track-info-row">
+                  <dt>City</dt>
+                  <dd id="track-delivery-city">Islamabad</dd>
+                </div>
+                <div class="track-info-row">
+                  <dt>Payment Method</dt>
+                  <dd><span class="track-pay-badge" id="track-payment-method">Cash on Delivery (COD)</span></dd>
+                </div>
+                <div class="track-info-row">
+                  <dt>Estimated Delivery</dt>
+                  <dd id="track-delivery-eta">Nov 30, 2026 (1&ndash;2 Business Days)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Right Details: Courier Partner & Ordered Items -->
+            <div class="track-details-col">
+              <h3 class="track-subheading">Courier &amp; Ordered Items</h3>
+              <div class="track-courier-box">
+                <span class="track-courier-icon" aria-hidden="true">&#128666;</span>
+                <div>
+                  <div class="track-courier-name" id="track-courier-name">TCS Insured Express</div>
+                  <div class="track-courier-waybill">Waybill: <strong id="track-waybill">TCS-EXP-992014</strong> &middot; Verified Courier Route</div>
+                </div>
+              </div>
+
+              <!-- Product Item List with 1:1 Thumbnail -->
+              <div class="track-items-list" id="track-items-list">
+                <div class="track-item-row">
+                  <div class="track-item-media">
+                    <img
+                      src="../images/products/placeholder-necklace.svg"
+                      alt="Mehrunisa Kundan Choker"
+                      width="54"
+                      height="54"
+                      class="track-item-img"
+                      onerror="this.onerror=null;this.src='../images/products/placeholder-necklace.svg';"
+                    >
+                  </div>
+                  <div class="track-item-details">
+                    <div class="track-item-title">Mehrunisa Kundan Choker &times; 1</div>
+                    <div class="track-item-meta">18k Gold Vermeil &middot; Kundan &amp; Polki Stones</div>
+                  </div>
+                  <div class="track-item-price">PKR 14,500</div>
+                </div>
+              </div>
+
+              <!-- Cost Breakdown & Final Total -->
+              <div class="track-summary-box">
+                <div class="track-summary-line">
+                  <span>Subtotal</span>
+                  <span id="track-subtotal">PKR 14,500</span>
+                </div>
+                <div class="track-summary-line">
+                  <span>Insured Shipping</span>
+                  <span class="track-free-text">FREE</span>
+                </div>
+                <div class="track-summary-line track-total-row">
+                  <span>Final Total</span>
+                  <strong class="track-total-price" id="track-total">PKR 14,500</strong>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -117,5 +356,554 @@
   <script src="../js/data.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/app.js"></script>
+  <script>
+  (function () {
+    'use strict';
+
+    // 1. Built-In Realistic Demo Orders
+    const DEMO_ORDERS = {
+      'ZVR-2026-2401': {
+        id: 'ZVR-2026-2401',
+        stage: 4,
+        status: 'Dispatched (In Transit)',
+        statusTitle: 'Dispatched — In Transit',
+        estimatedDelivery: 'Nov 30, 2026',
+        etaBadge: 'Nov 30, 2026 (1–2 Business Days)',
+        recipient: 'Hasana Fatima',
+        contact: '+92 300 2026960 · hasana@example.com',
+        address: 'House 14, Street 28, Sector F-7/2, Islamabad',
+        city: 'Islamabad',
+        paymentMethod: 'Cash on Delivery (COD)',
+        courier: 'TCS Insured Express',
+        waybill: 'TCS-EXP-992014',
+        items: [
+          {
+            name: 'Mehrunisa Kundan Choker × 1',
+            meta: '18k Gold Vermeil · Kundan & Polki Stones',
+            price: 'PKR 14,500',
+            image: '../images/products/placeholder-necklace.svg'
+          }
+        ],
+        subtotal: 'PKR 14,500',
+        shipping: 'FREE',
+        total: 'PKR 14,500',
+        stepperSteps: [
+          { name: '1. Order Placed', time: 'Nov 25 · Confirmed' },
+          { name: '2. Artisan Crafting', time: 'Nov 26 · Handcrafted' },
+          { name: '3. Quality Check', time: 'Nov 27 · 18k Assay Passed' },
+          { name: '4. Dispatched (In Transit)', time: 'Nov 28 · On Route' },
+          { name: '5. Delivered', time: 'Pending Delivery' }
+        ],
+        milestones: [
+          {
+            tag: 'Progress Status Tracker',
+            date: 'Nov 26, 2026 · 11:30 AM',
+            hub: 'Islamabad Heritage Studio',
+            note: 'Handcrafted & stone-set by Ustad Kamran at the bench. Raw gold vermeil casting passed structural review.'
+          },
+          {
+            tag: 'Progress Status Tracker',
+            date: 'Nov 27, 2026 · 04:15 PM',
+            hub: 'Zaverat QA & Assay Lab, Rawalpindi',
+            note: 'Passed 10-point structural integrity, gemstone prong alignment, and foil-backing quality inspection.'
+          },
+          {
+            tag: 'Tracking Timeline',
+            date: 'Nov 28, 2026 · 09:40 AM',
+            hub: 'TCS Hub · F-7/2 Islamabad Express',
+            note: 'Parcel secured in tamper-evident insured lockbox and assigned to courier vehicle for priority residential transit.',
+            active: true
+          }
+        ]
+      },
+
+      'ZVR-2026-1984': {
+        id: 'ZVR-2026-1984',
+        stage: 5,
+        status: 'Delivered',
+        statusTitle: 'Delivered & Signed',
+        estimatedDelivery: 'Delivered on Nov 27, 2026',
+        etaBadge: 'Delivered (Nov 27, 2026 · 01:45 PM)',
+        recipient: 'Ayesha Malik',
+        contact: '+92 321 4455667 · ayesha.m@example.com',
+        address: 'Apartment 4B, Gulberg Greens, Block C, Lahore',
+        city: 'Lahore',
+        paymentMethod: 'Paid via Visa Card',
+        courier: 'Leopards Overnight Express',
+        waybill: 'LEO-LHR-882190',
+        items: [
+          {
+            name: 'Lahori Jhumka Drops × 1',
+            meta: '925 Sterling Silver · Freshwater Pearls',
+            price: 'PKR 4,800',
+            image: '../images/products/placeholder-earrings.svg'
+          },
+          {
+            name: 'Sufi Signet Ring × 1',
+            meta: '22k Gold Plated Brass · Persian Engraving',
+            price: 'PKR 3,900',
+            image: '../images/products/placeholder-ring.svg'
+          }
+        ],
+        subtotal: 'PKR 8,700',
+        shipping: 'FREE',
+        total: 'PKR 8,700',
+        stepperSteps: [
+          { name: '1. Order Placed', time: 'Nov 23 · Confirmed' },
+          { name: '2. Artisan Crafting', time: 'Nov 24 · Bench Completed' },
+          { name: '3. Quality Check', time: 'Nov 25 · Assay Passed' },
+          { name: '4. Dispatched (In Transit)', time: 'Nov 26 · Handed to Courier' },
+          { name: '5. Delivered', time: 'Nov 27 · Signed & Received' }
+        ],
+        milestones: [
+          {
+            tag: 'Progress Status Tracker',
+            date: 'Nov 24, 2026 · 02:15 PM',
+            hub: 'Zaverat Artisan Bench, Lahore',
+            note: 'Hand-turned sterling silver filigree jhumkas and engraved ring finalized by master artisan.'
+          },
+          {
+            tag: 'Progress Status Tracker',
+            date: 'Nov 26, 2026 · 08:30 AM',
+            hub: 'Leopards Sorting Hub, Cargo Terminal Lahore',
+            note: 'Dispatched from facility and transferred to local express delivery van for delivery.'
+          },
+          {
+            tag: 'Tracking Timeline',
+            date: 'Nov 27, 2026 · 01:45 PM',
+            hub: 'Gulberg Greens Delivery Office, Lahore',
+            note: 'Delivered safely and received by recipient with digital confirmation signature.',
+            active: true
+          }
+        ]
+      },
+
+      'ZVR-2026-2510': {
+        id: 'ZVR-2026-2510',
+        stage: 2,
+        status: 'Artisan Crafting',
+        statusTitle: 'Artisan Bench Crafting',
+        estimatedDelivery: 'Dec 04, 2026',
+        etaBadge: 'Dec 04, 2026 (In Studio Production)',
+        recipient: 'Zainab Tariq',
+        contact: '+92 333 5512348 · zainab.t@example.com',
+        address: 'Bungalow 82, Street 15, DHA Phase 5, Karachi',
+        city: 'Karachi',
+        paymentMethod: 'Cash on Delivery (COD)',
+        courier: 'TCS Insured Air Cargo (Scheduled)',
+        waybill: 'TCS-KHI-401182',
+        items: [
+          {
+            name: 'Chitrali Filigree Cuff × 1',
+            meta: 'Antique Brass & Silver Foil Filigree',
+            price: 'PKR 6,800',
+            image: '../images/products/placeholder-cuff.svg'
+          }
+        ],
+        subtotal: 'PKR 6,800',
+        shipping: 'FREE',
+        total: 'PKR 6,800',
+        stepperSteps: [
+          { name: '1. Order Placed', time: 'Nov 28 · Payment Confirmed' },
+          { name: '2. Artisan Crafting', time: 'Nov 29 · Bench In Progress' },
+          { name: '3. Quality Check', time: 'Pending QA Assay' },
+          { name: '4. Dispatched (In Transit)', time: 'Pending Dispatch' },
+          { name: '5. Delivered', time: 'Pending Delivery' }
+        ],
+        milestones: [
+          {
+            tag: 'Progress Status Tracker',
+            date: 'Nov 28, 2026 · 10:00 AM',
+            hub: 'Zaverat Web Portal',
+            note: 'Bespoke cuff order confirmed and allocated to Peshawar filigree artisan Tariq.'
+          },
+          {
+            tag: 'Progress Status Tracker',
+            date: 'Nov 29, 2026 · 09:15 AM',
+            hub: 'Heritage Filigree Studio, Peshawar',
+            note: 'Artisan Tariq shaping and twisting delicate brass wirework on custom mandrel.',
+            active: true
+          },
+          {
+            tag: 'Tracking Timeline',
+            date: 'Nov 29, 2026 · 12:00 PM',
+            hub: 'Bench Stage Update',
+            note: 'Filigree wire soldering completed; preparing for polishing and ultrasonic cleaning.'
+          }
+        ]
+      }
+    };
+
+    // 2. Normalize stored order from checkout.html
+    function normalizeStoredOrder(raw) {
+      if (!raw || !raw.tracking) return null;
+      const trackingCode = raw.tracking.toUpperCase();
+      const info = raw.shippingInfo || {};
+      const totals = raw.totals || {};
+      const placedDate = raw.placedAt ? new Date(raw.placedAt) : new Date();
+      const dateStr = placedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      const etaDate = new Date(placedDate.getTime() + 3 * 24 * 60 * 60 * 1000);
+      const etaStr = etaDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+
+      const payMap = {
+        cod: 'Cash on Delivery (COD)',
+        card: 'Paid via Debit / Credit Card',
+        jazzcash: 'Paid via JazzCash / EasyPaisa',
+        ibft: 'Direct Bank Transfer (IBFT)'
+      };
+      const paymentText = payMap[raw.paymentMethod] || raw.paymentMethod || 'Cash on Delivery (COD)';
+
+      const isExpress = info.delivery === 'express';
+      const courierName = isExpress ? 'TCS Insured Express (Air Cargo)' : 'Standard Insured Courier';
+      const waybillCode = 'TCS-' + trackingCode.replace(/[^A-Z0-9]/gi, '').slice(-6) + '-PK';
+
+      const itemsList = Array.isArray(raw.items) && raw.items.length > 0
+        ? raw.items.map(function (it) {
+            let img = it.image || '../images/products/placeholder-necklace.svg';
+            if (img.startsWith('images/')) img = '../' + img;
+            const unitPrice = Number(it.price) || 0;
+            const qty = Number(it.quantity) || 1;
+            return {
+              name: `${it.name || 'Handcrafted Jewellery'} × ${qty}`,
+              meta: it.material || it.metal || '18k Gold Vermeil & Stones',
+              price: 'PKR ' + (unitPrice * qty).toLocaleString(),
+              image: img
+            };
+          })
+        : [
+            {
+              name: 'Mehrunisa Kundan Choker × 1',
+              meta: '18k Gold Vermeil · Kundan & Polki Stones',
+              price: 'PKR 14,500',
+              image: '../images/products/placeholder-necklace.svg'
+            }
+          ];
+
+      const subtotalVal = totals.subtotal !== undefined ? Number(totals.subtotal) : 14500;
+      const shippingVal = totals.shipping !== undefined ? Number(totals.shipping) : 0;
+      const totalVal = totals.total !== undefined ? Number(totals.total) : subtotalVal + shippingVal;
+
+      return {
+        id: trackingCode,
+        stage: 1,
+        status: 'Order Placed',
+        statusTitle: 'Order Placed & Confirmed',
+        estimatedDelivery: etaStr,
+        etaBadge: `${etaStr} (1–3 Business Days)`,
+        recipient: info.fullName || 'Valued Patron',
+        contact: `${info.phone || '+92 300 0000000'}${info.email ? ' · ' + info.email : ''}`,
+        address: `${info.address || 'Street Address'}${info.apartment ? ', ' + info.apartment : ''}`,
+        city: info.city || 'Islamabad',
+        paymentMethod: paymentText,
+        courier: courierName,
+        waybill: waybillCode,
+        items: itemsList,
+        subtotal: 'PKR ' + subtotalVal.toLocaleString(),
+        shipping: shippingVal === 0 ? 'FREE' : 'PKR ' + shippingVal.toLocaleString(),
+        total: 'PKR ' + totalVal.toLocaleString(),
+        stepperSteps: [
+          { name: '1. Order Placed', time: `${dateStr} · Confirmed` },
+          { name: '2. Artisan Crafting', time: 'Scheduled for Bench' },
+          { name: '3. Quality Check', time: 'Pending QA Assay' },
+          { name: '4. Dispatched (In Transit)', time: 'Pending Dispatch' },
+          { name: '5. Delivered', time: 'Pending Delivery' }
+        ],
+        milestones: [
+          {
+            tag: 'Progress Status Tracker',
+            date: `${dateStr} · Checkout`,
+            hub: 'Zaverat Digital Gateway',
+            note: 'Order confirmed and verified via checkout. Precious metals allocated for atelier workshop bench.',
+            active: true
+          },
+          {
+            tag: 'Progress Status Tracker',
+            date: 'Upcoming Business Day',
+            hub: 'Islamabad Heritage Studio',
+            note: 'Master jeweller queued to prepare materials and initialize stone seating and casting.'
+          },
+          {
+            tag: 'Tracking Timeline',
+            date: 'Pending Handcrafted Dispatch',
+            hub: `${info.city || 'Regional'} Courier Express Line`,
+            note: 'Insured parcel envelope reserved with tamper-evident seal.'
+          }
+        ]
+      };
+    }
+
+    // 3. Look up order
+    function findOrder(rawId) {
+      if (!rawId) return null;
+      const cleanId = rawId.replace(/^#/, '').trim().toUpperCase();
+
+      // Check Demo Orders
+      if (DEMO_ORDERS[cleanId]) return DEMO_ORDERS[cleanId];
+
+      // Check localStorage zaverat_last_order
+      try {
+        const lastRaw = localStorage.getItem('zaverat_last_order');
+        if (lastRaw) {
+          const parsed = JSON.parse(lastRaw);
+          if (parsed && parsed.tracking && parsed.tracking.replace(/^#/, '').trim().toUpperCase() === cleanId) {
+            return normalizeStoredOrder(parsed);
+          }
+        }
+      } catch (e) {}
+
+      // Check localStorage zaverat_orders
+      try {
+        const listRaw = localStorage.getItem('zaverat_orders');
+        if (listRaw) {
+          const list = JSON.parse(listRaw);
+          if (Array.isArray(list)) {
+            const found = list.find(o => o.tracking && o.tracking.replace(/^#/, '').trim().toUpperCase() === cleanId);
+            if (found) return normalizeStoredOrder(found);
+          }
+        }
+      } catch (e) {}
+
+      return null;
+    }
+
+    // 4. Render Stepper
+    function renderStepper(order) {
+      const stepper = document.getElementById('track-stepper');
+      if (!stepper) return;
+
+      const stepsData = order.stepperSteps || [
+        { name: '1. Order Placed', time: 'Confirmed' },
+        { name: '2. Artisan Crafting', time: 'Handcrafted' },
+        { name: '3. Quality Check', time: '18k Assay Passed' },
+        { name: '4. Dispatched (In Transit)', time: 'On Route' },
+        { name: '5. Delivered', time: 'Pending Delivery' }
+      ];
+
+      let html = '';
+      for (let i = 1; i <= 5; i++) {
+        const step = stepsData[i - 1] || { name: `Stage ${i}`, time: '' };
+        const isCompleted = i < order.stage;
+        const isActive = i === order.stage;
+
+        let statusClass = 'is-upcoming';
+        if (isCompleted) statusClass = 'is-completed';
+        else if (isActive) statusClass = 'is-active';
+
+        const ariaCurrent = isActive ? ' aria-current="step"' : '';
+
+        let nodeInner = '';
+        if (isCompleted) {
+          nodeInner = '<span class="track-step-icon" aria-hidden="true">&#10003;</span>';
+        } else if (isActive) {
+          nodeInner = '<span class="track-step-pulse" aria-hidden="true"></span><span class="track-step-icon" aria-hidden="true">&#9679;</span>';
+        } else {
+          nodeInner = `<span class="track-step-icon" aria-hidden="true">${i}</span>`;
+        }
+
+        const arrowHtml = i < 5 ? '<div class="track-step-arrow" aria-hidden="true">&rarr;</div>' : '';
+
+        html += `
+          <li class="track-step ${statusClass}"${ariaCurrent}>
+            <div class="track-step-node">
+              ${nodeInner}
+            </div>
+            <div class="track-step-content">
+              <span class="track-step-name">${step.name}</span>
+              <span class="track-step-time">${step.time}</span>
+            </div>
+            ${arrowHtml}
+          </li>
+        `;
+      }
+      stepper.innerHTML = html;
+    }
+
+    // 5. Render Milestones
+    function renderMilestones(order) {
+      const container = document.getElementById('track-milestones-row');
+      if (!container) return;
+
+      const list = order.milestones || [];
+      container.innerHTML = list.map(m => `
+        <div class="track-milestone-card${m.active ? ' is-active-milestone' : ''}">
+          <div class="track-milestone-tag">${m.tag}</div>
+          <div class="track-milestone-date">${m.date}</div>
+          <div class="track-milestone-hub">${m.hub}</div>
+          <p class="track-milestone-note">${m.note}</p>
+        </div>
+      `).join('');
+    }
+
+    // 6. Render Order Details
+    function renderOrderDetails(order) {
+      const heading = document.getElementById('track-status-heading');
+      if (heading) heading.textContent = order.statusTitle || order.status;
+
+      const estBadge = document.getElementById('track-est-date');
+      if (estBadge) estBadge.textContent = order.estimatedDelivery;
+
+      const codePill = document.getElementById('track-display-code');
+      if (codePill) codePill.textContent = order.id;
+
+      const recipient = document.getElementById('track-recipient-name');
+      if (recipient) recipient.textContent = order.recipient;
+
+      const contact = document.getElementById('track-recipient-contact');
+      if (contact) contact.textContent = order.contact;
+
+      const address = document.getElementById('track-delivery-address');
+      if (address) address.textContent = order.address;
+
+      const city = document.getElementById('track-delivery-city');
+      if (city) city.textContent = order.city;
+
+      const payMethod = document.getElementById('track-payment-method');
+      if (payMethod) payMethod.textContent = order.paymentMethod;
+
+      const eta = document.getElementById('track-delivery-eta');
+      if (eta) eta.textContent = order.etaBadge || order.estimatedDelivery;
+
+      const courier = document.getElementById('track-courier-name');
+      if (courier) courier.textContent = order.courier;
+
+      const waybill = document.getElementById('track-waybill');
+      if (waybill) waybill.textContent = order.waybill;
+
+      const itemsList = document.getElementById('track-items-list');
+      if (itemsList && Array.isArray(order.items)) {
+        itemsList.innerHTML = order.items.map(it => `
+          <div class="track-item-row">
+            <div class="track-item-media">
+              <img
+                src="${it.image || '../images/products/placeholder-necklace.svg'}"
+                alt="${it.name}"
+                width="54"
+                height="54"
+                class="track-item-img"
+                onerror="this.onerror=null;this.src='../images/products/placeholder-necklace.svg';"
+              >
+            </div>
+            <div class="track-item-details">
+              <div class="track-item-title">${it.name}</div>
+              <div class="track-item-meta">${it.meta || ''}</div>
+            </div>
+            <div class="track-item-price">${it.price}</div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = document.getElementById('track-subtotal');
+      if (subtotal) subtotal.textContent = order.subtotal;
+
+      const total = document.getElementById('track-total');
+      if (total) total.textContent = order.total;
+    }
+
+    // 7. Core Load Function
+    function loadOrder(trackingId, updateUrl) {
+      const errorEl = document.getElementById('track-error');
+      const inputEl = document.getElementById('track-order-id');
+
+      const order = findOrder(trackingId);
+      if (!order) {
+        if (errorEl) {
+          errorEl.textContent = 'Tracking ID not found. Please check your order confirmation or try one of the sample IDs above.';
+          errorEl.hidden = false;
+        }
+        return false;
+      }
+
+      if (errorEl) errorEl.hidden = true;
+      if (inputEl) inputEl.value = order.id;
+
+      renderStepper(order);
+      renderMilestones(order);
+      renderOrderDetails(order);
+
+      // Highlight matching pill
+      document.querySelectorAll('.track-pill').forEach(pill => {
+        if (pill.dataset.id && pill.dataset.id.toUpperCase() === order.id.toUpperCase()) {
+          pill.classList.add('is-active');
+        } else {
+          pill.classList.remove('is-active');
+        }
+      });
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const newUrl = window.location.pathname + '?order=' + encodeURIComponent(order.id);
+        window.history.replaceState({ orderId: order.id }, '', newUrl);
+      }
+
+      return true;
+    }
+
+    // 8. Event Listeners
+    const form = document.getElementById('track-form');
+    const input = document.getElementById('track-order-id');
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const val = input ? input.value : '';
+        loadOrder(val, true);
+      });
+    }
+
+    document.querySelectorAll('.track-pill').forEach(pill => {
+      pill.addEventListener('click', function () {
+        const id = this.dataset.id;
+        if (id) loadOrder(id, true);
+      });
+    });
+
+    // 9. Add quick pill for recent checkout order if present
+    try {
+      const lastRaw = localStorage.getItem('zaverat_last_order');
+      if (lastRaw) {
+        const lastOrder = JSON.parse(lastRaw);
+        if (lastOrder && lastOrder.tracking && !DEMO_ORDERS[lastOrder.tracking.toUpperCase()]) {
+          const pillsWrap = document.querySelector('.track-samples-pills');
+          if (pillsWrap) {
+            const pillBtn = document.createElement('button');
+            pillBtn.type = 'button';
+            pillBtn.className = 'track-pill';
+            pillBtn.dataset.id = lastOrder.tracking;
+            pillBtn.innerHTML = `<strong>${lastOrder.tracking}</strong> <span class="track-pill-status">(Recent Order)</span>`;
+            pillBtn.addEventListener('click', function () {
+              loadOrder(lastOrder.tracking, true);
+            });
+            pillsWrap.appendChild(pillBtn);
+          }
+        }
+      }
+    } catch (e) {}
+
+    // 10. Initialization Logic
+    const params = new URLSearchParams(window.location.search);
+    const queryOrder = params.get('order') || params.get('id');
+
+    if (queryOrder) {
+      loadOrder(queryOrder, false);
+    } else {
+      let loadedFromCheckout = false;
+      if (document.referrer && document.referrer.includes('checkout')) {
+        try {
+          const lastRaw = localStorage.getItem('zaverat_last_order');
+          if (lastRaw) {
+            const parsed = JSON.parse(lastRaw);
+            if (parsed && parsed.tracking) {
+              loadedFromCheckout = loadOrder(parsed.tracking, true);
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (!loadedFromCheckout) {
+        loadOrder('ZVR-2026-2401', false);
+      }
+    }
+  })();
+  </script>
 </body>
 </html>
