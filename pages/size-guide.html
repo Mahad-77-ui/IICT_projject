@@ -62,6 +62,11 @@
     <section class="section sg-section">
       <div class="container">
 
+        <!-- Quick Tip Banner -->
+        <div style="background:#f7f3eb;border-left:4px solid #c9a86a;color:#4a3b2c;padding:10px 14px;margin:12px auto;max-width:760px;font-size:0.92rem;border-radius:4px;">
+          <strong>Quick Tip:</strong> Measure the inside diameter of an existing ring in millimeters (mm) with a ruler, or wrap a strip of paper around your finger, mark the overlap, and divide the length in mm by 3.14.
+        </div>
+
         <!-- Category Tab Bar -->
         <div class="sg-tab-bar" role="tablist" aria-label="Jewellery size category">
           <button type="button" class="sg-tab is-active" role="tab" aria-selected="true"  data-tab="ring"    id="tab-ring">💍 Ring Size</button>
@@ -155,11 +160,6 @@
                 <svg viewBox="0 0 460 310" role="img" aria-labelledby="necklaceSvgTitle" class="sg-necklace-svg" xmlns="http://www.w3.org/2000/svg">
                   <title id="necklaceSvgTitle">Necklace drop length visual guide showing 16-inch Choker at the throat, 18-inch Princess at the collarbone, and 22-inch Matinee on the chest</title>
 
-                  <!-- ═══ Bust silhouette ═══
-                       Continuous closed path: neck column → shoulder slopes → torso.
-                       Left side:  neck edge curves outward from (145,0) → (131,66) → shoulder (12,128)
-                       Right side: mirror from (308,128) → (189,66) → (175,0)
-                  -->
                   <path d="
                     M 145 0
                     C 143 28, 136 50, 131 66
@@ -172,43 +172,25 @@
                     Z"
                     fill="#ebe3d5" stroke="#b8a693" stroke-width="1.8"/>
 
-                  <!-- ═══ 16″ Choker ═══
-                       Anchor y=62 (throat base). Pendant target y=85.
-                       dipY = 2×85 − 62 = 108  →  actual bottom = 0.5×62 + 0.5×108 = 85 ✓
-                  -->
                   <path d="M 138 62 Q 160 108 182 62"
                         fill="none" stroke="#8c5a3c" stroke-width="2.5" stroke-linecap="round"/>
-                  <!-- pendant dot -->
                   <circle cx="160" cy="85" r="3.5" fill="#8c5a3c"/>
-                  <!-- horizontal pointer from pendant rightward -->
                   <line x1="165" y1="85" x2="246" y2="85"
                         stroke="#8c5a3c" stroke-width="1.2" stroke-dasharray="5 3"/>
                   <text x="252" y="90" font-family="Georgia, serif" font-size="15"
                         fill="#8c5a3c" font-weight="700">16″ Choker</text>
 
-                  <!-- ═══ 18″ Princess ═══
-                       Anchor y=72 (collarbone). Pendant target y=148.
-                       dipY = 2×148 − 72 = 224  →  actual bottom = 0.5×72 + 0.5×224 = 148 ✓
-                  -->
                   <path d="M 126 72 Q 160 224 194 72"
                         fill="none" stroke="#c89b3c" stroke-width="2.5" stroke-linecap="round"/>
-                  <!-- teardrop pendant -->
                   <ellipse cx="160" cy="151" rx="4" ry="6" fill="#c89b3c"/>
-                  <!-- horizontal pointer from pendant rightward -->
                   <line x1="166" y1="148" x2="246" y2="148"
                         stroke="#c89b3c" stroke-width="1.2" stroke-dasharray="5 3"/>
                   <text x="252" y="153" font-family="Georgia, serif" font-size="15"
                         fill="#c89b3c" font-weight="700">18″ Princess</text>
 
-                  <!-- ═══ 22″ Matinee ═══
-                       Anchor y=80 (upper chest). Pendant target y=222.
-                       dipY = 2×222 − 80 = 364  →  actual bottom = 0.5×80 + 0.5×364 = 222 ✓
-                  -->
                   <path d="M 116 80 Q 160 364 204 80"
                         fill="none" stroke="#6b4229" stroke-width="2.5" stroke-linecap="round"/>
-                  <!-- pendant drop -->
                   <circle cx="160" cy="222" r="5.5" fill="#6b4229"/>
-                  <!-- horizontal pointer from pendant rightward -->
                   <line x1="167" y1="222" x2="246" y2="222"
                         stroke="#6b4229" stroke-width="1.2" stroke-dasharray="5 3"/>
                   <text x="252" y="227" font-family="Georgia, serif" font-size="15"
@@ -229,8 +211,6 @@
     (function () {
       'use strict';
 
-      /* ── 1. DATA ── */
-      /* Columns: innerDiam (mm), circumMm (mm), usSize (string), pkSize (number), bangleSize (string) */
       var SIZING_DATA = [
         { d: 14.1, c: 44.2,  us: "3",    pk: 7,  b: "2/4"  },
         { d: 14.5, c: 45.5,  us: "3½",   pk: 8,  b: "2/4"  },
@@ -253,7 +233,6 @@
         { d: 21.4, c: 67.2,  us: "12",   pk: 22, b: "—"    }
       ];
 
-      /* Bangle wrist-circumference ranges (cm) → bangle size */
       var BANGLE_RANGES = [
         { min: 13.0, max: 14.4, size: "2/4",  label: "XS"  },
         { min: 14.4, max: 15.4, size: "2/6",  label: "S"   },
@@ -266,7 +245,6 @@
       var STORAGE_KEY_RING   = 'zaverat_size_ring';
       var STORAGE_KEY_BANGLE = 'zaverat_size_bangle';
 
-      /* ── 2. DOM REFS ── */
       var tabs         = document.querySelectorAll('.sg-tab');
       var panels       = { ring: id('panel-ring'), bangle: id('panel-bangle'), necklace: id('panel-necklace') };
       var chartRB      = id('chartRingBangle');
@@ -289,7 +267,6 @@
 
       function id(s) { return document.getElementById(s); }
 
-      /* ── 3. BUILD TABLE ── */
       function buildTable() {
         tableBody.innerHTML = SIZING_DATA.map(function (row) {
           return '<tr>'
@@ -302,7 +279,6 @@
         }).join('');
       }
 
-      /* ── 4. TAB SWITCHING ── */
       function switchTab(tabKey) {
         tabs.forEach(function (btn) {
           var active = btn.dataset.tab === tabKey;
@@ -316,7 +292,6 @@
         chartRB.hidden   = isNecklace;
         chartNeck.hidden = !isNecklace;
 
-        /* Highlight matching table rows on tab switch */
         if (tabKey === 'ring')   highlightTableRow(parseFloat(ringInput.value),   'ring');
         if (tabKey === 'bangle') highlightTableRow(parseFloat(bangleInput.value), 'bangle');
         if (tabKey !== 'necklace') unhighlightAll();
@@ -326,9 +301,7 @@
         btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
       });
 
-      /* ── 5. RING CALCULATOR ── */
       function findRingRow(diam) {
-        /* Find closest row ± 0.3 mm tolerance */
         var best = null, bestDelta = Infinity;
         SIZING_DATA.forEach(function (row) {
           var delta = Math.abs(row.d - diam);
@@ -414,7 +387,6 @@
         unhighlightAll();
       });
 
-      /* ── 6. BANGLE CALCULATOR ── */
       function findBangleRow(cm) {
         for (var i = 0; i < BANGLE_RANGES.length; i++) {
           var r = BANGLE_RANGES[i];
@@ -485,7 +457,6 @@
         unhighlightAll();
       });
 
-      /* ── 7. TABLE HIGHLIGHT HELPERS ── */
       function highlightTableRow(val, type) {
         unhighlightAll();
         if (!val || isNaN(val)) return;
@@ -509,17 +480,14 @@
         tableBody.querySelectorAll('tr.sg-row-highlight').forEach(function (r) { r.classList.remove('sg-row-highlight'); });
       }
 
-      /* ── 8. ERROR / RESULT HELPERS ── */
       function showError(el, msg) { el.textContent = msg; el.hidden = false; }
       function hideError(el)      { el.textContent = ''; el.hidden = true; }
       function hideResult(el)     { el.innerHTML = ''; el.hidden = true; }
 
-      /* ── 9. RESTORE SAVED SIZES ON LOAD ── */
       function restoreFromStorage() {
         syncSavedRing();
         syncSavedBangle();
 
-        /* Pre-fill ring input if saved */
         try {
           var ringRaw = localStorage.getItem(STORAGE_KEY_RING);
           if (ringRaw) {
@@ -529,12 +497,10 @@
         } catch(e) {}
       }
 
-      /* ── 10. INIT ── */
       buildTable();
       restoreFromStorage();
-      /* Default tab = ring */
       switchTab('ring');
-      unhighlightAll(); /* clear any stray highlights from restore */
+      unhighlightAll();
 
     })();
     </script>
@@ -583,7 +549,11 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; <span data-current-year>2026</span> Zaverat &mdash; Group 07 (CL1000 ICT Final Project). All rights reserved.</p>
+<<<<<<< Updated upstream
         <p class="ai-disclosure">AI Image Disclosure: [Placeholder &mdash; List any AI-generated image tools/prompts used on the site here, or state "All imagery uses original/placeholder SVGs only."]</p>
+=======
+        <p class="ai-disclosure">All sizing diagrams use original hand-coded SVGs created for Zaverat.</p>
+>>>>>>> Stashed changes
       </div>
     </div>
   </footer>

@@ -52,6 +52,17 @@
         </nav>
         <h1>Materials &amp; Gemstones</h1>
         <p class="lead">Explore the 925 sterling silver, recycled brass, kundan glass, and natural stones used across our collections.</p>
+
+        <figure style="margin: 1.5rem 0 0; border-radius: 12px; overflow: hidden; aspect-ratio: 16/5; line-height: 0;">
+          <img
+            src="../images/banners/about-hero-jewellery.jpg"
+            alt="Assorted polished gemstones and handmade gold jewellery arranged on a heritage display"
+            width="1600"
+            height="500"
+            loading="eager"
+            style="width: 100%; height: 100%; object-fit: cover; object-position: center 55%; display: block;"
+          >
+        </figure>
       </div>
     </section>
 
@@ -71,7 +82,6 @@
             </button>
           </div>
 
-          <!-- Category Filter Tabs -->
           <div class="filter-tabs" id="categoryTabs" role="group" aria-label="Filter materials by category">
             <button type="button" class="filter-tab is-active" data-category="All" aria-pressed="true">All</button>
             <button type="button" class="filter-tab" data-category="Precious Metals" aria-pressed="false">Precious Metals</button>
@@ -79,7 +89,6 @@
             <button type="button" class="filter-tab" data-category="Traditional Craft" aria-pressed="false">Traditional Craft</button>
           </div>
 
-          <!-- Live Search Input -->
           <div class="materials-search-row">
             <div class="materials-search-field">
               <label for="materialSearchInput" class="sr-only">Search materials by name, origin, purity, or skin sensitivity</label>
@@ -100,10 +109,8 @@
           </div>
         </div>
 
-        <!-- Material Cards Grid -->
         <div class="materials-grid" id="materialsGrid"></div>
 
-        <!-- Empty State Message -->
         <div class="empty-state-panel" id="materialsEmptyState" role="status" aria-live="polite" hidden>
           <h3>No matching materials found</h3>
           <p>No Zaverat metals, gemstones, or craft finishes matched your current search or filter selection.</p>
@@ -112,7 +119,6 @@
       </div>
     </section>
 
-    <!-- Purity & Skin-Sensitivity Comparison Table -->
     <section class="section section-alt" aria-labelledby="comparison-heading">
       <div class="container">
         <span class="eyebrow">Quick Reference</span>
@@ -142,7 +148,6 @@
     </section>
   </main>
 
-  <!-- Material Details & Personal Note Modal -->
   <div class="material-modal-backdrop" id="materialModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="material-modal">
       <div class="modal-header">
@@ -245,7 +250,11 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; <span data-current-year>2026</span> Zaverat &mdash; Group 07 (CL1000 ICT Final Project). All rights reserved.</p>
+<<<<<<< Updated upstream
         <p class="ai-disclosure">AI Image Disclosure: [Placeholder &mdash; List any AI-generated image tools/prompts used on the site here, or state "All imagery uses original/placeholder SVGs only."]</p>
+=======
+        <p class="ai-disclosure">All material swatches and jewellery visuals are original local project assets created for Zaverat.</p>
+>>>>>>> Stashed changes
       </div>
     </div>
   </footer>
@@ -254,19 +263,15 @@
   <script src="../js/storage.js"></script>
   <script src="../js/app.js"></script>
   <script>
-    /**
-     * Zaverat — Materials & Gemstones Guide Controller
-     * Modular vanilla JavaScript for category filtering, live search,
-     * accessible details modal, localStorage bookmarks/notes, and comparison table.
-     */
     (function () {
-      // 1. Zaverat Materials & Gemstones Data Array
       const ZAVERAT_MATERIALS = [
         {
           id: "925-sterling-silver",
           name: "925 Sterling Silver",
           category: "Precious Metals",
           swatch: "linear-gradient(135deg, #eef2f5, #9aa3ab)",
+          photo: "../images/products/multani-chandbali.svg",
+          photoAlt: "Handcrafted 925 sterling silver Multani chandbali earrings",
           origin: "Lahore & Taxila Silversmith Guilds",
           purity: "92.5% Pure Silver, 7.5% Copper (Hallmarked 925)",
           skinRating: "Hypoallergenic / Nickel-Free",
@@ -283,6 +288,8 @@
           name: "18k Gold Vermeil",
           category: "Precious Metals",
           swatch: "linear-gradient(135deg, #f6e2a4, #c6922c)",
+          photo: "../images/products/placeholder-necklace.svg",
+          photoAlt: "Handmade 18k gold vermeil pendant necklace with warm golden finish",
           origin: "Karachi & Lahore Plating Workshops",
           purity: "2.5 Micron 18k Gold over 925 Sterling Silver",
           skinRating: "Hypoallergenic / Nickel-Free",
@@ -299,6 +306,8 @@
           name: "Recycled Brass",
           category: "Precious Metals",
           swatch: "linear-gradient(135deg, #e2c07d, #9b6f2b)",
+          photo: "../images/products/placeholder-cuff.svg",
+          photoAlt: "Hammered recycled brass cuff with warm antique golden patina",
           origin: "Chitral & Peshawar Reclaimed Metal Artisans",
           purity: "Lead-Free & Cadmium-Free Reclaimed Copper-Zinc",
           skinRating: "Nickel-Free (Coat Inner Band if Sensitive)",
@@ -315,6 +324,8 @@
           name: "Freshwater Pearl",
           category: "Natural Gemstones",
           swatch: "linear-gradient(135deg, #ffffff, #e8dfd1)",
+          photo: "../images/products/pearl-elegance.svg",
+          photoAlt: "Lustrous grade-AA freshwater pearl drop earrings",
           origin: "Cultured River Farms (Grade AA Selection)",
           purity: "Natural Organic Nacre (High Luster Grade AA)",
           skinRating: "Hypoallergenic / Biocompatible",
@@ -331,6 +342,8 @@
           name: "Swat Emerald",
           category: "Natural Gemstones",
           swatch: "linear-gradient(135deg, #4da674, #1c5838)",
+          photo: "../images/products/swat-emerald-necklace.svg",
+          photoAlt: "Natural Swat emerald necklace with deep velvety green colour",
           origin: "Mingora & Swat Valley, Khyber Pakhtunkhwa",
           purity: "Natural Chromium-Rich Beryl (Hand-Faceted)",
           skinRating: "Hypoallergenic / Inert Mineral",
@@ -347,6 +360,8 @@
           name: "Ruby",
           category: "Natural Gemstones",
           swatch: "linear-gradient(135deg, #d14d62, #7a1b2b)",
+          photo: "../images/products/shalimar-ruby-kangan.svg",
+          photoAlt: "Natural deep crimson ruby kangan bangle",
           origin: "Hunza & Gilgit-Baltistan Valleys",
           purity: "Natural Corundum (Deep Crimson Hue)",
           skinRating: "Hypoallergenic / Inert Mineral",
@@ -363,6 +378,8 @@
           name: "Lapis Lazuli",
           category: "Natural Gemstones",
           swatch: "linear-gradient(135deg, #3f6bc2, #1b3263)",
+          photo: "../images/products/hunza-lapis-bangle.svg",
+          photoAlt: "Polished lapis lazuli bangle with deep ultramarine blue",
           origin: "Badakhshan & Northern Heritage Traders",
           purity: "Natural Lazurite with Natural Pyrite Flecks",
           skinRating: "Hypoallergenic / Nickel-Free",
@@ -379,6 +396,8 @@
           name: "Kundan Glass",
           category: "Traditional Craft",
           swatch: "linear-gradient(135deg, #fff6df, #d7b46a)",
+          photo: "../images/products/ziarat-garnet-ring.svg",
+          photoAlt: "Traditional heritage ring in ornate Mughal-style setting",
           origin: "Walled City of Lahore Heritage Workshops",
           purity: "Hand-Cut Lead-Free Glass with 24k Foil Backing",
           skinRating: "Nickel-Free (Sealed Metal Bezel)",
@@ -395,6 +414,8 @@
           name: "Meenakari Enamel",
           category: "Traditional Craft",
           swatch: "linear-gradient(135deg, #c95f4a, #2d6b66)",
+          photo: "../images/banners/about-heritage-craft.jpg",
+          photoAlt: "Traditional handcrafted heritage jewellery by Multan and Lahore artisans",
           origin: "Multan & Lahore Enamel Artisans",
           purity: "Kiln-Fired Lead-Free Mineral Glass Glaze",
           skinRating: "Hypoallergenic / Vitreous Glaze",
@@ -407,8 +428,7 @@
           description: "Powdered mineral pigments are hand-painted into engraved metal recesses and kiln-fired to fuse jewel-toned enamel onto silver or brass."
         }
       ];
-
-      // 2. LocalStorage Key & Filter State
+       // 2. LocalStorage Key & Filter State
       const STORAGE_KEY = "zaverat_materials_saved";
       let activeCategory = "All";
       let searchQuery = "";
@@ -557,10 +577,17 @@
                 "</div>"
               : "";
 
+            const photoHtml = item.photo
+              ? '<div style="border-radius:8px 8px 0 0;overflow:hidden;aspect-ratio:4/3;line-height:0;margin:-1.25rem -1.25rem 1rem;">' +
+                '<img src="' + escapeHtml(item.photo) + '" alt="' + escapeHtml(item.photoAlt || item.name) + '" loading="lazy" width="600" height="450" style="width:100%;height:100%;object-fit:cover;display:block;">' +
+                '</div>'
+              : "";
+
             return (
               '<article class="card material-card' +
               (bookmarked ? " is-bookmarked" : "") +
               '">' +
+              photoHtml +
               '<div class="material-card-header">' +
               '<div class="material-title-wrap">' +
               '<span class="material-swatch" style="background: ' +
