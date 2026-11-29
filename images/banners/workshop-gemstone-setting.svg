@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <radialGradient id="gsBg" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#381F15"/>
+      <stop offset="60%" stop-color="#1F100B"/>
+      <stop offset="100%" stop-color="#0D0604"/>
+    </radialGradient>
+    <radialGradient id="emeraldGrad" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#4EED9B"/>
+      <stop offset="40%" stop-color="#139655"/>
+      <stop offset="85%" stop-color="#064E29"/>
+      <stop offset="100%" stop-color="#022814"/>
+    </radialGradient>
+    <radialGradient id="rubyGrad" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FF758F"/>
+      <stop offset="40%" stop-color="#D90429"/>
+      <stop offset="85%" stop-color="#720015"/>
+      <stop offset="100%" stop-color="#3D0009"/>
+    </radialGradient>
+    <linearGradient id="gsGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2CE"/>
+      <stop offset="45%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#75471B"/>
+    </linearGradient>
+    <filter id="gemGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="900" height="600" fill="url(#gsBg)"/>
+
+  <!-- Border Frame -->
+  <rect x="24" y="24" width="852" height="552" fill="none" stroke="#C29963" stroke-width="1" opacity="0.35"/>
+  <rect x="36" y="36" width="828" height="528" fill="none" stroke="#C29963" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- Velvet Workbench Mat -->
+  <rect x="120" y="320" width="660" height="250" rx="12" fill="#2E1218" stroke="#C29963" stroke-width="1" opacity="0.8"/>
+  <rect x="135" y="335" width="630" height="220" rx="8" fill="none" stroke="#C29963" stroke-width="0.5" stroke-dasharray="6,4" opacity="0.4"/>
+
+  <!-- Centerpiece: Gold Bezel Collet Cup with Swat Emerald Being Set -->
+  <g transform="translate(450, 270)">
+    <!-- Bezel Mounting Base -->
+    <ellipse cx="0" cy="55" rx="90" ry="25" fill="#140805" opacity="0.7"/>
+    <path d="M-80 50 L-95 0 L95 0 L80 50 Z" fill="url(#gsGold)" stroke="#674228" stroke-width="2"/>
+    <ellipse cx="0" cy="0" rx="95" ry="42" fill="url(#gsGold)" stroke="#75471B" stroke-width="2.5"/>
+
+    <!-- Inside bezel well -->
+    <ellipse cx="0" cy="0" rx="80" ry="34" fill="#29160A"/>
+
+    <!-- Large Octagonal Emerald Gemstone -->
+    <g filter="url(#gemGlow)">
+      <polygon points="-50,-24 50,-24 75,0 50,24 -50,24 -75,0" fill="url(#emeraldGrad)" stroke="#7EF7B8" stroke-width="1.8"/>
+      <!-- Facet Reflections -->
+      <polygon points="-35,-15 35,-15 55,0 35,15 -35,15 -55,0" fill="none" stroke="#A8FFD4" stroke-width="1.2" opacity="0.8"/>
+      <polygon points="-20,-8 20,-8 32,0 20,8 -20,8 -32,0" fill="#7EF7B8" opacity="0.5"/>
+      <line x1="-50" y1="-24" x2="-35" y2="-15" stroke="#A8FFD4" stroke-width="1"/>
+      <line x1="50" y1="-24" x2="35" y2="-15" stroke="#A8FFD4" stroke-width="1"/>
+      <line x1="75" y1="0" x2="55" y2="0" stroke="#A8FFD4" stroke-width="1"/>
+      <line x1="50" y1="24" x2="35" y2="15" stroke="#A8FFD4" stroke-width="1"/>
+      <line x1="-50" y1="24" x2="-35" y2="15" stroke="#A8FFD4" stroke-width="1"/>
+      <line x1="-75" y1="0" x2="-55" y2="0" stroke="#A8FFD4" stroke-width="1"/>
+      <!-- Sparkle gleam -->
+      <circle cx="-25" cy="-10" r="3" fill="#FFF"/>
+    </g>
+
+    <!-- Bezel Wall Being Burnished Down (Bezel Rocker Tool Action) -->
+    <path d="M-85 -8 Q-80 -25 -55 -30" stroke="#FFE9B8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Gemstone Setting Tools: Bezel Rocker Tool Left -->
+  <g transform="translate(240, 260) rotate(42)">
+    <!-- Wooden Pear-Shaped Handle -->
+    <path d="M-22 80 C-35 120 -30 160 0 170 C30 160 35 120 22 80 Z" fill="#674228" stroke="#3D2109" stroke-width="1.5"/>
+    <!-- Steel Shank and Curved Rocker Tip -->
+    <rect x="-5" y="-30" width="10" height="110" fill="#D0D0D0" stroke="#555" stroke-width="1"/>
+    <path d="M-14 -30 Q0 -42 14 -30 Z" fill="#FFF" stroke="#444" stroke-width="1.5"/>
+  </g>
+
+  <!-- Gemstone Tweezers Holding a Cushion-Cut Ruby Top Right -->
+  <g transform="translate(660, 200) rotate(-28)">
+    <!-- Tweezer Arms -->
+    <path d="M-6 -100 L-10 80 L-2 110" stroke="#E0E0E0" stroke-width="3" fill="none"/>
+    <path d="M6 -100 L10 80 L2 110" stroke="#E0E0E0" stroke-width="3" fill="none"/>
+    <rect x="-8" y="-95" width="16" height="18" fill="#5E3A24"/>
+
+    <!-- Held Ruby -->
+    <g transform="translate(0, 115)">
+      <rect x="-14" y="-12" width="28" height="24" rx="4" fill="url(#rubyGrad)" stroke="#FFA0B0" stroke-width="1.2"/>
+      <rect x="-8" y="-6" width="16" height="12" rx="2" fill="none" stroke="#FFF" stroke-width="0.8" opacity="0.85"/>
+      <circle cx="-3" cy="-3" r="1.8" fill="#FFF"/>
+    </g>
+  </g>
+
+  <!-- Loose Gemstones on Velvet Mat -->
+  <!-- Oval Garnet -->
+  <ellipse cx="260" cy="440" rx="20" ry="14" fill="url(#rubyGrad)" stroke="#FF8598" stroke-width="1"/>
+  <!-- Freshwater Seed Pearls -->
+  <circle cx="680" cy="420" r="8" fill="#FFF8F0" stroke="#D9D0C5" stroke-width="1"/>
+  <circle cx="698" cy="426" r="7" fill="#FFF8F0" stroke="#D9D0C5" stroke-width="1"/>
+  <circle cx="686" cy="436" r="6.5" fill="#FFF8F0" stroke="#D9D0C5" stroke-width="1"/>
+
+  <!-- Jeweller's Folding Loupe -->
+  <g transform="translate(380, 480) rotate(-15)">
+    <circle cx="0" cy="0" r="22" fill="#E8D5A0" stroke="#805322" stroke-width="2"/>
+    <circle cx="0" cy="0" r="16" fill="#1C1008" stroke="#444" stroke-width="1"/>
+    <circle cx="0" cy="0" r="13" fill="#88B8C8" opacity="0.35"/>
+    <ellipse cx="-4" cy="-4" rx="6" ry="3" fill="#FFF" opacity="0.7"/>
+    <!-- Swivel case -->
+    <path d="M18 -10 L45 0 L18 10 Z" fill="#805322"/>
+  </g>
+
+  <!-- Badge -->
+  <g transform="translate(60, 80)">
+    <rect width="180" height="32" rx="4" fill="#5E3A24" opacity="0.85"/>
+    <rect width="180" height="32" rx="4" fill="none" stroke="#C29963" stroke-width="0.8"/>
+    <text x="90" y="20" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="12" fill="#FAF7F2" letter-spacing="2">PRECISION ATELIER</text>
+  </g>
+</svg>

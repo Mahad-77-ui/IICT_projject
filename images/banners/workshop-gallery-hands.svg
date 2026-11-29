@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="ghBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#381D10"/>
+      <stop offset="65%" stop-color="#1E0E07"/>
+      <stop offset="100%" stop-color="#0B0503"/>
+    </radialGradient>
+    <radialGradient id="ghSpot" cx="48%" cy="40%" r="42%">
+      <stop offset="0%" stop-color="#F5E4B7" stop-opacity="0.32"/>
+      <stop offset="70%" stop-color="#C29963" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#C29963" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ghSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFA179"/>
+      <stop offset="60%" stop-color="#9C6B46"/>
+      <stop offset="100%" stop-color="#6E4426"/>
+    </linearGradient>
+    <linearGradient id="ghGoldWire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3D4"/>
+      <stop offset="50%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#7B4B1B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#ghBg)"/>
+  <rect width="800" height="600" fill="url(#ghSpot)"/>
+  <rect x="20" y="20" width="760" height="560" fill="none" stroke="#C29963" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Wooden Bench Pin Foreground -->
+  <polygon points="260,340 540,340 500,600 300,600" fill="#24140B" stroke="#5E3A24" stroke-width="1.5"/>
+  <path d="M380 340 L420 340 L410 400 L390 400 Z" fill="#140A05"/>
+
+  <!-- Left Artisan Hand Holding Filigree Collet -->
+  <g transform="translate(180, 260) rotate(15)">
+    <!-- Arm / Wrist -->
+    <path d="M-80 180 L-20 60 L60 80 L30 200 Z" fill="url(#ghSkin)" opacity="0.9"/>
+    <!-- Palm and Fingers -->
+    <path d="M-20 60 C-20 20 20 0 60 10 C90 20 120 40 140 80 C150 110 130 140 90 140 C50 140 10 110 -20 60 Z" fill="url(#ghSkin)"/>
+    <!-- Index finger curling gently over bench pin -->
+    <path d="M120 40 C150 50 180 80 190 110 C190 130 170 140 150 130 C135 120 120 90 110 70 Z" fill="url(#ghSkin)"/>
+    <!-- Thumb supporting work -->
+    <path d="M70 -10 C90 -30 125 -30 145 0 C155 20 140 50 115 50 C95 50 80 20 70 -10 Z" fill="url(#ghSkin)"/>
+  </g>
+
+  <!-- Right Artisan Hand Gripping Jeweller's Tweezers -->
+  <g transform="translate(560, 240) rotate(-20)">
+    <!-- Forearm -->
+    <path d="M40 210 L10 70 L-70 90 L-40 230 Z" fill="url(#ghSkin)" opacity="0.9"/>
+    <!-- Hand -->
+    <path d="M10 70 C10 20 -30 0 -70 10 C-100 20 -130 50 -145 90 C-155 120 -130 145 -90 140 C-50 135 -10 110 10 70 Z" fill="url(#ghSkin)"/>
+    <!-- Precision Fingers -->
+    <path d="M-110 45 C-140 55 -170 85 -180 115 C-180 135 -160 145 -140 130 C-125 115 -110 85 -100 65 Z" fill="url(#ghSkin)"/>
+    <path d="M-65 -5 C-85 -25 -120 -25 -140 5 C-150 25 -135 55 -110 50 C-90 45 -75 20 -65 -5 Z" fill="url(#ghSkin)"/>
+  </g>
+
+  <!-- Fine Steel Tweezers in Action -->
+  <g transform="translate(420, 290) rotate(50)">
+    <polygon points="-4,-110 4,-110 2,40 -2,40" fill="#E8E8E8" stroke="#777" stroke-width="1"/>
+    <polygon points="-4,-110 4,-110 0,60 0,60" fill="#CCC" stroke="#777" stroke-width="1"/>
+  </g>
+
+  <!-- Delicate Gold Wirework Being Positioned -->
+  <g transform="translate(390, 310)">
+    <!-- Medallion base -->
+    <circle cx="0" cy="0" r="38" fill="none" stroke="url(#ghGoldWire)" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="28" fill="none" stroke="url(#ghGoldWire)" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="0" cy="0" r="10" fill="#C29963" stroke="#FFF" stroke-width="1"/>
+    <!-- Filigree scroll being placed by tweezer tip -->
+    <path d="M0 -28 C-12 -38 -20 -15 -8 0 C0 10 15 15 20 0" fill="none" stroke="#FFE7AD" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-1" cy="-28" r="3" fill="#FFF"/>
+  </g>
+
+  <!-- Title Overlay Plaque -->
+  <g transform="translate(50, 60)">
+    <text font-family="'Palatino Linotype', serif" font-size="14" fill="#C29963" letter-spacing="3">ARTISAN HANDS AT THE BENCH</text>
+  </g>
+</svg>

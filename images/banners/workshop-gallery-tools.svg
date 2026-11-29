@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="gtBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#321D10"/>
+      <stop offset="70%" stop-color="#1B0F08"/>
+      <stop offset="100%" stop-color="#0A0503"/>
+    </radialGradient>
+    <linearGradient id="gtSteel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#666"/>
+      <stop offset="50%" stop-color="#EEE"/>
+      <stop offset="100%" stop-color="#333"/>
+    </linearGradient>
+    <linearGradient id="gtBrass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E4B7"/>
+      <stop offset="50%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#7A4D1E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#gtBg)"/>
+  <rect x="20" y="20" width="760" height="560" fill="none" stroke="#C29963" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Jeweller's Bench Pin & Worktop -->
+  <rect x="0" y="360" width="800" height="240" fill="#180C05"/>
+  <line x1="0" y1="360" x2="800" y2="360" stroke="#C29963" stroke-width="1.2" opacity="0.4"/>
+  <polygon points="320,360 480,360 440,520 360,520" fill="#2A150A" stroke="#5E3A24" stroke-width="1"/>
+
+  <!-- Piercing Jeweller Saw Frame (Left) -->
+  <g transform="translate(180, 240) rotate(-15)">
+    <!-- Steel C-Frame -->
+    <path d="M0 0 L0 -160 L140 -160 L140 0" fill="none" stroke="url(#gtSteel)" stroke-width="10" stroke-linecap="round"/>
+    <!-- Wooden Handle -->
+    <rect x="-8" y="0" width="16" height="110" rx="6" fill="#5E3A24" stroke="#3A2111" stroke-width="1.5"/>
+    <circle cx="0" cy="5" r="9" fill="url(#gtBrass)"/>
+    <!-- Saw blade under tension -->
+    <line x1="140" y1="-140" x2="140" y2="-20" stroke="#FFF" stroke-width="1.2" stroke-dasharray="2,1"/>
+    <!-- Thumbscrews -->
+    <rect x="132" y="-155" width="16" height="10" rx="2" fill="url(#gtBrass)"/>
+    <rect x="132" y="-15" width="16" height="10" rx="2" fill="url(#gtBrass)"/>
+  </g>
+
+  <!-- Needle Files Rack (Right) -->
+  <g transform="translate(620, 260) rotate(12)">
+    <!-- Set of 4 needle files -->
+    <g transform="translate(-45,0)">
+      <rect x="-3" y="-120" width="6" height="120" fill="url(#gtSteel)"/>
+      <path d="M-6 0 L-6 70 L6 70 L6 0 Z" fill="#674228"/>
+    </g>
+    <g transform="translate(-15,0)">
+      <polygon points="-3,-120 0,-135 3,-120 3,0 -3,0" fill="url(#gtSteel)"/>
+      <path d="M-6 0 L-6 70 L6 70 L6 0 Z" fill="#5E3A24"/>
+    </g>
+    <g transform="translate(15,0)">
+      <rect x="-3" y="-115" width="6" height="115" fill="url(#gtSteel)"/>
+      <path d="M-6 0 L-6 70 L6 70 L6 0 Z" fill="#674228"/>
+    </g>
+    <g transform="translate(45,0)">
+      <polygon points="-4,-110 4,-110 0,-130" fill="url(#gtSteel)"/>
+      <rect x="-3" y="-110" width="6" height="110" fill="url(#gtSteel)"/>
+      <path d="M-6 0 L-6 70 L6 70 L6 0 Z" fill="#5E3A24"/>
+    </g>
+  </g>
+
+  <!-- Ring Clamp & Burnisher (Center) -->
+  <g transform="translate(400, 390)">
+    <!-- Wooden wedge ring clamp -->
+    <polygon points="-22,-50 -32,50 32,50 22,-50" fill="#4A2A14" stroke="#2D170A" stroke-width="2"/>
+    <rect x="-26" y="-15" width="52" height="12" fill="url(#gtBrass)"/>
+    <circle cx="0" cy="-9" r="6" fill="#1C0E06"/>
+    <!-- Curved agate burnisher across clamp -->
+    <g transform="translate(30, -20) rotate(-25)">
+      <rect x="-4" y="0" width="8" height="90" fill="#5E3A24" rx="3"/>
+      <path d="M-4 0 C-4 -30 15 -45 20 -60 C12 -40 4 -20 4 0 Z" fill="#FFF" opacity="0.9"/>
+    </g>
+  </g>
+
+  <!-- Brass Caliper Bottom Center -->
+  <g transform="translate(400, 520)">
+    <rect x="-140" y="-8" width="280" height="16" rx="4" fill="url(#gtBrass)"/>
+    <g opacity="0.6" stroke="#1A0D05" stroke-width="1">
+      <line x1="-120" y1="-8" x2="-120" y2="4"/><line x1="-90" y1="-8" x2="-90" y2="4"/>
+      <line x1="-60" y1="-8" x2="-60" y2="4"/><line x1="-30" y1="-8" x2="-30" y2="4"/>
+      <line x1="0" y1="-8" x2="0" y2="4"/><line x1="30" y1="-8" x2="30" y2="4"/>
+      <line x1="60" y1="-8" x2="60" y2="4"/><line x1="90" y1="-8" x2="90" y2="4"/>
+      <line x1="120" y1="-8" x2="120" y2="4"/>
+    </g>
+  </g>
+
+  <!-- Title Overlay Plaque -->
+  <g transform="translate(50, 60)">
+    <text font-family="'Palatino Linotype', serif" font-size="14" fill="#C29963" letter-spacing="3">MASTER BENCH TOOLS</text>
+  </g>
+</svg>
