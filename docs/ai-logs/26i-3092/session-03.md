@@ -26,6 +26,8 @@
   - **Section H — Frequently Asked Questions:** Six-item interactive accordion with animated chevron toggles and ARIA expansion attributes.
   - **Section I — Final Call to Action:** Closing invitation with dual action buttons smoothly scrolling to workshops or linking to `about.html`.
 - Diagnosed and resolved a CSS specificity conflict in Prompt 2 where `.workshops-page p` `(0, 1, 1)` was overriding `.wk-hero-subtitle` and `.wk-hero-intro` `(0, 1, 0)`, ensuring pure `#FFFFFF` text color and high contrast.
+- Replaced the dark vector illustration on the Jewellery Design Fundamentals workshop card with a high-resolution, realistic photograph (Prompt 3).
+- Further refined the Jewellery Design Fundamentals photograph per user request (Prompt 4) to feature a minimalist, realistic tabletop scene: an unbranded pencil, fine precision calipers, a clean hand-drawn ring sketch on paper, and a delicate handcrafted gold ring under soft natural lighting.
 
 ---
 
@@ -116,6 +118,64 @@
 
 ---
 
+### Prompt 3 — Fix Missing/Dark Image in Jewellery Design Fundamentals Card
+
+> Fix ONLY the missing image in the **Jewellery Design Fundamentals** workshop card on my existing Zaverat Workshops page.
+>
+> **THE EXACT PROBLEM:**
+> In the workshop cards section, the Jewellery Design Fundamentals card currently displays a large empty dark/brown image area instead of its photograph. The other workshop cards are displaying their images correctly.
+>
+> **YOUR TASK:**
+> 1. Open and inspect the existing `workshops.html`.
+> 2. Locate the Jewellery Design Fundamentals workshop card.
+> 3. Find the image element and identify why its image is not displaying.
+> 4. Fix the incorrect image path, missing image source, or broken image reference.
+> 5. If the required image does not exist, add one suitable jewellery design photograph inside the existing `images/` folder and reference it correctly.
+> 6. Use a high-quality, realistic photograph showing jewellery design work, such as an artisan sketching jewellery designs, working on a jewellery design concept, or arranging gemstones and design materials.
+>
+> **STRICT RESTRICTIONS:**
+> ONLY modify:
+> - `workshops.html`, and only the code necessary to fix this image.
+> - One new image file inside the existing `images/` directory, only if necessary.
+> DO NOT change any other workshop card, headings, card dimensions, background, CSS, navbar, or footer.
+
+**AI Output:** Diagnosed that the card was pointing to a vector illustration (`workshop-design-fundamentals.svg`) whose dark drafting-table fill appeared visually empty and unphotographic. Generated a high-resolution, realistic photograph showing a South Asian jewellery artisan at a wooden drafting desk sketching designs on parchment with brass calipers and gemstones. Saved the asset as `images/banners/workshop-design-fundamentals.jpg` (792 KB) and updated `workshops.html` to reference it in both the card element and the live registration data dictionary.
+
+---
+
+### Prompt 4 — Replace Photograph with a Minimal, Clean Workspace Image
+
+> Change ONLY the photograph in the **Jewellery Design Fundamentals** workshop card on my Zaverat Workshops page.
+>
+> I did not like the previous image. Please replace it with a simple, clean, realistic photograph.
+>
+> **Image requirements:**
+> - A basic jewellery design workspace.
+> - A simple jewellery sketch on white paper.
+> - A pencil and a few basic design tools.
+> - Perhaps one simple ring or necklace beside the sketch.
+> - Soft, natural lighting.
+> - Neutral, warm background.
+> - Minimal and elegant composition.
+> - Realistic photography, NOT an illustration or digital artwork.
+>
+> **Keep it simple.** I do not want an overly luxurious, dramatic, colorful, decorative, or complicated photograph.
+>
+> **STRICT INSTRUCTIONS:**
+> 1. Change only this one photograph.
+> 2. Keep the existing image container, dimensions, height, width and styling exactly the same.
+> 3. Do not change the workshop card layout or text.
+> 4. Do not change any other workshop images.
+> 5. Do not modify any other section of the page.
+> 6. Do not modify style.css, app.js, data.js, storage.js, or any other existing file.
+> 7. If a new image is needed, place it inside the existing images folder.
+> 8. Ensure the new image loads correctly in the browser.
+> The final result should look natural, simple, professional and consistent with Zaverat's ivory, brown and gold aesthetic.
+
+**AI Output:** Generated a minimalist, realistic tabletop photograph matching all aesthetic constraints: a clean sheet of paper on a warm neutral wooden desk featuring a delicate hand-drawn pencil sketch of a fine gold ring, an unbranded wooden graphite pencil, metal precision calipers, and a thin handcrafted gold ring under soft natural daylight. Replaced `images/banners/workshop-design-fundamentals.jpg` with this new image (712 KB) and updated the `alt` attribute in `workshops.html` accordingly. Verified that the image fills the container seamlessly without distortion, leaving all other cards, layout structures, and scripts completely untouched.
+
+---
+
 ## AI-Generated & Custom Images Used
 
 | File | Location | Description |
@@ -125,7 +185,7 @@
 | `workshop-wirework.svg` | `images/banners/` | Traditional wirework workshop banner with twisted silver filigree wire and pliers |
 | `workshop-ring-hammering.svg` | `images/banners/` | Ring hammering masterclass illustration with steel mandrel, hammer, and gold band |
 | `workshop-gemstone-setting.svg` | `images/banners/` | Gemstone setting atelier illustration with gold bezel cup, emerald, and rocker tool |
-| `workshop-design-fundamentals.svg` | `images/banners/` | Jewellery drafting desk illustration with parchment sketches, gouache, and calipers |
+| `workshop-design-fundamentals.jpg` | `images/banners/` | Minimalist realistic photo: delicate pencil ring sketch on paper, unbranded pencil, calipers, and handcrafted gold ring on wooden desk |
 | `workshop-gallery-tools.svg` | `images/banners/` | Studio bench tools illustration showing jeweller's saw, calipers, needle files, and clamp |
 | `workshop-gallery-hands.svg` | `images/banners/` | Artisan hands using tweezers to position delicate filigree wire over a bench pin |
 | `workshop-gallery-gemstones.svg` | `images/banners/` | Velvet sorting tray with Swat emeralds, Hunza lapis lazuli, pearls, and gold leaf |
@@ -136,7 +196,7 @@
 | `instructor-hamza.svg` | `images/artisans/` | Portrait of Hamza Ahmed — Jewellery Design Instructor |
 | `instructor-sara.svg` | `images/artisans/` | Portrait of Sara Malik — Gemstone Setting Specialist |
 
-All vector assets were custom-generated for academic prototyping purposes, styled strictly with Zaverat's official hex color palette (`#5E3A24`, `#674228`, `#C29963`, `#FAF7F2`, `#F3ECE0`, `#2A211B`).
+All vector and photographic assets were generated for academic prototyping purposes, styled strictly with Zaverat's official hex color palette (`#5E3A24`, `#674228`, `#C29963`, `#FAF7F2`, `#F3ECE0`, `#2A211B`).
 
 ---
 
@@ -156,6 +216,7 @@ All vector assets were custom-generated for academic prototyping purposes, style
 - [x] Accessible Lightbox modal verified with image captions, counter, close button, backdrop click, and `Escape`/`ArrowLeft`/`ArrowRight` key controls
 - [x] Accessible FAQ accordion verified with animated chevrons, keyboard accessibility, and correct `aria-expanded` attributes
 - [x] Fixed hero paragraph color specificity issue: `.wk-hero-subtitle` and `.wk-hero-intro` confirmed at `rgb(255, 255, 255)`
+- [x] Replaced Jewellery Design Fundamentals card image with a clean, minimal tabletop photograph matching user requirements
 - [x] Full responsiveness verified across 1440px desktop, 1024px laptop, 768px tablet, and 375px mobile viewports (no horizontal overflow)
 - [x] Mobile navigation hamburger menu functional and compatible with global `app.js`
 - [x] Wishlist and cart counters (`#wishlist-count`, `#cart-count`) intact and synchronized
