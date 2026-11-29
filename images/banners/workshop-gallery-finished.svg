@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="gfBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#3C2114"/>
+      <stop offset="70%" stop-color="#1E0E07"/>
+      <stop offset="100%" stop-color="#0A0402"/>
+    </radialGradient>
+    <linearGradient id="gfGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4D6"/>
+      <stop offset="45%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#734415"/>
+    </linearGradient>
+    <linearGradient id="gfSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#D1C8BE"/>
+      <stop offset="100%" stop-color="#807870"/>
+    </linearGradient>
+    <radialGradient id="silkMat" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="75%" stop-color="#F3ECE0"/>
+      <stop offset="100%" stop-color="#DFD2C0"/>
+    </radialGradient>
+    <radialGradient id="rubyGlow" cx="35%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#FF758F"/>
+      <stop offset="40%" stop-color="#D90429"/>
+      <stop offset="100%" stop-color="#590010"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#gfBg)"/>
+  <rect x="20" y="20" width="760" height="560" fill="none" stroke="#C29963" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Raw Silk Presentation Cushion / Travertine Slab -->
+  <polygon points="120,240 680,220 740,480 60,500" fill="url(#silkMat)" stroke="#C29963" stroke-width="1"/>
+  <!-- Travertine Edge Depth -->
+  <polygon points="60,500 740,480 740,510 60,530" fill="#BDB09E"/>
+
+  <!-- 1. Centerpiece: Hammered Gold Band with Bezel-Set Ruby -->
+  <g transform="translate(400, 360)">
+    <ellipse cx="0" cy="25" rx="55" ry="16" fill="#1C1008" opacity="0.4"/>
+    <!-- Ring Band -->
+    <ellipse cx="0" cy="0" rx="60" ry="34" fill="none" stroke="url(#gfGold)" stroke-width="18"/>
+    <ellipse cx="0" cy="0" rx="50" ry="24" fill="#E8DEC8"/>
+    <!-- Hammered textured facets on ring -->
+    <circle cx="-35" cy="5" r="3" fill="#FFF" opacity="0.8"/>
+    <circle cx="-15" cy="18" r="3.5" fill="#FFF" opacity="0.9"/>
+    <circle cx="15" cy="18" r="3.5" fill="#FFF" opacity="0.9"/>
+    <circle cx="35" cy="5" r="3" fill="#FFF" opacity="0.8"/>
+    <!-- Center Bezel Setting on Crest -->
+    <g transform="translate(0, -32)">
+      <circle cx="0" cy="0" r="16" fill="url(#gfGold)" stroke="#674228" stroke-width="1.5"/>
+      <circle cx="0" cy="0" r="12" fill="url(#rubyGlow)"/>
+      <circle cx="-4" cy="-4" r="2.5" fill="#FFF"/>
+    </g>
+  </g>
+
+  <!-- 2. Left Student Creation: Hand-Woven Filigree Teardrop Earrings -->
+  <g transform="translate(220, 340) rotate(-12)">
+    <!-- Earring Hook -->
+    <path d="M0 -70 C-10 -90 15 -100 15 -75 L0 -50" fill="none" stroke="url(#gfSilver)" stroke-width="2"/>
+    <!-- Teardrop Filigree Body -->
+    <path d="M0 -50 C-40 0 -35 50 0 70 C35 50 40 0 0 -50 Z" fill="#24140B" stroke="url(#gfSilver)" stroke-width="3"/>
+    <!-- Internal Silver Wirework Loops -->
+    <circle cx="0" cy="15" r="20" fill="none" stroke="url(#gfSilver)" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <circle cx="0" cy="15" r="8" fill="url(#gfGold)"/>
+    <path d="M0 -40 C-15 -15 -15 30 0 55" fill="none" stroke="url(#gfSilver)" stroke-width="1.5"/>
+    <path d="M0 -40 C15 -15 15 30 0 55" fill="none" stroke="url(#gfSilver)" stroke-width="1.5"/>
+    <!-- Seed pearl drop -->
+    <circle cx="0" cy="80" r="5" fill="#FFF" stroke="#D1C8BE" stroke-width="1"/>
+  </g>
+
+  <!-- 3. Right Student Creation: Chased Brass Cuff Bracelet with Floral Pattern -->
+  <g transform="translate(580, 350) rotate(10)">
+    <!-- Oval Cuff Geometry -->
+    <path d="M-60 -40 C-60 60 60 60 60 -40" fill="none" stroke="url(#gfGold)" stroke-width="24" stroke-linecap="round"/>
+    <!-- Chased Floral Repousse Motif -->
+    <circle cx="0" cy="40" r="4" fill="#3D2109"/>
+    <circle cx="-25" cy="30" r="3.5" fill="#3D2109"/>
+    <circle cx="25" cy="30" r="3.5" fill="#3D2109"/>
+    <circle cx="-45" cy="10" r="3" fill="#3D2109"/>
+    <circle cx="45" cy="10" r="3" fill="#3D2109"/>
+  </g>
+
+  <!-- Title Overlay Plaque -->
+  <g transform="translate(50, 60)">
+    <text font-family="'Palatino Linotype', serif" font-size="14" fill="#C29963" letter-spacing="3">HANDMADE STUDENT CREATIONS</text>
+  </g>
+</svg>

@@ -56,12 +56,295 @@
       </div>
     </section>
 
-    <section class="section">
+    <!-- =====================================================
+         Section 1: Ratings Summary & Star Breakdown Panel
+         ===================================================== -->
+    <section id="reviews-summary" class="section reviews-summary-section" aria-labelledby="reviews-summary-heading">
       <div class="container">
-        <div class="placeholder-panel">
-          <h2>Ratings Summary &amp; Review Submission</h2>
-          <p>Placeholder for aggregate star breakdown, filterable reviews from <code>window.ZAVERAT_DATA.reviews</code>, and interactive review submission form.</p>
+        <div class="reviews-summary-card card">
+
+          <!-- Aggregate Score Block -->
+          <div class="reviews-score-block">
+            <p class="reviews-score-label">Overall Rating</p>
+            <span id="average-rating-score" class="reviews-big-score" aria-label="Average rating">—</span>
+            <div id="average-rating-stars" class="reviews-star-display" aria-hidden="true">
+              <span class="rev-star" data-index="1">&#9733;</span>
+              <span class="rev-star" data-index="2">&#9733;</span>
+              <span class="rev-star" data-index="3">&#9733;</span>
+              <span class="rev-star" data-index="4">&#9733;</span>
+              <span class="rev-star" data-index="5">&#9733;</span>
+            </div>
+            <p id="total-reviews-count" class="reviews-total-count">
+              <span class="reviews-count-num">—</span> verified reviews
+            </p>
+            <a href="#review-form-section" class="btn btn-primary reviews-write-cta" aria-label="Write a customer review">
+              &#9998;&nbsp; Write a Review
+            </a>
+          </div>
+
+          <!-- Star Distribution Breakdown Bars -->
+          <div id="rating-breakdown-bars" class="reviews-breakdown" aria-label="Rating breakdown by star count">
+            <ol class="reviews-breakdown-list" reversed>
+              <li class="reviews-breakdown-row" data-star="5">
+                <span class="reviews-bar-label">5 &#9733;</span>
+                <div class="reviews-bar-track" role="presentation">
+                  <div class="reviews-bar-fill" data-star-fill="5" style="width:0%"></div>
+                </div>
+                <span class="reviews-bar-count" data-star-count="5">0</span>
+              </li>
+              <li class="reviews-breakdown-row" data-star="4">
+                <span class="reviews-bar-label">4 &#9733;</span>
+                <div class="reviews-bar-track" role="presentation">
+                  <div class="reviews-bar-fill" data-star-fill="4" style="width:0%"></div>
+                </div>
+                <span class="reviews-bar-count" data-star-count="4">0</span>
+              </li>
+              <li class="reviews-breakdown-row" data-star="3">
+                <span class="reviews-bar-label">3 &#9733;</span>
+                <div class="reviews-bar-track" role="presentation">
+                  <div class="reviews-bar-fill" data-star-fill="3" style="width:0%"></div>
+                </div>
+                <span class="reviews-bar-count" data-star-count="3">0</span>
+              </li>
+              <li class="reviews-breakdown-row" data-star="2">
+                <span class="reviews-bar-label">2 &#9733;</span>
+                <div class="reviews-bar-track" role="presentation">
+                  <div class="reviews-bar-fill" data-star-fill="2" style="width:0%"></div>
+                </div>
+                <span class="reviews-bar-count" data-star-count="2">0</span>
+              </li>
+              <li class="reviews-breakdown-row" data-star="1">
+                <span class="reviews-bar-label">1 &#9733;</span>
+                <div class="reviews-bar-track" role="presentation">
+                  <div class="reviews-bar-fill" data-star-fill="1" style="width:0%"></div>
+                </div>
+                <span class="reviews-bar-count" data-star-count="1">0</span>
+              </li>
+            </ol>
+          </div>
+
+        </div><!-- /.reviews-summary-card -->
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Section 2: Filter, Search & Sort Controls
+         ===================================================== -->
+    <section id="reviews-controls" class="section-alt reviews-controls-section" aria-label="Filter and sort reviews">
+      <div class="container">
+        <div class="reviews-controls-bar">
+
+          <!-- Star Filter Chips -->
+          <div class="reviews-star-filters" role="group" aria-label="Filter by star rating">
+            <span class="reviews-filter-label">Filter:</span>
+            <button type="button" class="reviews-chip is-active" data-star-filter="all" aria-pressed="true">All Stars</button>
+            <button type="button" class="reviews-chip" data-star-filter="5" aria-pressed="false">5 &#9733;</button>
+            <button type="button" class="reviews-chip" data-star-filter="4" aria-pressed="false">4 &#9733;</button>
+            <button type="button" class="reviews-chip" data-star-filter="3-" aria-pressed="false">3 &#9733; &amp; below</button>
+          </div>
+
+          <!-- Secondary Controls Row -->
+          <div class="reviews-secondary-controls">
+
+            <!-- Product Filter -->
+            <div class="reviews-control-group">
+              <label for="review-product-filter" class="reviews-control-label">Piece:</label>
+              <select id="review-product-filter" class="reviews-select" aria-label="Filter reviews by purchased piece">
+                <option value="all">All Pieces</option>
+                <!-- JS will populate options from ZAVERAT_DATA.products -->
+              </select>
+            </div>
+
+            <!-- Keyword Search -->
+            <div class="reviews-control-group reviews-search-group">
+              <label for="review-search-input" class="reviews-control-label sr-only">Search reviews</label>
+              <div class="reviews-search-wrap">
+                <span class="reviews-search-icon" aria-hidden="true">&#128269;</span>
+                <input
+                  type="search"
+                  id="review-search-input"
+                  class="reviews-input reviews-search-input"
+                  placeholder="Search reviews…"
+                  autocomplete="off"
+                  aria-label="Keyword search through reviews"
+                />
+              </div>
+            </div>
+
+            <!-- Sort Select -->
+            <div class="reviews-control-group">
+              <label for="review-sort-select" class="reviews-control-label">Sort:</label>
+              <select id="review-sort-select" class="reviews-select" aria-label="Sort reviews">
+                <option value="newest">Most Recent</option>
+                <option value="highest">Highest Rated</option>
+                <option value="lowest">Lowest Rated</option>
+                <option value="helpful">Most Helpful</option>
+              </select>
+            </div>
+
+          </div><!-- /.reviews-secondary-controls -->
+        </div><!-- /.reviews-controls-bar -->
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Section 3: Customer Reviews Feed
+         ===================================================== -->
+    <section class="section reviews-feed-section" aria-labelledby="reviews-feed-heading">
+      <div class="container">
+        <h2 id="reviews-feed-heading" class="sr-only">Customer Reviews</h2>
+
+        <!-- Review Cards Container (populated by JS) -->
+        <ol id="reviews-list" class="reviews-list" aria-label="Customer review list" aria-live="polite">
+          <!-- JS renders <li class="review-card"> elements here -->
+        </ol>
+
+        <!-- Empty / No-Match State (hidden by default) -->
+        <div id="reviews-empty-state" class="reviews-empty-state card" hidden aria-live="polite">
+          <div class="reviews-empty-icon" aria-hidden="true">&#9733;</div>
+          <h3>No reviews match your filters</h3>
+          <p class="lead">Try adjusting your star filter, product, or keyword search.</p>
+          <button type="button" id="reviews-reset-filters" class="btn btn-outline">
+            Reset Filters
+          </button>
         </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         Section 4: Interactive Review Submission Form
+         ===================================================== -->
+    <section id="review-form-section" class="section section-alt reviews-form-section" aria-labelledby="review-form-heading">
+      <div class="container">
+        <div class="reviews-form-wrap card">
+
+          <header class="reviews-form-header">
+            <h2 id="review-form-heading">Share Your Experience</h2>
+            <p class="lead">Help fellow jewellery lovers by leaving your honest, verified review.</p>
+          </header>
+
+          <!-- Submission Feedback Banner (hidden by default, aria-live for accessibility) -->
+          <div
+            id="review-form-feedback"
+            class="reviews-form-feedback"
+            role="alert"
+            aria-live="polite"
+            aria-atomic="true"
+            hidden
+          ></div>
+
+          <!-- Review Submission Form -->
+          <form id="submit-review-form" class="reviews-form" novalidate aria-label="Submit a customer review">
+
+            <!-- Row 1: Reviewer Name -->
+            <div class="reviews-form-field">
+              <label for="reviewer-name" class="reviews-form-label">
+                Your Name <span class="reviews-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="reviewer-name"
+                name="reviewer-name"
+                class="reviews-input"
+                placeholder="e.g. Amina S."
+                autocomplete="name"
+                aria-required="true"
+                aria-describedby="reviewer-name-error"
+              />
+              <span id="reviewer-name-error" class="reviews-field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Row 2: Purchased Piece -->
+            <div class="reviews-form-field">
+              <label for="review-product-select" class="reviews-form-label">
+                Purchased Piece <span class="reviews-required" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="review-product-select"
+                name="review-product-select"
+                class="reviews-select reviews-form-select"
+                aria-required="true"
+                aria-describedby="review-product-error"
+              >
+                <option value="">— Choose the piece you purchased —</option>
+                <!-- JS will populate options from ZAVERAT_DATA.products -->
+              </select>
+              <span id="review-product-error" class="reviews-field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Row 3: Interactive Star Rating -->
+            <div class="reviews-form-field">
+              <fieldset class="reviews-rating-fieldset" id="review-rating-input" aria-describedby="review-rating-error">
+                <legend class="reviews-form-label">
+                  Your Rating <span class="reviews-required" aria-hidden="true">*</span>
+                </legend>
+                <div class="reviews-star-selector" role="group" aria-label="Select a star rating from 1 to 5">
+                  <button type="button" class="reviews-star-btn" data-rating="1" aria-label="1 star – Poor" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="reviews-star-btn" data-rating="2" aria-label="2 stars – Fair" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="reviews-star-btn" data-rating="3" aria-label="3 stars – Good" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="reviews-star-btn" data-rating="4" aria-label="4 stars – Very Good" aria-pressed="false">&#9733;</button>
+                  <button type="button" class="reviews-star-btn" data-rating="5" aria-label="5 stars – Excellent" aria-pressed="false">&#9733;</button>
+                </div>
+                <!-- Hidden input carries the actual numeric value for JS to read -->
+                <input type="hidden" id="review-rating-value" name="review-rating" value="" />
+              </fieldset>
+              <span id="review-rating-error" class="reviews-field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Row 4: Review Headline -->
+            <div class="reviews-form-field">
+              <label for="review-title" class="reviews-form-label">
+                Review Headline <span class="reviews-required" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="review-title"
+                name="review-title"
+                class="reviews-input"
+                placeholder="Summarise your experience in a sentence"
+                maxlength="120"
+                aria-required="true"
+                aria-describedby="review-title-error"
+              />
+              <span id="review-title-error" class="reviews-field-error" role="alert" aria-live="polite"></span>
+            </div>
+
+            <!-- Row 5: Detailed Feedback + Live Character Counter -->
+            <div class="reviews-form-field">
+              <label for="review-comment" class="reviews-form-label">
+                Detailed Feedback <span class="reviews-required" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="review-comment"
+                name="review-comment"
+                class="reviews-textarea"
+                rows="6"
+                placeholder="Tell us about craftsmanship quality, delivery experience, and how you style your piece…"
+                maxlength="1000"
+                aria-required="true"
+                aria-describedby="review-comment-error review-char-count"
+              ></textarea>
+              <div class="reviews-textarea-meta">
+                <span id="review-comment-error" class="reviews-field-error" role="alert" aria-live="polite"></span>
+                <span id="review-char-count" class="reviews-char-counter" aria-live="polite" aria-atomic="true">
+                  0 / 1000
+                </span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="reviews-form-actions">
+              <button type="submit" class="btn btn-primary reviews-submit-btn">
+                Submit Review
+              </button>
+              <button type="reset" class="btn btn-outline reviews-reset-btn">
+                Clear Form
+              </button>
+            </div>
+
+          </form><!-- /#submit-review-form -->
+        </div><!-- /.reviews-form-wrap -->
       </div>
     </section>
   </main>
@@ -109,7 +392,7 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; <span data-current-year>2026</span> Zaverat &mdash; Group 07 (CL1000 ICT Final Project). All rights reserved.</p>
-        <p class="ai-disclosure">AI Image Disclosure: [Placeholder &mdash; List any AI-generated image tools/prompts used on the site here, or state "All imagery uses original/placeholder SVGs only."]</p>
+        <p class="ai-disclosure">AI Image Disclosure: All product illustrations on this site use custom-crafted inline/file SVG vector artwork created for academic prototyping.</p>
       </div>
     </div>
   </footer>
@@ -117,5 +400,6 @@
   <script src="../js/data.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/app.js"></script>
+  <script src="../js/reviews.js"></script>
 </body>
 </html>

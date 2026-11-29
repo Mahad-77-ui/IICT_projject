@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <radialGradient id="haBg" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#362215"/>
+      <stop offset="60%" stop-color="#20130A"/>
+      <stop offset="100%" stop-color="#100804"/>
+    </radialGradient>
+    <radialGradient id="haAura" cx="50%" cy="30%" r="45%">
+      <stop offset="0%" stop-color="#F5E4B7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C29963" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="haGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2D6"/>
+      <stop offset="45%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#734415"/>
+    </linearGradient>
+    <linearGradient id="haSkin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#CFA078"/>
+      <stop offset="50%" stop-color="#A8744D"/>
+      <stop offset="100%" stop-color="#73472B"/>
+    </linearGradient>
+    <linearGradient id="haKurta" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2A211B"/>
+      <stop offset="50%" stop-color="#1C1511"/>
+      <stop offset="100%" stop-color="#0E0A08"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="750" fill="url(#haBg)"/>
+  <rect width="600" height="750" fill="url(#haAura)"/>
+
+  <!-- Arch Frame -->
+  <path d="M50 710 L50 250 C50 110 300 60 300 60 C300 60 550 110 550 250 L550 710 Z" fill="none" stroke="#C29963" stroke-width="1.2" opacity="0.4"/>
+  <path d="M65 710 L65 260 C65 130 300 85 300 85 C300 85 535 130 535 260 L535 710 Z" fill="none" stroke="#C29963" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- Drafting Table & Millimeter Grid in Background -->
+  <g opacity="0.08" stroke="#C29963" stroke-width="0.75">
+    <line x1="100" y1="200" x2="500" y2="200"/>
+    <line x1="100" y1="300" x2="500" y2="300"/>
+    <line x1="100" y1="400" x2="500" y2="400"/>
+    <line x1="200" y1="100" x2="200" y2="500"/>
+    <line x1="300" y1="100" x2="300" y2="500"/>
+    <line x1="400" y1="100" x2="400" y2="500"/>
+  </g>
+
+  <!-- Portrait: Hamza Ahmed — Jewellery Design Instructor -->
+  <!-- Shoulders & Waistcoat -->
+  <path d="M100 750 L150 490 C180 440 240 430 300 430 C360 430 420 440 450 490 L500 750 Z" fill="url(#haKurta)"/>
+  <!-- Nehru Collar Waistcoat in Burgundy Deep -->
+  <path d="M190 750 L200 470 C240 450 300 450 300 500 C300 450 360 450 400 470 L410 750 Z" fill="#5E3A24" stroke="#674228" stroke-width="1.5"/>
+  <!-- Mandarin Collar Band with Fine Gold Thread -->
+  <path d="M260 440 L340 440 L340 470 L260 470 Z" fill="#422514" stroke="url(#haGold)" stroke-width="1.5"/>
+
+  <!-- Neck -->
+  <rect x="270" y="370" width="60" height="85" fill="url(#haSkin)" rx="8"/>
+
+  <!-- Head & Jawline -->
+  <path d="M225 270 C225 180 375 180 375 270 C375 360 340 395 300 395 C260 395 225 360 225 270 Z" fill="url(#haSkin)"/>
+
+  <!-- Trim Beard & Mustache -->
+  <path d="M235 290 C235 375 270 400 300 400 C330 400 365 375 365 290 C355 310 340 330 300 330 C260 330 245 310 235 290 Z" fill="#1A100A"/>
+  <path d="M275 320 Q300 312 325 320 Q300 330 275 320 Z" fill="#1A100A"/>
+
+  <!-- Hair / Styled Side Part -->
+  <path d="M215 250 C215 140 260 115 300 115 C345 115 385 145 385 240 C380 200 350 160 300 160 C250 160 220 200 215 250 Z" fill="#1A100A"/>
+
+  <!-- Eyes & Eyebrows -->
+  <path d="M248 240 Q270 232 288 240" fill="none" stroke="#1A100A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M312 240 Q330 232 352 240" fill="none" stroke="#1A100A" stroke-width="2.5" stroke-linecap="round"/>
+
+  <ellipse cx="268" cy="255" rx="9" ry="5" fill="#FFF"/>
+  <circle cx="268" cy="255" r="4" fill="#1A100A"/>
+  <circle cx="267" cy="253" r="1.2" fill="#FFF"/>
+
+  <ellipse cx="332" cy="255" rx="9" ry="5" fill="#FFF"/>
+  <circle cx="332" cy="255" r="4" fill="#1A100A"/>
+  <circle cx="331" cy="253" r="1.2" fill="#FFF"/>
+
+  <!-- Nose -->
+  <path d="M298 252 L296 292 Q302 298 308 292" fill="none" stroke="#7A4E30" stroke-width="2"/>
+
+  <!-- Subtle Smile Under Beard -->
+  <path d="M288 335 Q300 342 312 335" fill="none" stroke="#B36254" stroke-width="2"/>
+
+  <!-- Holding Brass Drafting Caliper & Sketchpad in Arm -->
+  <g transform="translate(180, 560) rotate(-15)">
+    <rect x="0" y="0" width="140" height="180" rx="4" fill="#F5ECE0" stroke="#C29963" stroke-width="1.5"/>
+    <line x1="20" y1="40" x2="120" y2="40" stroke="#5E3A24" stroke-width="1"/>
+    <circle cx="70" cy="90" r="28" fill="none" stroke="#C29963" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <!-- Brass divider -->
+    <polygon points="65,10 68,140 72,140 75,10" fill="url(#haGold)"/>
+  </g>
+
+  <!-- Bottom Vignette -->
+  <rect x="0" y="660" width="600" height="90" fill="url(#haBg)" opacity="0.8"/>
+  <text x="300" y="700" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="14" fill="#C29963" letter-spacing="3">DESIGN ATELIER MENTOR</text>
+</svg>

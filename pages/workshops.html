@@ -3,10 +3,1806 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jewellery Workshops — Zaverat</title>
+  <title>Jewellery Workshops &amp; Masterclasses — Zaverat</title>
+  <meta name="description" content="Discover traditional South Asian jewellery craftsmanship through hands-on bench workshops in wirework, ring hammering, gemstone setting, and design fundamentals at Zaverat.">
+  <link rel="icon" href="../images/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    /* =========================================================================
+       Zaverat — Workshops Page Editorial Styles
+       Palette:
+         --zv-burgundy:      #5E3A24;
+         --zv-burgundy-deep: #674228;
+         --zv-gold:          #C29963;
+         --zv-gold-muted:    rgba(194, 153, 99, 0.36);
+         --zv-ivory:         #FAF7F2;
+         --zv-cream:         #F3ECE0;
+         --zv-charcoal:      #2A211B;
+         --zv-charcoal-soft: #5C4E44;
+       Typography:
+         Headings: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif
+         Body:     "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif
+       ========================================================================= */
+
+    :root {
+      --zv-burgundy: #5E3A24;
+      --zv-burgundy-deep: #674228;
+      --zv-gold: #C29963;
+      --zv-gold-muted: rgba(194, 153, 99, 0.36);
+      --zv-gold-subtle: rgba(194, 153, 99, 0.15);
+      --zv-ivory: #FAF7F2;
+      --zv-cream: #F3ECE0;
+      --zv-charcoal: #2A211B;
+      --zv-charcoal-soft: #5C4E44;
+      --zv-serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+      --zv-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      --zv-shadow-sm: 0 4px 16px rgba(42, 33, 27, 0.06);
+      --zv-shadow-md: 0 10px 30px rgba(42, 33, 27, 0.1);
+      --zv-shadow-lg: 0 18px 45px rgba(42, 33, 27, 0.16);
+      --zv-transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Base Reset & Page Context */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body.workshops-page {
+      background-color: var(--zv-ivory);
+      color: var(--zv-charcoal);
+      font-family: var(--zv-sans);
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .workshops-page h1,
+    .workshops-page h2,
+    .workshops-page h3,
+    .workshops-page h4 {
+      font-family: var(--zv-serif);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--zv-charcoal);
+      margin-top: 0;
+      line-height: 1.25;
+    }
+
+    .workshops-page p {
+      margin-top: 0;
+      color: var(--zv-charcoal-soft);
+    }
+
+    .workshops-page img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Header & Navigation Cohesion */
+    .workshops-page .announcement-bar {
+      background-color: var(--zv-burgundy);
+      color: var(--zv-ivory);
+      border-bottom: 1px solid rgba(194, 153, 99, 0.28);
+      font-size: 0.84rem;
+      letter-spacing: 0.05em;
+      padding: 0.55rem 1rem;
+      text-align: center;
+    }
+
+    .workshops-page .site-header {
+      background-color: var(--zv-ivory);
+      border-bottom: 1px solid var(--zv-gold-muted);
+      box-shadow: 0 2px 18px rgba(42, 33, 27, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: var(--zv-transition);
+    }
+
+    .workshops-page .brand {
+      font-family: var(--zv-serif);
+      color: var(--zv-charcoal);
+      letter-spacing: 0.08em;
+    }
+
+    .workshops-page .nav-link {
+      color: var(--zv-charcoal);
+      font-size: 0.93rem;
+      letter-spacing: 0.02em;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .workshops-page .nav-link:hover,
+    .workshops-page .nav-link.is-active {
+      color: var(--zv-burgundy);
+      border-bottom-color: var(--zv-gold);
+    }
+
+    .workshops-page .icon-link {
+      background-color: var(--zv-cream);
+      border-color: var(--zv-gold-muted);
+      color: var(--zv-charcoal);
+      transition: var(--zv-transition);
+    }
+
+    .workshops-page .icon-link:hover {
+      border-color: var(--zv-burgundy);
+      color: var(--zv-burgundy);
+      transform: translateY(-2px);
+    }
+
+    .workshops-page .badge-count {
+      background-color: var(--zv-burgundy);
+      color: var(--zv-ivory);
+    }
+
+    .workshops-page .nav-toggle {
+      border-color: var(--zv-gold-muted);
+      color: var(--zv-charcoal);
+    }
+
+    @media (max-width: 960px) {
+      .workshops-page .nav-menu {
+        background-color: var(--zv-ivory);
+        border-bottom: 1px solid var(--zv-gold-muted);
+        z-index: 120;
+      }
+    }
+
+    /* Section Foundations */
+    .wk-section {
+      padding: 5.5rem 0;
+      position: relative;
+    }
+
+    .wk-section--cream {
+      background-color: var(--zv-cream);
+      border-top: 1px solid var(--zv-gold-muted);
+      border-bottom: 1px solid var(--zv-gold-muted);
+    }
+
+    .wk-section--ivory {
+      background-color: var(--zv-ivory);
+    }
+
+    .wk-section--burgundy {
+      background-color: var(--zv-burgundy);
+      color: var(--zv-ivory);
+    }
+
+    .wk-section--burgundy h2,
+    .wk-section--burgundy h3,
+    .wk-section--burgundy p {
+      color: var(--zv-ivory);
+    }
+
+    .wk-section--deep {
+      background-color: var(--zv-burgundy-deep);
+      color: var(--zv-ivory);
+    }
+
+    .wk-section--deep h2,
+    .wk-section--deep h3,
+    .wk-section--deep p {
+      color: var(--zv-ivory);
+    }
+
+    /* Section Headers */
+    .wk-section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3.8rem;
+    }
+
+    .wk-section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .wk-section-header h2::after {
+      content: "";
+      display: block;
+      width: 55px;
+      height: 2px;
+      background: var(--zv-gold);
+      margin: 0.85rem auto 0;
+    }
+
+    .wk-section-header .wk-lead {
+      font-size: 1.12rem;
+      line-height: 1.7;
+      color: var(--zv-charcoal-soft);
+    }
+
+    .wk-section--burgundy .wk-section-header h2::after,
+    .wk-section--deep .wk-section-header h2::after {
+      background: var(--zv-gold);
+    }
+
+    .wk-section--burgundy .wk-lead,
+    .wk-section--deep .wk-lead {
+      color: rgba(250, 247, 242, 0.85);
+    }
+
+    /* Editorial Kickers & Badges */
+    .wk-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      color: var(--zv-burgundy);
+      margin-bottom: 0.9rem;
+    }
+
+    .wk-kicker::before,
+    .wk-kicker::after {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--zv-gold);
+    }
+
+    .wk-section--burgundy .wk-kicker,
+    .wk-section--deep .wk-kicker {
+      color: var(--zv-gold);
+    }
+
+    .wk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: var(--zv-cream);
+      border: 1px solid var(--zv-gold-muted);
+      color: var(--zv-charcoal);
+    }
+
+    /* Buttons */
+    .wk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: var(--zv-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      padding: 0.85rem 1.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--zv-transition);
+    }
+
+    .wk-btn--primary {
+      background-color: var(--zv-burgundy);
+      color: var(--zv-ivory);
+      border-color: var(--zv-gold);
+      box-shadow: 0 4px 14px rgba(94, 58, 36, 0.2);
+    }
+
+    .wk-btn--primary:hover {
+      background-color: var(--zv-burgundy-deep);
+      border-color: #E0BA82;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(94, 58, 36, 0.3);
+    }
+
+    .wk-btn--gold {
+      background-color: var(--zv-gold);
+      color: var(--zv-charcoal);
+      border-color: var(--zv-gold);
+      box-shadow: 0 4px 14px rgba(194, 153, 99, 0.25);
+    }
+
+    .wk-btn--gold:hover {
+      background-color: #D6AB72;
+      color: #1A120D;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(194, 153, 99, 0.35);
+    }
+
+    .wk-btn--outline {
+      background-color: transparent;
+      color: var(--zv-burgundy);
+      border-color: var(--zv-gold);
+    }
+
+    .wk-btn--outline:hover {
+      background-color: var(--zv-cream);
+      color: var(--zv-burgundy-deep);
+      border-color: var(--zv-burgundy);
+      transform: translateY(-2px);
+    }
+
+    .wk-btn--outline-light {
+      background-color: transparent;
+      color: var(--zv-ivory);
+      border-color: var(--zv-gold);
+    }
+
+    .wk-btn--outline-light:hover {
+      background-color: rgba(194, 153, 99, 0.15);
+      color: #FFFFFF;
+      border-color: #E5CD9E;
+      transform: translateY(-2px);
+    }
+
+    /* =========================================================================
+       SECTION A — HERO
+       ========================================================================= */
+    .wk-hero {
+      position: relative;
+      background: radial-gradient(circle at 65% 35%, #6A4429 0%, #4D2D1B 60%, #2A170E 100%);
+      color: var(--zv-ivory);
+      padding: 3.5rem 0 5.5rem;
+      border-bottom: 2px solid var(--zv-gold);
+      overflow: hidden;
+    }
+
+    .wk-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 80%, rgba(194, 153, 99, 0.18) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .wk-hero .container {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Breadcrumbs */
+    .wk-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.8rem;
+      color: rgba(250, 247, 242, 0.7);
+    }
+
+    .wk-breadcrumb a {
+      color: var(--zv-gold);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .wk-breadcrumb a:hover {
+      color: var(--zv-ivory);
+    }
+
+    .wk-breadcrumb span[aria-current="page"] {
+      color: var(--zv-ivory);
+    }
+
+    .wk-hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .wk-hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--zv-gold);
+      margin-bottom: 0.75rem;
+      background: rgba(194, 153, 99, 0.12);
+      border: 1px solid var(--zv-gold-muted);
+      padding: 0.35rem 0.85rem;
+      border-radius: 3px;
+    }
+
+    .wk-hero h1 {
+      font-size: 3.35rem;
+      color: var(--zv-ivory);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .wk-hero-subtitle {
+      font-family: var(--zv-serif);
+      font-size: 1.4rem;
+      font-style: italic;
+      color: #FFFFFF !important;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+
+    .wk-hero-intro {
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: #FFFFFF !important;
+      margin-bottom: 2.2rem;
+      max-width: 580px;
+    }
+
+    .wk-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .wk-hero-badges {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(194, 153, 99, 0.3);
+    }
+
+    .wk-hero-stat {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .wk-hero-stat-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      color: var(--zv-gold);
+    }
+
+    .wk-hero-stat-text strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--zv-ivory);
+    }
+
+    .wk-hero-stat-text span {
+      font-size: 0.8rem;
+      color: rgba(250, 247, 242, 0.7);
+    }
+
+    /* Hero Media Frame */
+    .wk-hero-media {
+      position: relative;
+    }
+
+    .wk-hero-frame {
+      position: relative;
+      padding: 14px;
+      background: rgba(42, 23, 14, 0.65);
+      border: 1px solid var(--zv-gold);
+      border-radius: 4px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .wk-hero-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(194, 153, 99, 0.45);
+      pointer-events: none;
+    }
+
+    .wk-hero-img-inner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 2px;
+      aspect-ratio: 4 / 3.4;
+      background-color: #24140B;
+    }
+
+    .wk-hero-img-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .wk-hero-frame:hover .wk-hero-img-inner img {
+      transform: scale(1.035);
+    }
+
+    .wk-hero-caption {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      color: var(--zv-gold);
+    }
+
+    /* =========================================================================
+       SECTION B — INTRODUCTION
+       ========================================================================= */
+    .wk-intro-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .wk-intro-copy h2 {
+      font-size: 2.45rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .wk-intro-copy .wk-lead {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--zv-burgundy);
+      font-weight: 500;
+      margin-bottom: 1.8rem;
+    }
+
+    .wk-intro-points {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 2.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .wk-intro-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .wk-point-bullet {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--zv-cream);
+      border: 1px solid var(--zv-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--zv-burgundy);
+      font-size: 0.78rem;
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+
+    .wk-point-body strong {
+      display: block;
+      font-size: 1.02rem;
+      color: var(--zv-charcoal);
+      margin-bottom: 0.2rem;
+    }
+
+    .wk-point-body span {
+      font-size: 0.93rem;
+      color: var(--zv-charcoal-soft);
+      line-height: 1.6;
+    }
+
+    /* Highlighted Pullquote */
+    .wk-quote-card {
+      background: var(--zv-ivory);
+      border-left: 3px solid var(--zv-gold);
+      padding: 1.6rem 2rem;
+      border-radius: 0 4px 4px 0;
+      box-shadow: var(--zv-shadow-sm);
+      margin-top: 1.5rem;
+    }
+
+    .wk-quote-card blockquote {
+      margin: 0;
+      font-family: var(--zv-serif);
+      font-size: 1.28rem;
+      font-style: italic;
+      color: var(--zv-burgundy);
+      line-height: 1.55;
+    }
+
+    .wk-quote-card cite {
+      display: block;
+      font-family: var(--zv-sans);
+      font-size: 0.8rem;
+      font-style: normal;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--zv-charcoal-soft);
+      margin-top: 0.8rem;
+    }
+
+    .wk-intro-visual {
+      position: relative;
+    }
+
+    .wk-intro-img-frame {
+      position: relative;
+      padding: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--zv-gold-muted);
+      border-radius: 4px;
+      box-shadow: var(--zv-shadow-md);
+    }
+
+    .wk-intro-img-inner {
+      overflow: hidden;
+      border-radius: 2px;
+      aspect-ratio: 4 / 4.6;
+    }
+
+    .wk-intro-img-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--zv-transition);
+    }
+
+    .wk-intro-img-frame:hover .wk-intro-img-inner img {
+      transform: scale(1.025);
+    }
+
+    .wk-intro-stamp {
+      position: absolute;
+      bottom: -22px;
+      left: -22px;
+      background: var(--zv-burgundy);
+      color: var(--zv-ivory);
+      border: 2px solid var(--zv-gold);
+      border-radius: 4px;
+      padding: 1.2rem 1.6rem;
+      box-shadow: var(--zv-shadow-md);
+      max-width: 240px;
+    }
+
+    .wk-intro-stamp strong {
+      display: block;
+      font-family: var(--zv-serif);
+      font-size: 1.6rem;
+      color: var(--zv-gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .wk-intro-stamp span {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: rgba(250, 247, 242, 0.9);
+      display: block;
+    }
+
+    /* =========================================================================
+       SECTION C — UPCOMING WORKSHOPS
+       ========================================================================= */
+    .wk-filter-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      margin-bottom: 2.8rem;
+    }
+
+    .wk-filter-btn {
+      background: transparent;
+      border: 1px solid var(--zv-gold-muted);
+      color: var(--zv-charcoal);
+      font-family: var(--zv-sans);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1.35rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--zv-transition);
+    }
+
+    .wk-filter-btn:hover,
+    .wk-filter-btn.is-active {
+      background: var(--zv-burgundy);
+      color: var(--zv-ivory);
+      border-color: var(--zv-burgundy);
+      box-shadow: 0 4px 12px rgba(94, 58, 36, 0.15);
+    }
+
+    .wk-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.2rem;
+    }
+
+    .wk-card {
+      background: #FFFFFF;
+      border: 1px solid var(--zv-gold-muted);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--zv-shadow-sm);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      position: relative;
+    }
+
+    .wk-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--zv-shadow-lg);
+      border-color: var(--zv-gold);
+    }
+
+    .wk-card-media {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background-color: var(--zv-charcoal);
+    }
+
+    .wk-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .wk-card:hover .wk-card-media img {
+      transform: scale(1.05);
+    }
+
+    .wk-card-badge-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(42, 33, 27, 0.85);
+      backdrop-filter: blur(4px);
+      color: var(--zv-gold);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 3px;
+      border: 1px solid rgba(194, 153, 99, 0.4);
+    }
+
+    .wk-card-seats-top {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--zv-burgundy);
+      color: var(--zv-ivory);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--zv-gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .wk-card-body {
+      padding: 2rem 2.2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .wk-card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .wk-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 3px;
+      background: var(--zv-cream);
+      color: var(--zv-charcoal);
+      border: 1px solid rgba(194, 153, 99, 0.25);
+    }
+
+    .wk-card-title {
+      font-size: 1.65rem;
+      margin-bottom: 0.8rem;
+      color: var(--zv-charcoal);
+    }
+
+    .wk-card-desc {
+      font-size: 0.95rem;
+      color: var(--zv-charcoal-soft);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    /* Card Details Grid */
+    .wk-card-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      padding: 1.1rem;
+      background: var(--zv-cream);
+      border-radius: 4px;
+      border: 1px solid var(--zv-gold-muted);
+      margin-bottom: 1.6rem;
+      font-size: 0.85rem;
+    }
+
+    .wk-spec-item strong {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--zv-burgundy);
+      margin-bottom: 0.15rem;
+    }
+
+    .wk-spec-item span {
+      color: var(--zv-charcoal);
+      font-weight: 500;
+    }
+
+    /* Card Footer Price & Action */
+    .wk-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--zv-gold-muted);
+    }
+
+    .wk-price-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wk-price-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--zv-charcoal-soft);
+    }
+
+    .wk-price-amount {
+      font-family: var(--zv-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--zv-burgundy);
+      line-height: 1.2;
+    }
+
+    .wk-price-demo-tag {
+      font-size: 0.7rem;
+      color: #8C796B;
+      font-style: italic;
+    }
+
+    .wk-demo-disclaimer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: 0.88rem;
+      color: var(--zv-charcoal-soft);
+      font-style: italic;
+    }
+
+    /* =========================================================================
+       SECTION D — INTERACTIVE REGISTRATION
+       ========================================================================= */
+    .wk-reg-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .wk-form-card {
+      background: #FFFFFF;
+      border: 1px solid var(--zv-gold-muted);
+      border-radius: 4px;
+      padding: 2.8rem;
+      box-shadow: var(--zv-shadow-md);
+      position: relative;
+    }
+
+    .wk-form-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--zv-gold-muted);
+    }
+
+    .wk-form-header h3 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .wk-form-header p {
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    .wk-form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .wk-form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.3rem;
+    }
+
+    .wk-form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--zv-charcoal);
+      margin-bottom: 0.45rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .wk-form-group label .required-mark {
+      color: #B52B27;
+      font-weight: bold;
+    }
+
+    .wk-form-input,
+    .wk-form-select,
+    .wk-form-textarea {
+      font-family: var(--zv-sans);
+      font-size: 0.95rem;
+      color: var(--zv-charcoal);
+      background: var(--zv-ivory);
+      border: 1px solid rgba(194, 153, 99, 0.45);
+      border-radius: 4px;
+      padding: 0.8rem 1rem;
+      transition: var(--zv-transition);
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .wk-form-input:focus,
+    .wk-form-select:focus,
+    .wk-form-textarea:focus {
+      outline: none;
+      border-color: var(--zv-gold);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(194, 153, 99, 0.2);
+    }
+
+    .wk-form-input.is-invalid,
+    .wk-form-select.is-invalid {
+      border-color: #B52B27;
+      background-color: #FFF9F9;
+    }
+
+    .wk-field-error {
+      font-size: 0.78rem;
+      color: #B52B27;
+      margin-top: 0.35rem;
+      display: none;
+    }
+
+    .wk-field-error.is-visible {
+      display: block;
+    }
+
+    .wk-form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--zv-gold-muted);
+    }
+
+    /* Live Summary Card (Right Column) */
+    .wk-summary-card {
+      background: var(--zv-cream);
+      border: 1px solid var(--zv-gold);
+      border-radius: 4px;
+      padding: 2.2rem;
+      box-shadow: var(--zv-shadow-sm);
+      position: sticky;
+      top: 100px;
+    }
+
+    .wk-summary-card h4 {
+      font-size: 1.35rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--zv-gold-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wk-summary-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 1.2rem;
+      border: 1px solid var(--zv-gold-muted);
+      background-color: #1A0F08;
+    }
+
+    .wk-summary-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .wk-summary-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.88rem;
+    }
+
+    .wk-summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--zv-charcoal-soft);
+    }
+
+    .wk-summary-row strong {
+      color: var(--zv-charcoal);
+    }
+
+    .wk-summary-total {
+      padding-top: 1rem;
+      margin-top: 1rem;
+      border-top: 1px dashed var(--zv-gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .wk-summary-total-label {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--zv-burgundy);
+      font-weight: 700;
+    }
+
+    .wk-summary-total-amount {
+      font-family: var(--zv-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--zv-burgundy);
+      line-height: 1;
+    }
+
+    .wk-summary-guarantee {
+      margin-top: 1.5rem;
+      font-size: 0.8rem;
+      color: var(--zv-charcoal-soft);
+      line-height: 1.5;
+      padding: 0.85rem;
+      background: rgba(194, 153, 99, 0.12);
+      border-radius: 4px;
+      border-left: 2px solid var(--zv-gold);
+    }
+
+    /* Confirmation Modal / State */
+    .wk-confirm-panel {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #FFFFFF;
+      border: 2px solid var(--zv-gold);
+      border-radius: 4px;
+      box-shadow: var(--zv-shadow-lg);
+    }
+
+    .wk-confirm-panel.is-active {
+      display: block;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .wk-confirm-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--zv-cream);
+      border: 2px solid var(--zv-gold);
+      color: var(--zv-burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1.5rem;
+    }
+
+    .wk-confirm-panel h3 {
+      font-size: 2.1rem;
+      color: var(--zv-burgundy);
+      margin-bottom: 0.6rem;
+    }
+
+    .wk-confirm-ref {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 1.05rem;
+      font-weight: bold;
+      color: var(--zv-burgundy);
+      background: var(--zv-cream);
+      border: 1px solid var(--zv-gold-muted);
+      padding: 0.35rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.5rem;
+    }
+
+    .wk-confirm-details {
+      background: var(--zv-ivory);
+      border: 1px solid var(--zv-gold-muted);
+      border-radius: 4px;
+      padding: 1.5rem;
+      text-align: left;
+      max-width: 500px;
+      margin: 0 auto 2rem;
+      font-size: 0.92rem;
+    }
+
+    .wk-confirm-details-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(194, 153, 99, 0.2);
+    }
+
+    .wk-confirm-details-row:last-child {
+      border-bottom: none;
+    }
+
+    /* =========================================================================
+       SECTION E — HOW IT WORKS
+       ========================================================================= */
+    .wk-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.8rem;
+      position: relative;
+    }
+
+    .wk-step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--zv-gold-muted);
+      border-radius: 4px;
+      padding: 2.4rem 1.8rem;
+      box-shadow: var(--zv-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: var(--zv-transition);
+    }
+
+    .wk-step-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--zv-shadow-md);
+      border-color: var(--zv-gold);
+    }
+
+    .wk-step-number {
+      font-family: var(--zv-serif);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--zv-gold);
+      line-height: 1;
+      margin-bottom: 1.2rem;
+      opacity: 0.85;
+    }
+
+    .wk-step-card h3 {
+      font-size: 1.32rem;
+      margin-bottom: 0.75rem;
+      color: var(--zv-charcoal);
+    }
+
+    .wk-step-card p {
+      font-size: 0.92rem;
+      color: var(--zv-charcoal-soft);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* =========================================================================
+       SECTION F — MEET YOUR GUIDES
+       ========================================================================= */
+    .wk-guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.4rem;
+    }
+
+    .wk-guide-card {
+      background: #FFFFFF;
+      border: 1px solid var(--zv-gold-muted);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--zv-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: var(--zv-transition);
+    }
+
+    .wk-guide-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--zv-shadow-md);
+      border-color: var(--zv-gold);
+    }
+
+    .wk-guide-photo {
+      position: relative;
+      aspect-ratio: 4 / 4.8;
+      overflow: hidden;
+      background-color: #24140B;
+    }
+
+    .wk-guide-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .wk-guide-card:hover .wk-guide-photo img {
+      transform: scale(1.04);
+    }
+
+    .wk-guide-badge {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      background: rgba(42, 33, 27, 0.9);
+      backdrop-filter: blur(4px);
+      color: var(--zv-gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 2px;
+      border: 1px solid rgba(194, 153, 99, 0.4);
+    }
+
+    .wk-guide-content {
+      padding: 1.8rem 2rem 2.2rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .wk-guide-content h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.25rem;
+      color: var(--zv-charcoal);
+    }
+
+    .wk-guide-role {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--zv-burgundy);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .wk-guide-bio {
+      font-size: 0.93rem;
+      color: var(--zv-charcoal-soft);
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    /* =========================================================================
+       SECTION G — STUDIO GALLERY & LIGHTBOX
+       ========================================================================= */
+    .wk-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.8rem;
+    }
+
+    .wk-gallery-item {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      border: 1px solid var(--zv-gold-muted);
+      background-color: #1A0D07;
+      box-shadow: var(--zv-shadow-sm);
+    }
+
+    .wk-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .wk-gallery-item:hover img,
+    .wk-gallery-item:focus-visible img {
+      transform: scale(1.06);
+    }
+
+    .wk-gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 13, 7, 0.92) 0%, rgba(26, 13, 7, 0.2) 60%, transparent 100%);
+      opacity: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      transition: opacity 0.35s ease;
+    }
+
+    .wk-gallery-item:hover .wk-gallery-overlay,
+    .wk-gallery-item:focus-visible .wk-gallery-overlay {
+      opacity: 1;
+    }
+
+    .wk-gallery-item:focus-visible {
+      outline: 3px solid var(--zv-gold);
+      outline-offset: 2px;
+    }
+
+    .wk-gallery-overlay h4 {
+      font-size: 1.15rem;
+      color: var(--zv-ivory);
+      margin-bottom: 0.25rem;
+    }
+
+    .wk-gallery-overlay p {
+      font-size: 0.84rem;
+      color: var(--zv-gold);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Accessible Lightbox Modal */
+    .wk-lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 8, 4, 0.94);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .wk-lightbox.is-open {
+      display: flex;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .wk-lightbox-content {
+      position: relative;
+      max-width: 960px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .wk-lightbox-media {
+      position: relative;
+      max-height: 75vh;
+      border: 1px solid var(--zv-gold);
+      border-radius: 4px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      background: #100603;
+    }
+
+    .wk-lightbox-media img {
+      max-height: 70vh;
+      width: auto;
+      max-width: 100%;
+      display: block;
+    }
+
+    .wk-lightbox-caption {
+      margin-top: 1.2rem;
+      text-align: center;
+      color: var(--zv-ivory);
+    }
+
+    .wk-lightbox-caption h4 {
+      font-size: 1.35rem;
+      color: var(--zv-gold);
+      margin-bottom: 0.3rem;
+    }
+
+    .wk-lightbox-caption p {
+      font-size: 0.92rem;
+      color: rgba(250, 247, 242, 0.85);
+      margin: 0;
+    }
+
+    .wk-lightbox-counter {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(194, 153, 99, 0.8);
+      margin-top: 0.4rem;
+    }
+
+    .wk-lightbox-close {
+      position: absolute;
+      top: -45px;
+      right: 0;
+      background: transparent;
+      border: none;
+      color: var(--zv-ivory);
+      font-size: 2.2rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s ease, transform 0.2s ease;
+      padding: 0.5rem;
+    }
+
+    .wk-lightbox-close:hover {
+      color: var(--zv-gold);
+      transform: scale(1.15);
+    }
+
+    .wk-lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(42, 23, 14, 0.8);
+      border: 1px solid var(--zv-gold-muted);
+      color: var(--zv-ivory);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1.4rem;
+      transition: var(--zv-transition);
+    }
+
+    .wk-lightbox-nav:hover {
+      background: var(--zv-burgundy);
+      border-color: var(--zv-gold);
+      color: #FFFFFF;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .wk-lightbox-prev {
+      left: -70px;
+    }
+
+    .wk-lightbox-next {
+      right: -70px;
+    }
+
+    /* =========================================================================
+       SECTION H — FREQUENTLY ASKED QUESTIONS (ACCORDION)
+       ========================================================================= */
+    .wk-faq-accordion {
+      max-width: 840px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .wk-faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--zv-gold-muted);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--zv-shadow-sm);
+      transition: border-color 0.3s ease;
+    }
+
+    .wk-faq-item.is-open {
+      border-color: var(--zv-gold);
+    }
+
+    .wk-faq-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.4rem 1.8rem;
+      text-align: left;
+      font-family: var(--zv-serif);
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--zv-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      cursor: pointer;
+      transition: color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .wk-faq-trigger:hover {
+      color: var(--zv-burgundy);
+      background-color: var(--zv-cream);
+    }
+
+    .wk-faq-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid var(--zv-gold-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--zv-gold);
+      font-size: 1.2rem;
+      font-family: sans-serif;
+      transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .wk-faq-item.is-open .wk-faq-icon {
+      transform: rotate(45deg);
+      background-color: var(--zv-burgundy);
+      color: var(--zv-ivory);
+      border-color: var(--zv-burgundy);
+    }
+
+    .wk-faq-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+      padding: 0 1.8rem;
+    }
+
+    .wk-faq-body-inner {
+      padding-bottom: 1.6rem;
+      font-size: 0.96rem;
+      color: var(--zv-charcoal-soft);
+      line-height: 1.7;
+    }
+
+    /* =========================================================================
+       SECTION I — FINAL CALL TO ACTION
+       ========================================================================= */
+    .wk-cta-box {
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4.5rem 3rem;
+      background: radial-gradient(circle at 50% 50%, #4D2D1B 0%, #361F12 70%, #201109 100%);
+      border: 1px solid var(--zv-gold);
+      border-radius: 6px;
+      box-shadow: var(--zv-shadow-lg);
+      position: relative;
+    }
+
+    .wk-cta-box::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px dashed rgba(194, 153, 99, 0.4);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .wk-cta-box h2 {
+      font-size: 2.85rem;
+      color: var(--zv-ivory);
+      margin-bottom: 1rem;
+    }
+
+    .wk-cta-box p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: rgba(250, 247, 242, 0.9);
+      margin: 0 auto 2.5rem;
+      max-width: 600px;
+    }
+
+    .wk-cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.2rem;
+    }
+
+    /* Footer Palette Cohesion */
+    .workshops-page .site-footer {
+      background-color: var(--zv-charcoal);
+      color: #DDD4C7;
+      border-top: 2px solid var(--zv-gold);
+    }
+
+    .workshops-page .site-footer h3,
+    .workshops-page .site-footer h4 {
+      color: var(--zv-ivory);
+      font-family: var(--zv-serif);
+    }
+
+    .workshops-page .footer-links a:hover {
+      color: var(--zv-gold);
+    }
+
+    .workshops-page .ai-disclosure {
+      color: var(--zv-gold);
+    }
+
+    /* Animations & Reduced Motion */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* =========================================================================
+       RESPONSIVE DESIGN BREAKPOINTS
+       ========================================================================= */
+    /* Laptop & Tablet Landscape (1024px) */
+    @media (max-width: 1024px) {
+      .wk-hero-layout {
+        gap: 2.5rem;
+      }
+      .wk-hero h1 {
+        font-size: 2.8rem;
+      }
+      .wk-cards-grid {
+        gap: 1.6rem;
+      }
+      .wk-reg-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .wk-summary-card {
+        position: static;
+      }
+      .wk-steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wk-lightbox-prev {
+        left: 10px;
+      }
+      .wk-lightbox-next {
+        right: 10px;
+      }
+    }
+
+    /* Tablet Portrait (768px) */
+    @media (max-width: 768px) {
+      .wk-section {
+        padding: 4rem 0;
+      }
+      .wk-hero {
+        padding: 2.5rem 0 4rem;
+      }
+      .wk-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .wk-hero h1 {
+        font-size: 2.35rem;
+      }
+      .wk-hero-subtitle {
+        font-size: 1.2rem;
+      }
+      .wk-intro-grid {
+        grid-template-columns: 1fr;
+        gap: 2.8rem;
+      }
+      .wk-cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .wk-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+      .wk-guides-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .wk-gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .wk-cta-box {
+        padding: 3rem 1.8rem;
+      }
+      .wk-cta-box h2 {
+        font-size: 2.15rem;
+      }
+      .wk-form-card {
+        padding: 1.8rem;
+      }
+    }
+
+    /* Mobile (375px) */
+    @media (max-width: 480px) {
+      .wk-hero h1 {
+        font-size: 1.95rem;
+      }
+      .wk-hero-badges {
+        grid-template-columns: 1fr;
+      }
+      .wk-steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .wk-gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .wk-card-specs {
+        grid-template-columns: 1fr;
+      }
+      .wk-card-body {
+        padding: 1.5rem;
+      }
+      .wk-hero-actions,
+      .wk-form-actions,
+      .wk-cta-buttons {
+        flex-direction: column;
+        width: 100%;
+      }
+      .wk-hero-actions .wk-btn,
+      .wk-form-actions .wk-btn,
+      .wk-cta-buttons .wk-btn {
+        width: 100%;
+      }
+      .wk-card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .wk-card-footer .wk-btn {
+        width: 100%;
+      }
+    }
+
+    /* Hero Text Color Override */
+    .workshops-page .wk-hero-subtitle,
+    .wk-hero-subtitle {
+      color: #FFFFFF !important;
+    }
+
+    .workshops-page .wk-hero-intro,
+    .wk-hero-intro {
+      color: #FFFFFF !important;
+    }
+  </style>
 </head>
-<body>
+<body class="workshops-page">
+  <!-- SITE HEADER -->
   <header class="site-header">
     <div class="announcement-bar">
       Handcrafted in small batches &middot; Free insured shipping on orders over PKR 10,000
@@ -26,7 +1822,7 @@
         <li><a class="nav-link" href="../pages/shop.html">Shop</a></li>
         <li><a class="nav-link" href="../pages/custom-builder.html">Custom Builder</a></li>
         <li><a class="nav-link" href="../pages/style-quiz.html">Style Quiz</a></li>
-        <li><a class="nav-link" href="../pages/workshops.html">Workshops</a></li>
+        <li><a class="nav-link is-active" href="../pages/workshops.html" aria-current="page">Workshops</a></li>
         <li><a class="nav-link" href="../pages/about.html">About</a></li>
         <li><a class="nav-link" href="../pages/contact.html">Contact</a></li>
       </ul>
@@ -44,28 +1840,1207 @@
     </nav>
   </header>
 
-  <main>
-    <section class="page-hero">
+  <main id="main-content">
+    <!-- SECTION A — HERO -->
+    <section class="wk-hero" aria-labelledby="wk-hero-heading">
       <div class="container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="../index.html">Home</a> <span>/</span> <span>Workshops</span>
+        <!-- Breadcrumbs -->
+        <nav class="wk-breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Workshops</span>
         </nav>
-        <span class="eyebrow">Member 4 &middot; 26i-3092 (Muhammad Ali)</span>
-        <h1>Hands-On Jewellery Workshops</h1>
-        <p class="lead">Join weekend bench sessions in wirework, ring hammering, and stone setting led by our artisans.</p>
+
+        <div class="wk-hero-layout">
+          <div class="wk-hero-copy">
+            <span class="wk-hero-eyebrow">Member 4 &middot; 26i-3092 (Muhammad Ali) &middot; Master Bench Workshops</span>
+            <h1 id="wk-hero-heading">Discover the Art of Making Jewellery</h1>
+            <p class="wk-hero-subtitle">Learn the craft. Feel the heritage. Create something uniquely yours.</p>
+            <p class="wk-hero-intro">
+              Step inside the sunlit benches of the Zaverat atelier. Under the patient guidance of master South Asian goldsmiths, experience the quiet mastery of traditional hand tools—transforming sterling silver, noble brass, and vibrant regional minerals into personal handcrafted jewellery.
+            </p>
+
+            <div class="wk-hero-actions">
+              <a href="#workshops-catalog" class="wk-btn wk-btn--gold">
+                <span>Explore Workshops</span>
+                <span aria-hidden="true">&darr;</span>
+              </a>
+              <a href="#registration-section" class="wk-btn wk-btn--outline-light">
+                <span>Reserve a Bench</span>
+              </a>
+            </div>
+
+            <div class="wk-hero-badges">
+              <div class="wk-hero-stat">
+                <svg class="wk-hero-stat-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 16h2v2h-2zm0-6h2v4h-2z"/>
+                </svg>
+                <div class="wk-hero-stat-text">
+                  <strong>4 Signature Sessions</strong>
+                  <span>From beginners to enthusiasts</span>
+                </div>
+              </div>
+              <div class="wk-hero-stat">
+                <svg class="wk-hero-stat-icon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+                </svg>
+                <div class="wk-hero-stat-text">
+                  <strong>Max 6 Per Session</strong>
+                  <span>Intimate 1-on-1 mentorship</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="wk-hero-media">
+            <div class="wk-hero-frame">
+              <div class="wk-hero-img-inner">
+                <img
+                  src="../images/banners/about-heritage-craft.jpg"
+                  alt="Master South Asian goldsmith hands setting gemstones into gold filigree at a traditional wooden workbench"
+                  width="800"
+                  height="680"
+                  loading="eager"
+                >
+              </div>
+              <div class="wk-hero-caption">
+                <span>Zaverat Bench Studio &middot; Lahore Atelier</span>
+                <span>Authentic Hand Craftsmanship</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- SECTION B — INTRODUCTION -->
+    <section class="wk-section wk-section--ivory" aria-labelledby="wk-intro-heading">
       <div class="container">
-        <div class="placeholder-panel">
-          <h2>Upcoming Sessions &amp; Seat Booking</h2>
-          <p>Placeholder for workshop schedule cards, seat availability indicator, and interactive registration form.</p>
+        <div class="wk-intro-grid">
+          <div class="wk-intro-copy">
+            <span class="wk-kicker">The Atelier Philosophy</span>
+            <h2 id="wk-intro-heading">More Than a Workshop, An Experience</h2>
+            <p class="wk-lead">
+              At Zaverat, jewellery is not assembled on automated conveyor belts. It is brought to life through the mindful interplay of fire, hammer, wire, and mineral.
+            </p>
+
+            <ul class="wk-intro-points">
+              <li class="wk-intro-point">
+                <div class="wk-point-bullet" aria-hidden="true">1</div>
+                <div class="wk-point-body">
+                  <strong>Learning Traditional Techniques</strong>
+                  <span>Practice timeless subcontinental bench methods—from Tarkashi filigree and hand-annealing to texture-raising ring hammering and bezel burnishing.</span>
+                </div>
+              </li>
+              <li class="wk-intro-point">
+                <div class="wk-point-bullet" aria-hidden="true">2</div>
+                <div class="wk-point-body">
+                  <strong>Working With Materials</strong>
+                  <span>Touch and shape genuine sterling silver, fine jewel brass, copper blanks, and natural regional gemstones sourced from Swat and Hunza.</span>
+                </div>
+              </li>
+              <li class="wk-intro-point">
+                <div class="wk-point-bullet" aria-hidden="true">3</div>
+                <div class="wk-point-body">
+                  <strong>Understanding Jewellery Design</strong>
+                  <span>Explore Mughal architectural symmetry, botanical motifs, balance, and ergonomic comfort before putting torch to metal.</span>
+                </div>
+              </li>
+              <li class="wk-intro-point">
+                <div class="wk-point-bullet" aria-hidden="true">4</div>
+                <div class="wk-point-body">
+                  <strong>Experiencing Artisan Craftsmanship</strong>
+                  <span>Sit alongside generational ustads (craft masters) who demystify bench secrets with patience, generosity, and cultural pride.</span>
+                </div>
+              </li>
+              <li class="wk-intro-point">
+                <div class="wk-point-bullet" aria-hidden="true">5</div>
+                <div class="wk-point-body">
+                  <strong>Creating Personal Handmade Pieces</strong>
+                  <span>Walk away holding a piece of fine jewellery crafted entirely by your own hands, packaged inside a signature Zaverat keepsake box.</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="wk-quote-card">
+              <blockquote>
+                &ldquo;Every beautiful creation begins with curiosity, patience, and the art of making.&rdquo;
+              </blockquote>
+              <cite>&mdash; Ustad Tariq Mahmood, Master Bench Goldsmith</cite>
+            </div>
+          </div>
+
+          <div class="wk-intro-visual">
+            <div class="wk-intro-img-frame">
+              <div class="wk-intro-img-inner">
+                <img
+                  src="../images/banners/about-hero-jewellery.jpg"
+                  alt="Handcrafted 22k gold and kundan heirloom choker necklace with pearl-drop jhumkas on dark slate and burgundy velvet"
+                  width="700"
+                  height="800"
+                  loading="lazy"
+                >
+              </div>
+            </div>
+            <div class="wk-intro-stamp">
+              <strong>100%</strong>
+              <span>Beginner-friendly instruction with all studio materials provided</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C — UPCOMING WORKSHOPS -->
+    <section class="wk-section wk-section--cream" id="workshops-catalog" aria-labelledby="wk-catalog-heading">
+      <div class="container">
+        <div class="wk-section-header">
+          <span class="wk-kicker">Curated Weekend Masterclasses</span>
+          <h2 id="wk-catalog-heading">Explore Our Workshops</h2>
+          <p class="wk-lead">
+            Select an immersive bench session below. Each masterclass is held in small, focused cohorts of no more than six participants to ensure thorough, individualized artisan instruction.
+          </p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="wk-filter-bar" role="tablist" aria-label="Workshop category filter">
+          <button class="wk-filter-btn is-active" type="button" role="tab" aria-selected="true" data-filter="all">All Masterclasses (4)</button>
+          <button class="wk-filter-btn" type="button" role="tab" aria-selected="false" data-filter="hands-on">Hands-On Studio</button>
+          <button class="wk-filter-btn" type="button" role="tab" aria-selected="false" data-filter="gemstone">Gemstone Setting</button>
+          <button class="wk-filter-btn" type="button" role="tab" aria-selected="false" data-filter="design">Design &amp; Drafting</button>
+        </div>
+
+        <!-- 4 Workshop Cards Grid -->
+        <div class="wk-cards-grid">
+          <!-- CARD 1: Traditional Wirework -->
+          <article class="wk-card" data-category="hands-on" id="card-wirework">
+            <div class="wk-card-media">
+              <img
+                src="../images/banners/workshop-wirework.svg"
+                alt="Traditional wirework jewellery workshop showing hand-twisted silver filigree wire and round-nose pliers"
+                width="800"
+                height="500"
+                loading="lazy"
+              >
+              <span class="wk-card-badge-top">Bench Studio</span>
+              <span class="wk-card-seats-top">3 Demonstration Seats Left</span>
+            </div>
+            <div class="wk-card-body">
+              <div class="wk-card-chips">
+                <span class="wk-chip">Duration: 2 Hours</span>
+                <span class="wk-chip">Level: Beginner</span>
+                <span class="wk-chip">Format: Studio Session</span>
+              </div>
+              <h3 class="wk-card-title">Traditional Wirework</h3>
+              <p class="wk-card-desc">
+                Learn basic wire shaping, decorative wire wrapping, and delicate South Asian filigree (Tarkashi) techniques. Master round-nose pliers, work-hardening, and create a signature wirework pendant or pair of filigree earrings.
+              </p>
+              <div class="wk-card-specs">
+                <div class="wk-spec-item">
+                  <strong>Upcoming Session</strong>
+                  <span>Saturday, Dec 12 &middot; 10:00 AM</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Lead Instructor</strong>
+                  <span>Ayesha Khan (Metalwork)</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Materials Included</strong>
+                  <span>Sterling silver &amp; brass wire</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Studio Bay</strong>
+                  <span>Bench Bay 1 &middot; Gulberg III</span>
+                </div>
+              </div>
+              <div class="wk-card-footer">
+                <div class="wk-price-block">
+                  <span class="wk-price-label">Demonstration Fee</span>
+                  <span class="wk-price-amount">PKR 6,500</span>
+                  <span class="wk-price-demo-tag">Sample demonstration price</span>
+                </div>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--primary btn-book-seat"
+                  data-workshop-id="wirework"
+                  data-workshop-title="Traditional Wirework"
+                  data-price="6500"
+                  data-duration="2 Hours"
+                  data-level="Beginner"
+                  data-date="2026-12-12T10:00"
+                  data-date-label="Saturday, Dec 12 &middot; 10:00 AM – 12:00 PM"
+                  aria-label="Book a Seat for Traditional Wirework"
+                >
+                  Book a Seat
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: Ring Hammering -->
+          <article class="wk-card" data-category="hands-on" id="card-ring-hammering">
+            <div class="wk-card-media">
+              <img
+                src="../images/banners/workshop-ring-hammering.svg"
+                alt="Ring hammering masterclass illustration showing goldsmith hammer, steel mandrel, and textured gold band"
+                width="800"
+                height="500"
+                loading="lazy"
+              >
+              <span class="wk-card-badge-top">Metalwork Studio</span>
+              <span class="wk-card-seats-top">2 Demonstration Seats Left</span>
+            </div>
+            <div class="wk-card-body">
+              <div class="wk-card-chips">
+                <span class="wk-chip">Duration: 2.5 Hours</span>
+                <span class="wk-chip">Level: Beginner to Intermediate</span>
+                <span class="wk-chip">Format: Studio Session</span>
+              </div>
+              <h3 class="wk-card-title">Ring Hammering</h3>
+              <p class="wk-card-desc">
+                Explore traditional metalworking techniques and create a simple ring design. Size your finger, anneal raw metal strips over the flame, shape the band on a tapered steel mandrel, and chase organic hammered facets.
+              </p>
+              <div class="wk-card-specs">
+                <div class="wk-spec-item">
+                  <strong>Upcoming Session</strong>
+                  <span>Saturday, Dec 12 &middot; 2:30 PM</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Lead Instructor</strong>
+                  <span>Ayesha Khan (Metalwork)</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Materials Included</strong>
+                  <span>Sterling silver &amp; jeweler's brass</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Studio Bay</strong>
+                  <span>Anvil Bay 2 &middot; Gulberg III</span>
+                </div>
+              </div>
+              <div class="wk-card-footer">
+                <div class="wk-price-block">
+                  <span class="wk-price-label">Demonstration Fee</span>
+                  <span class="wk-price-amount">PKR 8,500</span>
+                  <span class="wk-price-demo-tag">Sample demonstration price</span>
+                </div>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--primary btn-book-seat"
+                  data-workshop-id="ring-hammering"
+                  data-workshop-title="Ring Hammering"
+                  data-price="8500"
+                  data-duration="2.5 Hours"
+                  data-level="Beginner to Intermediate"
+                  data-date="2026-12-12T14:30"
+                  data-date-label="Saturday, Dec 12 &middot; 2:30 PM – 5:00 PM"
+                  aria-label="Book a Seat for Ring Hammering"
+                >
+                  Book a Seat
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3: Introduction to Gemstone Setting -->
+          <article class="wk-card" data-category="gemstone" id="card-gemstone-setting">
+            <div class="wk-card-media">
+              <img
+                src="../images/banners/workshop-gemstone-setting.svg"
+                alt="Gemstone setting workshop illustration showing gold bezel cup with emerald stone and burnishing tools"
+                width="800"
+                height="500"
+                loading="lazy"
+              >
+              <span class="wk-card-badge-top">Precision Atelier</span>
+              <span class="wk-card-seats-top">4 Demonstration Seats Left</span>
+            </div>
+            <div class="wk-card-body">
+              <div class="wk-card-chips">
+                <span class="wk-chip">Duration: 3 Hours</span>
+                <span class="wk-chip">Level: Intermediate</span>
+                <span class="wk-chip">Format: Guided Learning</span>
+              </div>
+              <h3 class="wk-card-title">Introduction to Gemstone Setting</h3>
+              <p class="wk-card-desc">
+                Discover gemstone selection, placement principles, and the fundamentals of jewellery setting. Learn bezel fabrication, stone seating, bezel rocker burnishing, and secure prong adjustments using regional Pakistani cabochons and gems.
+              </p>
+              <div class="wk-card-specs">
+                <div class="wk-spec-item">
+                  <strong>Upcoming Session</strong>
+                  <span>Sunday, Dec 13 &middot; 11:00 AM</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Lead Instructor</strong>
+                  <span>Sara Malik (Gemstones)</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Materials Included</strong>
+                  <span>Natural gemstones &amp; bezel cups</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Studio Bay</strong>
+                  <span>Gem Atelier 3 &middot; Gulberg III</span>
+                </div>
+              </div>
+              <div class="wk-card-footer">
+                <div class="wk-price-block">
+                  <span class="wk-price-label">Demonstration Fee</span>
+                  <span class="wk-price-amount">PKR 11,000</span>
+                  <span class="wk-price-demo-tag">Sample demonstration price</span>
+                </div>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--primary btn-book-seat"
+                  data-workshop-id="gemstone-setting"
+                  data-workshop-title="Introduction to Gemstone Setting"
+                  data-price="11000"
+                  data-duration="3 Hours"
+                  data-level="Intermediate"
+                  data-date="2026-12-13T11:00"
+                  data-date-label="Sunday, Dec 13 &middot; 11:00 AM – 2:00 PM"
+                  aria-label="Book a Seat for Gemstone Setting"
+                >
+                  Book a Seat
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 4: Jewellery Design Fundamentals -->
+          <article class="wk-card" data-category="design" id="card-design-fundamentals">
+            <div class="wk-card-media">
+              <img
+                src="../images/banners/workshop-design-fundamentals.jpg"
+                alt="Minimal jewellery design workspace with a pencil sketch of a ring on paper, calipers, and a handcrafted gold ring"
+                width="800"
+                height="500"
+                loading="lazy"
+              >
+              <span class="wk-card-badge-top">Design Studio</span>
+              <span class="wk-card-seats-top">5 Demonstration Seats Left</span>
+            </div>
+            <div class="wk-card-body">
+              <div class="wk-card-chips">
+                <span class="wk-chip">Duration: 2 Hours</span>
+                <span class="wk-chip">Level: All Levels</span>
+                <span class="wk-chip">Format: Creative Design Session</span>
+              </div>
+              <h3 class="wk-card-title">Jewellery Design Fundamentals</h3>
+              <p class="wk-card-desc">
+                Explore inspiration, sketching, material selection, and basic jewellery design concepts. Learn proportion, weight balance, jaali pattern creation, and traditional gouache rendering on parchment to develop your own custom design portfolio.
+              </p>
+              <div class="wk-card-specs">
+                <div class="wk-spec-item">
+                  <strong>Upcoming Session</strong>
+                  <span>Sunday, Dec 13 &middot; 3:30 PM</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Lead Instructor</strong>
+                  <span>Hamza Ahmed (Design)</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Materials Included</strong>
+                  <span>Drafting book, gouache &amp; calipers</span>
+                </div>
+                <div class="wk-spec-item">
+                  <strong>Studio Bay</strong>
+                  <span>Drawing Atelier &middot; Gulberg III</span>
+                </div>
+              </div>
+              <div class="wk-card-footer">
+                <div class="wk-price-block">
+                  <span class="wk-price-label">Demonstration Fee</span>
+                  <span class="wk-price-amount">PKR 5,500</span>
+                  <span class="wk-price-demo-tag">Sample demonstration price</span>
+                </div>
+                <button
+                  type="button"
+                  class="wk-btn wk-btn--primary btn-book-seat"
+                  data-workshop-id="design-fundamentals"
+                  data-workshop-title="Jewellery Design Fundamentals"
+                  data-price="5500"
+                  data-duration="2 Hours"
+                  data-level="All Levels"
+                  data-date="2026-12-13T15:30"
+                  data-date-label="Sunday, Dec 13 &middot; 3:30 PM – 5:30 PM"
+                  aria-label="Book a Seat for Jewellery Design Fundamentals"
+                >
+                  Book a Seat
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="wk-demo-disclaimer">
+          * Note: Session schedules, seat availability counts, and fees displayed above are illustrative demonstration data for this university project showcase.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION D — INTERACTIVE REGISTRATION -->
+    <section class="wk-section wk-section--ivory" id="registration-section" aria-labelledby="wk-reg-heading">
+      <div class="container">
+        <div class="wk-section-header">
+          <span class="wk-kicker">Reserve Your Bench</span>
+          <h2 id="wk-reg-heading">Reserve Your Creative Experience</h2>
+          <p class="wk-lead">
+            Select your preferred masterclass and register your demonstration reservation. Clicking &ldquo;Book a Seat&rdquo; on any workshop card automatically synchronizes your selection below.
+          </p>
+        </div>
+
+        <div class="wk-reg-wrapper">
+          <!-- Left Column: The Registration Form -->
+          <div class="wk-form-card" id="form-container">
+            <!-- Active Booking Form -->
+            <form id="workshop-registration-form" novalidate aria-label="Workshop seat registration form">
+              <div class="wk-form-header">
+                <h3>Participant Registration</h3>
+                <p>Complete your details to request an artisan studio bench seat.</p>
+              </div>
+
+              <!-- Full Name -->
+              <div class="wk-form-group">
+                <label for="reg-fullname">
+                  <span>Full Name <span class="required-mark" aria-hidden="true">*</span></span>
+                </label>
+                <input
+                  type="text"
+                  id="reg-fullname"
+                  name="fullname"
+                  class="wk-form-input"
+                  placeholder="e.g. Zainab Tariq"
+                  required
+                  autocomplete="name"
+                  aria-required="true"
+                  aria-describedby="err-fullname"
+                >
+                <span class="wk-field-error" id="err-fullname">Please enter your full name (minimum 2 characters).</span>
+              </div>
+
+              <!-- Email & Phone in 2-column row -->
+              <div class="wk-form-row">
+                <div class="wk-form-group">
+                  <label for="reg-email">
+                    <span>Email Address <span class="required-mark" aria-hidden="true">*</span></span>
+                  </label>
+                  <input
+                    type="email"
+                    id="reg-email"
+                    name="email"
+                    class="wk-form-input"
+                    placeholder="name@example.com"
+                    required
+                    autocomplete="email"
+                    aria-required="true"
+                    aria-describedby="err-email"
+                  >
+                  <span class="wk-field-error" id="err-email">Please enter a valid email address.</span>
+                </div>
+
+                <div class="wk-form-group">
+                  <label for="reg-phone">
+                    <span>Phone Number <span class="required-mark" aria-hidden="true">*</span></span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="reg-phone"
+                    name="phone"
+                    class="wk-form-input"
+                    placeholder="0300-1234567 or +92 300 1234567"
+                    required
+                    autocomplete="tel"
+                    aria-required="true"
+                    aria-describedby="err-phone"
+                  >
+                  <span class="wk-field-error" id="err-phone">Please enter a valid Pakistani phone number (e.g. 03XX-XXXXXXX).</span>
+                </div>
+              </div>
+
+              <!-- Workshop Selection Dropdown -->
+              <div class="wk-form-group">
+                <label for="reg-workshop">
+                  <span>Workshop Selection <span class="required-mark" aria-hidden="true">*</span></span>
+                </label>
+                <select
+                  id="reg-workshop"
+                  name="workshop"
+                  class="wk-form-select"
+                  required
+                  aria-required="true"
+                  aria-describedby="err-workshop"
+                >
+                  <option value="" disabled selected>-- Select a Masterclass Experience --</option>
+                  <option value="wirework" data-price="6500" data-duration="2 Hours" data-level="Beginner">Traditional Wirework — PKR 6,500</option>
+                  <option value="ring-hammering" data-price="8500" data-duration="2.5 Hours" data-level="Beginner to Intermediate">Ring Hammering — PKR 8,500</option>
+                  <option value="gemstone-setting" data-price="11000" data-duration="3 Hours" data-level="Intermediate">Introduction to Gemstone Setting — PKR 11,000</option>
+                  <option value="design-fundamentals" data-price="5500" data-duration="2 Hours" data-level="All Levels">Jewellery Design Fundamentals — PKR 5,500</option>
+                </select>
+                <span class="wk-field-error" id="err-workshop">Please select a workshop from the list.</span>
+              </div>
+
+              <!-- Session Date & Participant Count in 2-column row -->
+              <div class="wk-form-row">
+                <div class="wk-form-group">
+                  <label for="reg-date">
+                    <span>Preferred Session Date <span class="required-mark" aria-hidden="true">*</span></span>
+                  </label>
+                  <select
+                    id="reg-date"
+                    name="session_date"
+                    class="wk-form-select"
+                    required
+                    aria-required="true"
+                    aria-describedby="err-date"
+                  >
+                    <option value="" disabled selected>-- Select Available Session Date --</option>
+                    <option value="2026-12-12-morning">Saturday, Dec 12, 2026 &middot; Morning (10:00 AM)</option>
+                    <option value="2026-12-12-afternoon">Saturday, Dec 12, 2026 &middot; Afternoon (2:30 PM)</option>
+                    <option value="2026-12-13-morning">Sunday, Dec 13, 2026 &middot; Morning (11:00 AM)</option>
+                    <option value="2026-12-13-afternoon">Sunday, Dec 13, 2026 &middot; Afternoon (3:30 PM)</option>
+                    <option value="2026-12-19-morning">Saturday, Dec 19, 2026 &middot; Morning (10:00 AM)</option>
+                    <option value="2026-12-20-morning">Sunday, Dec 20, 2026 &middot; Morning (11:00 AM)</option>
+                  </select>
+                  <span class="wk-field-error" id="err-date">Please select a preferred session date.</span>
+                </div>
+
+                <div class="wk-form-group">
+                  <label for="reg-participants">
+                    <span>Participants (1–4) <span class="required-mark" aria-hidden="true">*</span></span>
+                  </label>
+                  <select
+                    id="reg-participants"
+                    name="participants"
+                    class="wk-form-select"
+                    required
+                    aria-required="true"
+                  >
+                    <option value="1" selected>1 Person (Individual Bench)</option>
+                    <option value="2">2 Persons (Shared Station)</option>
+                    <option value="3">3 Persons (Cohort Booking)</option>
+                    <option value="4">4 Persons (Private Group)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Special Requests (Optional) -->
+              <div class="wk-form-group">
+                <label for="reg-requests">
+                  <span>Special Requests or Notes (Optional)</span>
+                </label>
+                <textarea
+                  id="reg-requests"
+                  name="requests"
+                  class="wk-form-textarea"
+                  rows="3"
+                  placeholder="e.g. Left-handed bench setup, gift booking note, or specific gemstone interest..."
+                ></textarea>
+              </div>
+
+              <!-- Form Buttons -->
+              <div class="wk-form-actions">
+                <button type="submit" class="wk-btn wk-btn--primary" id="btn-submit-registration">
+                  <span>Submit Registration</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+                <button type="button" class="wk-btn wk-btn--outline" id="btn-reset-form">
+                  <span>Reset Form</span>
+                </button>
+              </div>
+            </form>
+
+            <!-- Confirmation Panel (Replaces form on submit) -->
+            <div class="wk-confirm-panel" id="booking-confirmation" role="region" aria-live="polite" aria-labelledby="confirm-heading">
+              <div class="wk-confirm-icon" aria-hidden="true">&check;</div>
+              <h3 id="confirm-heading">Registration Request Received</h3>
+              <p>Your studio bench reservation request has been simulated and recorded in demonstration memory.</p>
+
+              <div class="wk-confirm-ref">
+                Reference: <span id="confirm-ref-code">ZAV-WK-2026-4821</span>
+              </div>
+
+              <div class="wk-confirm-details">
+                <div class="wk-confirm-details-row">
+                  <span>Participant Name:</span>
+                  <strong id="confirm-name">&mdash;</strong>
+                </div>
+                <div class="wk-confirm-details-row">
+                  <span>Contact Email:</span>
+                  <strong id="confirm-email">&mdash;</strong>
+                </div>
+                <div class="wk-confirm-details-row">
+                  <span>Contact Phone:</span>
+                  <strong id="confirm-phone">&mdash;</strong>
+                </div>
+                <div class="wk-confirm-details-row">
+                  <span>Masterclass:</span>
+                  <strong id="confirm-workshop">&mdash;</strong>
+                </div>
+                <div class="wk-confirm-details-row">
+                  <span>Session Date:</span>
+                  <strong id="confirm-date">&mdash;</strong>
+                </div>
+                <div class="wk-confirm-details-row">
+                  <span>Seats Reserved:</span>
+                  <strong id="confirm-participants">&mdash;</strong>
+                </div>
+                <div class="wk-confirm-details-row">
+                  <span>Demonstration Fee:</span>
+                  <strong id="confirm-total" style="color: var(--zv-burgundy); font-size: 1.05rem;">&mdash;</strong>
+                </div>
+              </div>
+
+              <p style="font-size: 0.85rem; color: var(--zv-charcoal-soft); max-width: 480px; margin: 0 auto 1.8rem; font-style: italic;">
+                Academic Project Notice: Registrations are front-end demonstration submissions. No live reservation server or real commercial transaction is executed.
+              </p>
+
+              <button type="button" class="wk-btn wk-btn--primary" id="btn-new-registration">
+                <span>Book Another Workshop</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Selection Summary -->
+          <aside class="wk-summary-card" aria-label="Selected workshop summary">
+            <h4>
+              <span>Selected Experience</span>
+              <span class="wk-pill" id="summary-level-pill">Select Above</span>
+            </h4>
+
+            <div class="wk-summary-thumb">
+              <img
+                src="../images/banners/workshop-wirework.svg"
+                alt="Selected workshop preview"
+                id="summary-preview-img"
+                width="360"
+                height="200"
+              >
+            </div>
+
+            <h3 id="summary-title" style="font-size: 1.35rem; margin-bottom: 0.6rem; color: var(--zv-burgundy);">
+              Traditional Wirework
+            </h3>
+            <p id="summary-desc" style="font-size: 0.86rem; color: var(--zv-charcoal-soft); margin-bottom: 1.2rem; line-height: 1.5;">
+              Learn basic wire shaping and decorative jewellery-making techniques with guided artisan instruction.
+            </p>
+
+            <ul class="wk-summary-list">
+              <li class="wk-summary-row">
+                <span>Duration:</span>
+                <strong id="summary-duration">2 Hours</strong>
+              </li>
+              <li class="wk-summary-row">
+                <span>Location:</span>
+                <strong>Zaverat Atelier, Lahore</strong>
+              </li>
+              <li class="wk-summary-row">
+                <span>Selected Date:</span>
+                <strong id="summary-date-display">Saturday, Dec 12 &middot; 10:00 AM</strong>
+              </li>
+              <li class="wk-summary-row">
+                <span>Attendees:</span>
+                <strong id="summary-attendees-display">1 Participant</strong>
+              </li>
+              <li class="wk-summary-row">
+                <span>Rate Per Seat:</span>
+                <strong id="summary-rate">PKR 6,500</strong>
+              </li>
+            </ul>
+
+            <div class="wk-summary-total">
+              <div>
+                <span class="wk-summary-total-label">Estimated Total</span>
+                <span style="display: block; font-size: 0.72rem; color: #8C796B;">(Demonstration Only)</span>
+              </div>
+              <div class="wk-summary-total-amount" id="summary-total-display">
+                PKR 6,500
+              </div>
+            </div>
+
+            <div class="wk-summary-guarantee">
+              <strong>All-Inclusive Bench Experience</strong>
+              <p style="margin: 0.3rem 0 0; font-size: 0.78rem;">
+                All safety gear, precious metal wire, sawing supplies, gemstones, and commemorative packaging are covered in the session fee.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION E — HOW IT WORKS -->
+    <section class="wk-section wk-section--cream" aria-labelledby="wk-how-heading">
+      <div class="container">
+        <div class="wk-section-header">
+          <span class="wk-kicker">Simple Studio Pathway</span>
+          <h2 id="wk-how-heading">Your Journey From Learner to Creator</h2>
+          <p class="wk-lead">
+            Whether you have never held jeweler's pliers or are refining your creative repertoire, our structured 4-step path ensures a rewarding and inspiring bench experience.
+          </p>
+        </div>
+
+        <div class="wk-steps-grid">
+          <!-- Step 1 -->
+          <div class="wk-step-card">
+            <span class="wk-step-number" aria-hidden="true">01</span>
+            <h3>Choose Your Workshop</h3>
+            <p>
+              Explore our upcoming masterclass schedule and select an experience that resonates with your creative aspirations—wirework, ring hammering, stone setting, or drafting.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="wk-step-card">
+            <span class="wk-step-number" aria-hidden="true">02</span>
+            <h3>Reserve Your Seat</h3>
+            <p>
+              Complete our interactive reservation form. Cohorts are strictly capped at 6 participants per workshop to guarantee your personal bench station and tools.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="wk-step-card">
+            <span class="wk-step-number" aria-hidden="true">03</span>
+            <h3>Learn From Artisans</h3>
+            <p>
+              Step into the Lahore studio. Master artisans demonstrate time-tested South Asian bench techniques, guiding you step-by-step through every heating, bending, and shaping pass.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="wk-step-card">
+            <span class="wk-step-number" aria-hidden="true">04</span>
+            <h3>Create Something Unique</h3>
+            <p>
+              Experience the profound satisfaction of finishing your own wearable piece of handcrafted jewellery, ready to wear home inside an embossed Zaverat gift box.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION F — MEET YOUR GUIDES -->
+    <section class="wk-section wk-section--ivory" aria-labelledby="wk-guides-heading">
+      <div class="container">
+        <div class="wk-section-header">
+          <span class="wk-kicker">Artisan Mentorship</span>
+          <h2 id="wk-guides-heading">Learn From the Hands Behind the Craft</h2>
+          <p class="wk-lead">
+            Meet the instructors leading our bench masterclasses. Each mentor pairs traditional generational heritage with a welcoming, patient instructional approach.
+          </p>
+        </div>
+
+        <div class="wk-guides-grid">
+          <!-- Guide 1 -->
+          <article class="wk-guide-card">
+            <div class="wk-guide-photo">
+              <img
+                src="../images/artisans/instructor-ayesha.svg"
+                alt="Portrait of master jeweller Ayesha Khan holding jewellery tools in her workshop"
+                width="600"
+                height="750"
+                loading="lazy"
+              >
+              <span class="wk-guide-badge">Master Artisan</span>
+            </div>
+            <div class="wk-guide-content">
+              <h3>Ayesha Khan</h3>
+              <span class="wk-guide-role">Traditional Metalwork Specialist</span>
+              <p class="wk-guide-bio">
+                A specialist in hand-forged wirework and traditional South Asian filigree (Tarkashi). Ayesha has guided over 200 workshop participants through annealing, shaping, and delicate soldering with quiet patience and warmth.
+              </p>
+            </div>
+          </article>
+
+          <!-- Guide 2 -->
+          <article class="wk-guide-card">
+            <div class="wk-guide-photo">
+              <img
+                src="../images/artisans/instructor-hamza.svg"
+                alt="Portrait of jewellery designer Hamza Ahmed with design schematics at drafting table"
+                width="600"
+                height="750"
+                loading="lazy"
+              >
+              <span class="wk-guide-badge">Design Mentor</span>
+            </div>
+            <div class="wk-guide-content">
+              <h3>Hamza Ahmed</h3>
+              <span class="wk-guide-role">Jewellery Design Instructor</span>
+              <p class="wk-guide-bio">
+                Trained in Mughal and Gandharan aesthetic history, Hamza teaches the art of translating mental inspiration into balanced, millimeter-accurate jewellery drawings, Jaali latticework, and gouache color renderings.
+              </p>
+            </div>
+          </article>
+
+          <!-- Guide 3 -->
+          <article class="wk-guide-card">
+            <div class="wk-guide-photo">
+              <img
+                src="../images/artisans/instructor-sara.svg"
+                alt="Portrait of gemstone specialist Sara Malik inspecting gemstones with a jeweller's loupe"
+                width="600"
+                height="750"
+                loading="lazy"
+              >
+              <span class="wk-guide-badge">Gemstone Specialist</span>
+            </div>
+            <div class="wk-guide-content">
+              <h3>Sara Malik</h3>
+              <span class="wk-guide-role">Gemstone Setting Specialist</span>
+              <p class="wk-guide-bio">
+                Specializing in bezel collet fabrication and gemstone placement, Sara introduces learners to regional Pakistani minerals—including Swat emeralds, Hunza lapis lazuli, and natural garnets—with hands-on setting expertise.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="wk-demo-disclaimer" style="margin-top: 2.5rem;">
+          * Fictional instructor profiles created for the Zaverat academic university project demonstration.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION G — THE WORKSHOP EXPERIENCE (GALLERY & LIGHTBOX) -->
+    <section class="wk-section wk-section--deep" aria-labelledby="wk-gallery-heading">
+      <div class="container">
+        <div class="wk-section-header">
+          <span class="wk-kicker">Studio Atmosphere</span>
+          <h2 id="wk-gallery-heading">Inside the Zaverat Studio</h2>
+          <p class="wk-lead">
+            A visual glimpse into our workshop spaces, bench pins, noble raw minerals, and the hands-on journey of transformation. Click any image to view in detail.
+          </p>
+        </div>
+
+        <!-- 6 Gallery Items Grid -->
+        <div class="wk-gallery-grid" role="region" aria-label="Workshop image gallery">
+          <!-- Item 1 -->
+          <div
+            class="wk-gallery-item"
+            tabindex="0"
+            role="button"
+            aria-label="View Master Jeweller Hand Tools in full size"
+            data-index="0"
+            data-src="../images/banners/workshop-gallery-tools.svg"
+            data-title="Master Jeweller Hand Tools"
+            data-caption="Traditional piercing saws, calipers, needle files, and wooden bench pins arranged at each attendee's workstation."
+          >
+            <img
+              src="../images/banners/workshop-gallery-tools.svg"
+              alt="Jewellery-making bench tools including saw, pliers, files, and calipers"
+              width="600"
+              height="450"
+              loading="lazy"
+            >
+            <div class="wk-gallery-overlay">
+              <h4>Master Jeweller Hand Tools</h4>
+              <p>Click to expand &middot; Bench Setup</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div
+            class="wk-gallery-item"
+            tabindex="0"
+            role="button"
+            aria-label="View Artisan Hands Working Metal in full size"
+            data-index="1"
+            data-src="../images/banners/workshop-gallery-hands.svg"
+            data-title="Artisan Hands Working Metal"
+            data-caption="Hands meticulously coaxing delicate silver wire into traditional filigree scrolls over the bench pin."
+          >
+            <img
+              src="../images/banners/workshop-gallery-hands.svg"
+              alt="Artisan hands using tweezers to place delicate gold wire filigree into a jewellery medallion"
+              width="600"
+              height="450"
+              loading="lazy"
+            >
+            <div class="wk-gallery-overlay">
+              <h4>Artisan Hands Working Metal</h4>
+              <p>Click to expand &middot; Filigree Technique</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div
+            class="wk-gallery-item"
+            tabindex="0"
+            role="button"
+            aria-label="View Authentic Raw Materials in full size"
+            data-index="2"
+            data-src="../images/banners/workshop-gallery-gemstones.svg"
+            data-title="Authentic Raw Materials"
+            data-caption="Swat valley emeralds, rough Hunza lapis lazuli, freshwater pearls, and 24k gold leaf ready for bench setting."
+          >
+            <img
+              src="../images/banners/workshop-gallery-gemstones.svg"
+              alt="Velvet tray displaying rough lapis lazuli, freshwater seed pearls, and faceted emeralds"
+              width="600"
+              height="450"
+              loading="lazy"
+            >
+            <div class="wk-gallery-overlay">
+              <h4>Authentic Raw Materials</h4>
+              <p>Click to expand &middot; Mineral Collection</p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div
+            class="wk-gallery-item"
+            tabindex="0"
+            role="button"
+            aria-label="View Design Drafting &amp; Schematics in full size"
+            data-index="3"
+            data-src="../images/banners/workshop-gallery-sketches.svg"
+            data-title="Design Drafting &amp; Schematics"
+            data-caption="Open leather sketchbook containing traditional South Asian jaali motifs and millimeter technical choker drawings."
+          >
+            <img
+              src="../images/banners/workshop-gallery-sketches.svg"
+              alt="Parchment sketchbook displaying hand-drawn traditional jewellery motifs and technical sketches"
+              width="600"
+              height="450"
+              loading="lazy"
+            >
+            <div class="wk-gallery-overlay">
+              <h4>Design Drafting &amp; Schematics</h4>
+              <p>Click to expand &middot; Studio Drawings</p>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div
+            class="wk-gallery-item"
+            tabindex="0"
+            role="button"
+            aria-label="View The Heritage Atelier in full size"
+            data-index="4"
+            data-src="../images/banners/workshop-gallery-studio.svg"
+            data-title="The Heritage Atelier"
+            data-caption="Sunlit workshop atelier in Lahore featuring arched architectural jharokhas, warm brass lamps, and wooden craft bays."
+          >
+            <img
+              src="../images/banners/workshop-gallery-studio.svg"
+              alt="Sunlit jewellery atelier interior showing artisan wooden benches, brass lamps, and arched window"
+              width="600"
+              height="450"
+              loading="lazy"
+            >
+            <div class="wk-gallery-overlay">
+              <h4>The Heritage Atelier</h4>
+              <p>Click to expand &middot; Workshop Interior</p>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div
+            class="wk-gallery-item"
+            tabindex="0"
+            role="button"
+            aria-label="View Handmade Student Creations in full size"
+            data-index="5"
+            data-src="../images/banners/workshop-gallery-finished.svg"
+            data-title="Handmade Student Creations"
+            data-caption="Hammered gold rings, hand-woven silver filigree earrings, and chased brass cuffs completed during weekend sessions."
+          >
+            <img
+              src="../images/banners/workshop-gallery-finished.svg"
+              alt="Completed student jewellery pieces including hammered ring, filigree drop earrings, and brass cuff"
+              width="600"
+              height="450"
+              loading="lazy"
+            >
+            <div class="wk-gallery-overlay">
+              <h4>Handmade Student Creations</h4>
+              <p>Click to expand &middot; Finished Pieces</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSIBLE LIGHTBOX MODAL -->
+    <div
+      class="wk-lightbox"
+      id="gallery-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image Lightbox Viewer"
+      tabindex="-1"
+    >
+      <div class="wk-lightbox-content">
+        <button type="button" class="wk-lightbox-close" id="lightbox-close-btn" aria-label="Close Lightbox">&times;</button>
+        <button type="button" class="wk-lightbox-nav wk-lightbox-prev" id="lightbox-prev-btn" aria-label="Previous image">&#10094;</button>
+        <button type="button" class="wk-lightbox-nav wk-lightbox-next" id="lightbox-next-btn" aria-label="Next image">&#10095;</button>
+
+        <div class="wk-lightbox-media">
+          <img src="" alt="" id="lightbox-image">
+        </div>
+        <div class="wk-lightbox-caption">
+          <h4 id="lightbox-title">Image Title</h4>
+          <p id="lightbox-description">Image description</p>
+          <div class="wk-lightbox-counter" id="lightbox-counter">1 of 6</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION H — FREQUENTLY ASKED QUESTIONS -->
+    <section class="wk-section wk-section--cream" aria-labelledby="wk-faq-heading">
+      <div class="container">
+        <div class="wk-section-header">
+          <span class="wk-kicker">Essential Information</span>
+          <h2 id="wk-faq-heading">Before You Join Us</h2>
+          <p class="wk-lead">
+            Find answers to commonly asked questions about our studio bench sessions, materials, skill levels, and what to expect on the day.
+          </p>
+        </div>
+
+        <div class="wk-faq-accordion" id="workshop-faqs">
+          <!-- FAQ 1 -->
+          <div class="wk-faq-item">
+            <button
+              class="wk-faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-1"
+              id="faq-btn-1"
+            >
+              <span>Do I need previous jewellery-making experience?</span>
+              <span class="wk-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="wk-faq-body" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
+              <div class="wk-faq-body-inner">
+                No prior experience is necessary! Our foundational workshops—such as Traditional Wirework and Ring Hammering—are specifically structured for complete beginners. Our master artisans explain every tool, demonstrate each movement step-by-step, and provide hands-on assistance throughout the entire session.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="wk-faq-item">
+            <button
+              class="wk-faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-2"
+              id="faq-btn-2"
+            >
+              <span>Are workshop materials provided?</span>
+              <span class="wk-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="wk-faq-body" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2">
+              <div class="wk-faq-body-inner">
+                Yes, absolutely everything is provided. Your session fee includes all sterling silver, jeweler's brass, copper blanks, genuine regional gemstones, safety aprons, eye protection, and dedicated bench tools. You do not need to purchase or bring any metals or equipment.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="wk-faq-item">
+            <button
+              class="wk-faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-3"
+              id="faq-btn-3"
+            >
+              <span>Can I attend with a friend?</span>
+              <span class="wk-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="wk-faq-body" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3">
+              <div class="wk-faq-body-inner">
+                Yes, we warmly welcome pairs and small groups! You can select up to 4 participants on our registration form. Because our cohorts are strictly limited to six participants per session to maintain quality instruction, we recommend booking early so your party can sit together.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="wk-faq-item">
+            <button
+              class="wk-faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-4"
+              id="faq-btn-4"
+            >
+              <span>What should I bring?</span>
+              <span class="wk-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="wk-faq-body" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4">
+              <div class="wk-faq-body-inner">
+                We recommend wearing comfortable clothing with fitted sleeves and closed-toe footwear for safety around bench tools. Long hair should be tied back. We provide aprons and eye protection. Bringing a notebook for sketching or inspiration ideas is encouraged!
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="wk-faq-item">
+            <button
+              class="wk-faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-5"
+              id="faq-btn-5"
+            >
+              <span>Can I change my selected workshop?</span>
+              <span class="wk-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="wk-faq-body" id="faq-ans-5" role="region" aria-labelledby="faq-btn-5">
+              <div class="wk-faq-body-inner">
+                In this academic demonstration website, you can change or re-submit your workshop booking anytime using our reset button. In a live commercial atelier setting, session reschedule requests are accommodated up to 48 hours prior to your scheduled bench slot.
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="wk-faq-item">
+            <button
+              class="wk-faq-trigger"
+              type="button"
+              aria-expanded="false"
+              aria-controls="faq-ans-6"
+              id="faq-btn-6"
+            >
+              <span>Will I take my creation home?</span>
+              <span class="wk-faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="wk-faq-body" id="faq-ans-6" role="region" aria-labelledby="faq-btn-6">
+              <div class="wk-faq-body-inner">
+                Yes! Every attendee leaves with the completed piece of jewellery they crafted during the workshop—be it a hand-hammered sterling silver ring, filigree wire earrings, or a set of design renderings. Your finished creation is polished and packaged inside an embossed Zaverat gift box with a certificate of completion.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION I — FINAL CALL TO ACTION -->
+    <section class="wk-section wk-section--ivory" aria-labelledby="wk-cta-heading">
+      <div class="container">
+        <div class="wk-cta-box">
+          <span class="wk-kicker" style="color: var(--zv-gold);">Begin Your Journey</span>
+          <h2 id="wk-cta-heading">Your Creativity Deserves a Beginning</h2>
+          <p>
+            Step into the world of traditional craftsmanship and discover the joy of creating something with your own hands.
+          </p>
+          <div class="wk-cta-buttons">
+            <a href="#workshops-catalog" class="wk-btn wk-btn--gold">
+              <span>Explore Workshops</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+            <a href="../pages/about.html" class="wk-btn wk-btn--outline-light">
+              <span>Discover Our Story</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- SITE FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -109,13 +3084,490 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; <span data-current-year>2026</span> Zaverat &mdash; Group 07 (CL1000 ICT Final Project). All rights reserved.</p>
-        <p class="ai-disclosure">AI Image Disclosure: [Placeholder &mdash; List any AI-generated image tools/prompts used on the site here, or state "All imagery uses original/placeholder SVGs only."]</p>
+<p class="ai-disclosure">AI Image Disclosure: All product illustrations on this site use custom-crafted inline/file SVG vector artwork created for academic prototyping.</p>
       </div>
     </div>
   </footer>
 
+  <!-- EXISTING JS DEPENDENCIES -->
   <script src="../js/data.js"></script>
   <script src="../js/storage.js"></script>
   <script src="../js/app.js"></script>
+
+  <!-- INTERACTIVE WORKSHOP APPLICATION LOGIC -->
+  <script>
+    (function () {
+      "use strict";
+
+      // 1. WORKSHOP DATA DICTIONARY
+      var WORKSHOPS_DATA = {
+        "wirework": {
+          id: "wirework",
+          title: "Traditional Wirework",
+          desc: "Learn basic wire shaping, decorative wire wrapping, and delicate South Asian filigree (Tarkashi) techniques.",
+          duration: "2 Hours",
+          level: "Beginner",
+          format: "Hands-on studio session",
+          price: 6500,
+          dateLabel: "Saturday, Dec 12 &middot; 10:00 AM – 12:00 PM",
+          image: "../images/banners/workshop-wirework.svg",
+          alt: "Traditional wirework jewellery workshop"
+        },
+        "ring-hammering": {
+          id: "ring-hammering",
+          title: "Ring Hammering",
+          desc: "Explore traditional metalworking techniques, flame-annealing, and create a simple hammered ring design.",
+          duration: "2.5 Hours",
+          level: "Beginner to Intermediate",
+          format: "Hands-on studio session",
+          price: 8500,
+          dateLabel: "Saturday, Dec 12 &middot; 2:30 PM – 5:00 PM",
+          image: "../images/banners/workshop-ring-hammering.svg",
+          alt: "Ring hammering masterclass illustration"
+        },
+        "gemstone-setting": {
+          id: "gemstone-setting",
+          title: "Introduction to Gemstone Setting",
+          desc: "Discover gemstone selection, placement principles, bezel fabrication, and fundamentals of stone setting.",
+          duration: "3 Hours",
+          level: "Intermediate",
+          format: "Guided learning session",
+          price: 11000,
+          dateLabel: "Sunday, Dec 13 &middot; 11:00 AM – 2:00 PM",
+          image: "../images/banners/workshop-gemstone-setting.svg",
+          alt: "Gemstone setting workshop illustration"
+        },
+        "design-fundamentals": {
+          id: "design-fundamentals",
+          title: "Jewellery Design Fundamentals",
+          desc: "Explore inspiration, sketching, material selection, jaali proportions, and basic jewellery design concepts.",
+          duration: "2 Hours",
+          level: "All Levels",
+          format: "Creative design session",
+          price: 5500,
+          dateLabel: "Sunday, Dec 13 &middot; 3:30 PM – 5:30 PM",
+          image: "../images/banners/workshop-design-fundamentals.jpg",
+          alt: "Jewellery design fundamentals session"
+        }
+      };
+
+      // 2. DOM ELEMENTS
+      var regForm = document.getElementById("workshop-registration-form");
+      var workshopSelect = document.getElementById("reg-workshop");
+      var participantsSelect = document.getElementById("reg-participants");
+      var dateSelect = document.getElementById("reg-date");
+      var fullNameInput = document.getElementById("reg-fullname");
+      var emailInput = document.getElementById("reg-email");
+      var phoneInput = document.getElementById("reg-phone");
+      var requestsInput = document.getElementById("reg-requests");
+
+      // Summary Card Elements
+      var summaryTitle = document.getElementById("summary-title");
+      var summaryDesc = document.getElementById("summary-desc");
+      var summaryDuration = document.getElementById("summary-duration");
+      var summaryRate = document.getElementById("summary-rate");
+      var summaryTotal = document.getElementById("summary-total-display");
+      var summaryDateDisplay = document.getElementById("summary-date-display");
+      var summaryAttendees = document.getElementById("summary-attendees-display");
+      var summaryLevelPill = document.getElementById("summary-level-pill");
+      var summaryThumb = document.getElementById("summary-preview-img");
+
+      // Confirmation Card Elements
+      var confirmPanel = document.getElementById("booking-confirmation");
+      var confirmRefCode = document.getElementById("confirm-ref-code");
+      var confirmName = document.getElementById("confirm-name");
+      var confirmEmail = document.getElementById("confirm-email");
+      var confirmPhone = document.getElementById("confirm-phone");
+      var confirmWorkshop = document.getElementById("confirm-workshop");
+      var confirmDate = document.getElementById("confirm-date");
+      var confirmParticipants = document.getElementById("confirm-participants");
+      var confirmTotal = document.getElementById("confirm-total");
+      var btnNewReg = document.getElementById("btn-new-registration");
+      var btnResetForm = document.getElementById("btn-reset-form");
+
+      // 3. SYNCHRONIZE SUMMARY VIEW
+      function updateSummary() {
+        var selectedKey = workshopSelect ? workshopSelect.value : "";
+        var currentData = WORKSHOPS_DATA[selectedKey] || WORKSHOPS_DATA["wirework"];
+        var count = parseInt(participantsSelect ? participantsSelect.value : "1", 10) || 1;
+        var totalCost = currentData.price * count;
+
+        if (summaryTitle) summaryTitle.textContent = currentData.title;
+        if (summaryDesc) summaryDesc.textContent = currentData.desc;
+        if (summaryDuration) summaryDuration.textContent = currentData.duration;
+        if (summaryLevelPill) summaryLevelPill.textContent = currentData.level;
+        if (summaryRate) summaryRate.textContent = "PKR " + currentData.price.toLocaleString("en-PK");
+        if (summaryTotal) summaryTotal.textContent = "PKR " + totalCost.toLocaleString("en-PK");
+        if (summaryAttendees) summaryAttendees.textContent = count + (count > 1 ? " Participants" : " Participant");
+
+        if (dateSelect && dateSelect.selectedIndex > 0) {
+          var dateText = dateSelect.options[dateSelect.selectedIndex].text;
+          if (summaryDateDisplay) summaryDateDisplay.textContent = dateText;
+        } else {
+          if (summaryDateDisplay) summaryDateDisplay.textContent = currentData.dateLabel.replace(/&middot;/g, "·");
+        }
+
+        if (summaryThumb) {
+          summaryThumb.src = currentData.image;
+          summaryThumb.alt = currentData.alt;
+        }
+      }
+
+      // 4. "BOOK A SEAT" BUTTONS HANDLER
+      function setupBookASeatButtons() {
+        var bookButtons = document.querySelectorAll(".btn-book-seat");
+        bookButtons.forEach(function (button) {
+          button.addEventListener("click", function () {
+            var workshopId = button.getAttribute("data-workshop-id");
+            if (workshopSelect && workshopId) {
+              workshopSelect.value = workshopId;
+              workshopSelect.dispatchEvent(new Event("change"));
+            }
+
+            // Smooth scroll to registration section
+            var regSection = document.getElementById("registration-section");
+            if (regSection) {
+              regSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            // Focus on full name input after brief delay
+            setTimeout(function () {
+              if (fullNameInput) {
+                fullNameInput.focus();
+              }
+            }, 600);
+          });
+        });
+      }
+
+      // 5. VALIDATION HELPERS
+      function validateEmail(email) {
+        var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(String(email).trim());
+      }
+
+      function validatePakistaniPhone(phone) {
+        // Accepts: 03001234567, 0300-1234567, +92 300 1234567, +923001234567, 03XXXXXXXXX
+        var cleaned = phone.replace(/[\s\-\(\)]/g, "");
+        var re = /^(\+92|92|0)?3[0-9]{9}$/;
+        return re.test(cleaned);
+      }
+
+      function showFieldError(inputEl, errorEl, isInvalid) {
+        if (!inputEl || !errorEl) return;
+        if (isInvalid) {
+          inputEl.classList.add("is-invalid");
+          errorEl.classList.add("is-visible");
+        } else {
+          inputEl.classList.remove("is-invalid");
+          errorEl.classList.remove("is-visible");
+        }
+      }
+
+      // 6. FORM SUBMISSION
+      function handleFormSubmit(e) {
+        e.preventDefault();
+
+        var isNameValid = fullNameInput && fullNameInput.value.trim().length >= 2;
+        var isEmailValid = emailInput && validateEmail(emailInput.value);
+        var isPhoneValid = phoneInput && validatePakistaniPhone(phoneInput.value);
+        var isWorkshopValid = workshopSelect && workshopSelect.value !== "";
+        var isDateValid = dateSelect && dateSelect.value !== "";
+
+        showFieldError(fullNameInput, document.getElementById("err-fullname"), !isNameValid);
+        showFieldError(emailInput, document.getElementById("err-email"), !isEmailValid);
+        showFieldError(phoneInput, document.getElementById("err-phone"), !isPhoneValid);
+        showFieldError(workshopSelect, document.getElementById("err-workshop"), !isWorkshopValid);
+        showFieldError(dateSelect, document.getElementById("err-date"), !isDateValid);
+
+        if (!isNameValid || !isEmailValid || !isPhoneValid || !isWorkshopValid || !isDateValid) {
+          // Focus first invalid element
+          var firstInvalid = regForm.querySelector(".is-invalid");
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+
+        // Generate Demonstration Reference Code
+        var randomId = Math.floor(1000 + Math.random() * 9000);
+        var refCode = "ZAV-WK-2026-" + randomId;
+
+        var selectedKey = workshopSelect.value;
+        var workshopInfo = WORKSHOPS_DATA[selectedKey] || WORKSHOPS_DATA["wirework"];
+        var participantCount = parseInt(participantsSelect.value, 10) || 1;
+        var totalAmount = workshopInfo.price * participantCount;
+        var chosenDateText = dateSelect.options[dateSelect.selectedIndex].text;
+
+        // Populate Confirmation Screen
+        if (confirmRefCode) confirmRefCode.textContent = refCode;
+        if (confirmName) confirmName.textContent = fullNameInput.value.trim();
+        if (confirmEmail) confirmEmail.textContent = emailInput.value.trim();
+        if (confirmPhone) confirmPhone.textContent = phoneInput.value.trim();
+        if (confirmWorkshop) confirmWorkshop.textContent = workshopInfo.title;
+        if (confirmDate) confirmDate.textContent = chosenDateText;
+        if (confirmParticipants) confirmParticipants.textContent = participantCount + (participantCount > 1 ? " Persons" : " Person");
+        if (confirmTotal) confirmTotal.textContent = "PKR " + totalAmount.toLocaleString("en-PK");
+
+        // Swap View: Hide form, show confirmation
+        regForm.style.display = "none";
+        if (confirmPanel) {
+          confirmPanel.classList.add("is-active");
+          confirmPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+
+      function resetBookingForm() {
+        if (regForm) {
+          regForm.reset();
+          regForm.style.display = "block";
+          regForm.querySelectorAll(".is-invalid").forEach(function (el) {
+            el.classList.remove("is-invalid");
+          });
+          regForm.querySelectorAll(".wk-field-error").forEach(function (el) {
+            el.classList.remove("is-visible");
+          });
+        }
+        if (confirmPanel) {
+          confirmPanel.classList.remove("is-active");
+        }
+        if (workshopSelect) {
+          workshopSelect.value = "wirework";
+        }
+        updateSummary();
+      }
+
+      // 7. CATEGORY FILTER TABS
+      function setupCategoryFilters() {
+        var filterButtons = document.querySelectorAll(".wk-filter-btn");
+        var cards = document.querySelectorAll(".wk-card");
+
+        filterButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            filterButtons.forEach(function (b) {
+              b.classList.remove("is-active");
+              b.setAttribute("aria-selected", "false");
+            });
+            btn.classList.add("is-active");
+            btn.setAttribute("aria-selected", "true");
+
+            var filterValue = btn.getAttribute("data-filter");
+
+            cards.forEach(function (card) {
+              var cardCategory = card.getAttribute("data-category");
+              if (filterValue === "all" || cardCategory === filterValue) {
+                card.style.display = "flex";
+              } else {
+                card.style.display = "none";
+              }
+            });
+          });
+        });
+      }
+
+      // 8. ACCESSIBLE FAQ ACCORDION
+      function setupFaqAccordion() {
+        var triggers = document.querySelectorAll(".wk-faq-trigger");
+
+        triggers.forEach(function (trigger) {
+          trigger.addEventListener("click", function () {
+            var item = trigger.closest(".wk-faq-item");
+            var body = item.querySelector(".wk-faq-body");
+            var isOpen = item.classList.contains("is-open");
+
+            // Close others for clean accordion experience
+            document.querySelectorAll(".wk-faq-item").forEach(function (otherItem) {
+              if (otherItem !== item) {
+                otherItem.classList.remove("is-open");
+                var otherTrigger = otherItem.querySelector(".wk-faq-trigger");
+                var otherBody = otherItem.querySelector(".wk-faq-body");
+                if (otherTrigger) otherTrigger.setAttribute("aria-expanded", "false");
+                if (otherBody) otherBody.style.maxHeight = null;
+              }
+            });
+
+            // Toggle current
+            if (isOpen) {
+              item.classList.remove("is-open");
+              trigger.setAttribute("aria-expanded", "false");
+              body.style.maxHeight = null;
+            } else {
+              item.classList.add("is-open");
+              trigger.setAttribute("aria-expanded", "true");
+              body.style.maxHeight = body.scrollHeight + "px";
+            }
+          });
+        });
+      }
+
+      // 9. ACCESSIBLE GALLERY LIGHTBOX
+      function setupGalleryLightbox() {
+        var galleryItems = document.querySelectorAll(".wk-gallery-item");
+        var lightbox = document.getElementById("gallery-lightbox");
+        var lightboxImg = document.getElementById("lightbox-image");
+        var lightboxTitle = document.getElementById("lightbox-title");
+        var lightboxDesc = document.getElementById("lightbox-description");
+        var lightboxCounter = document.getElementById("lightbox-counter");
+        var closeBtn = document.getElementById("lightbox-close-btn");
+        var prevBtn = document.getElementById("lightbox-prev-btn");
+        var nextBtn = document.getElementById("lightbox-next-btn");
+
+        if (!lightbox || galleryItems.length === 0) return;
+
+        var currentIndex = 0;
+        var lastFocusedElement = null;
+
+        function openLightbox(index) {
+          lastFocusedElement = document.activeElement;
+          currentIndex = index;
+          updateLightboxContent();
+          lightbox.classList.add("is-open");
+          lightbox.focus();
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+          lightbox.classList.remove("is-open");
+          document.body.style.overflow = "";
+          if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+          }
+        }
+
+        function updateLightboxContent() {
+          var item = galleryItems[currentIndex];
+          if (!item) return;
+
+          var src = item.getAttribute("data-src");
+          var title = item.getAttribute("data-title");
+          var caption = item.getAttribute("data-caption");
+
+          if (lightboxImg) {
+            lightboxImg.src = src;
+            lightboxImg.alt = title;
+          }
+          if (lightboxTitle) lightboxTitle.textContent = title;
+          if (lightboxDesc) lightboxDesc.textContent = caption;
+          if (lightboxCounter) {
+            lightboxCounter.textContent = (currentIndex + 1) + " of " + galleryItems.length;
+          }
+        }
+
+        function showNext() {
+          currentIndex = (currentIndex + 1) % galleryItems.length;
+          updateLightboxContent();
+        }
+
+        function showPrev() {
+          currentIndex = (currentIndex - 1 + galleryItems.length) % galleryItems.length;
+          updateLightboxContent();
+        }
+
+        // Attach item clicks & keypresses
+        galleryItems.forEach(function (item, idx) {
+          item.addEventListener("click", function () {
+            openLightbox(idx);
+          });
+          item.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openLightbox(idx);
+            }
+          });
+        });
+
+        if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+        if (nextBtn) nextBtn.addEventListener("click", showNext);
+        if (prevBtn) prevBtn.addEventListener("click", showPrev);
+
+        // Click outside to close
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) {
+            closeLightbox();
+          }
+        });
+
+        // Keyboard navigation (Escape, ArrowLeft, ArrowRight)
+        document.addEventListener("keydown", function (e) {
+          if (!lightbox.classList.contains("is-open")) return;
+
+          if (e.key === "Escape") {
+            closeLightbox();
+          } else if (e.key === "ArrowRight") {
+            showNext();
+          } else if (e.key === "ArrowLeft") {
+            showPrev();
+          }
+        });
+      }
+
+      // 10. REAL-TIME INPUT VALIDATION HANDLERS
+      function setupRealTimeValidation() {
+        if (fullNameInput) {
+          fullNameInput.addEventListener("blur", function () {
+            var isValid = fullNameInput.value.trim().length >= 2;
+            showFieldError(fullNameInput, document.getElementById("err-fullname"), !isValid);
+          });
+        }
+
+        if (emailInput) {
+          emailInput.addEventListener("blur", function () {
+            var isValid = validateEmail(emailInput.value);
+            showFieldError(emailInput, document.getElementById("err-email"), !isValid);
+          });
+        }
+
+        if (phoneInput) {
+          phoneInput.addEventListener("blur", function () {
+            var isValid = validatePakistaniPhone(phoneInput.value);
+            showFieldError(phoneInput, document.getElementById("err-phone"), !isValid);
+          });
+        }
+
+        if (workshopSelect) {
+          workshopSelect.addEventListener("change", function () {
+            showFieldError(workshopSelect, document.getElementById("err-workshop"), workshopSelect.value === "");
+            updateSummary();
+          });
+        }
+
+        if (participantsSelect) {
+          participantsSelect.addEventListener("change", updateSummary);
+        }
+
+        if (dateSelect) {
+          dateSelect.addEventListener("change", function () {
+            showFieldError(dateSelect, document.getElementById("err-date"), dateSelect.value === "");
+            updateSummary();
+          });
+        }
+
+        if (regForm) {
+          regForm.addEventListener("submit", handleFormSubmit);
+        }
+
+        if (btnResetForm) {
+          btnResetForm.addEventListener("click", resetBookingForm);
+        }
+
+        if (btnNewReg) {
+          btnNewReg.addEventListener("click", resetBookingForm);
+        }
+      }
+
+      // 11. INITIALIZATION ON DOM READY
+      document.addEventListener("DOMContentLoaded", function () {
+        setupBookASeatButtons();
+        setupCategoryFilters();
+        setupFaqAccordion();
+        setupGalleryLightbox();
+        setupRealTimeValidation();
+
+        // Default initial selection state
+        if (workshopSelect && !workshopSelect.value) {
+          workshopSelect.value = "wirework";
+        }
+        updateSummary();
+      });
+    })();
+  </script>
 </body>
 </html>
