@@ -8,8 +8,8 @@
 
 ## Links
 
-- **Live Website (GitHub Pages):** `[Add Live GitHub Pages URL here]`
-- **Google Form Submission:** `[Add Group 07 Google Form URL here]`
+- **Live Website (GitHub Pages):** [Visit Zaverat Website](https://mahad-77-ui.github.io/SE-B_Group7_Zaverat/)
+- **Google Form Submission:** [Submit Google Form](https://docs.google.com/forms/d/e/1FAIpQLSfgOhlwY1D1XIbfe_8p2ClCaWkRYG5WXNEbg422ahEbRfChiA/viewform?usp=header)
 
 ---
 
