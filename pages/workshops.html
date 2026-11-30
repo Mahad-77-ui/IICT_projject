@@ -192,16 +192,26 @@
 
     /* Section Headers */
     .wk-section-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
       max-width: 780px;
+      width: 100%;
+      box-sizing: border-box;
+      padding-left: 1rem;
+      padding-right: 1rem;
       margin: 0 auto 3.8rem;
+      overflow: visible;
     }
 
     .wk-section-header h2 {
       font-size: 2.5rem;
       margin-bottom: 1rem;
       position: relative;
-      display: inline-block;
+      display: block;
+      width: 100%;
+      text-align: center;
     }
 
     .wk-section-header h2::after {
@@ -1753,6 +1763,25 @@
     @media (max-width: 480px) {
       .wk-hero h1 {
         font-size: 1.95rem;
+      }
+      .wk-section-header {
+        padding-left: 0;
+        padding-right: 0;
+      }
+      .wk-kicker {
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        gap: 0.45rem;
+      }
+      .wk-kicker::before,
+      .wk-kicker::after {
+        width: 14px;
+      }
+      .wk-section-header h2 {
+        font-size: 1.9rem;
+      }
+      .wk-section-header .wk-lead {
+        font-size: 1rem;
       }
       .wk-hero-badges {
         grid-template-columns: 1fr;

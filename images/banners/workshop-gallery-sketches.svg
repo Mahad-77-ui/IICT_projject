@@ -44,7 +44,7 @@
       <circle cx="0" cy="-35" r="8" fill="#5E3A24"/>
       <!-- Annotation script -->
       <text x="0" y="110" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="11" fill="#5C4E44" font-style="italic">Chased 22k Kundan Collar Profile</text>
-      <text x="0" y="130" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="9" fill="#8C796B">Scale 1:1 &middot; Bench Prototype A-4</text>
+      <text x="0" y="130" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="9" fill="#8C796B">Scale 1:1 · Bench Prototype A-4</text>
     </g>
 
     <!-- Right Page Content: Technical Choker Elevation & Stone Layout -->
