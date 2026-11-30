@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -267,12 +267,12 @@
                 <div class="track-item-row">
                   <div class="track-item-media">
                     <img
-                      src="../images/products/placeholder-necklace.svg"
+                      src="https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400"
                       alt="Mehrunisa Kundan Choker"
                       width="54"
                       height="54"
                       class="track-item-img"
-                      onerror="this.onerror=null;this.src='../images/products/placeholder-necklace.svg';"
+                      onerror="this.onerror=null;this.src='https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400';"
                     >
                   </div>
                   <div class="track-item-details">
@@ -291,7 +291,7 @@
                 </div>
                 <div class="track-summary-line">
                   <span>Insured Shipping</span>
-                  <span class="track-free-text">FREE</span>
+                  <span class="track-free-text" id="track-shipping">FREE</span>
                 </div>
                 <div class="track-summary-line track-total-row">
                   <span>Final Total</span>
@@ -381,7 +381,7 @@
             name: 'Mehrunisa Kundan Choker × 1',
             meta: '18k Gold Vermeil · Kundan & Polki Stones',
             price: 'PKR 14,500',
-            image: '../images/products/placeholder-necklace.svg'
+            image: 'https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400'
           }
         ],
         subtotal: 'PKR 14,500',
@@ -436,13 +436,13 @@
             name: 'Lahori Jhumka Drops × 1',
             meta: '925 Sterling Silver · Freshwater Pearls',
             price: 'PKR 4,800',
-            image: '../images/products/placeholder-earrings.svg'
+            image: 'https://images.pexels.com/photos/37601639/pexels-photo-37601639.jpeg?auto=compress&cs=tinysrgb&w=400'
           },
           {
             name: 'Sufi Signet Ring × 1',
             meta: '22k Gold Plated Brass · Persian Engraving',
             price: 'PKR 3,900',
-            image: '../images/products/placeholder-ring.svg'
+            image: 'https://images.pexels.com/photos/5442447/pexels-photo-5442447.jpeg?auto=compress&cs=tinysrgb&w=400'
           }
         ],
         subtotal: 'PKR 8,700',
@@ -497,7 +497,7 @@
             name: 'Chitrali Filigree Cuff × 1',
             meta: 'Antique Brass & Silver Foil Filigree',
             price: 'PKR 6,800',
-            image: '../images/products/placeholder-cuff.svg'
+            image: 'https://images.pexels.com/photos/37485313/pexels-photo-37485313.jpeg?auto=compress&cs=tinysrgb&w=400'
           }
         ],
         subtotal: 'PKR 6,800',
@@ -542,8 +542,11 @@
       const totals = raw.totals || {};
       const placedDate = raw.placedAt ? new Date(raw.placedAt) : new Date();
       const dateStr = placedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const timeStr = placedDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
 
-      const etaDate = new Date(placedDate.getTime() + 3 * 24 * 60 * 60 * 1000);
+      const isExpress = info.delivery === 'express';
+      const etaDays = isExpress ? 2 : 4;
+      const etaDate = new Date(placedDate.getTime() + etaDays * 24 * 60 * 60 * 1000);
       const etaStr = etaDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
       const payMap = {
@@ -554,19 +557,25 @@
       };
       const paymentText = payMap[raw.paymentMethod] || raw.paymentMethod || 'Cash on Delivery (COD)';
 
-      const isExpress = info.delivery === 'express';
-      const courierName = isExpress ? 'TCS Insured Express (Air Cargo)' : 'Standard Insured Courier';
-      const waybillCode = 'TCS-' + trackingCode.replace(/[^A-Z0-9]/gi, '').slice(-6) + '-PK';
+      const courierName = isExpress ? 'TCS Insured Express (Priority Air Cargo)' : 'Standard Insured Courier (Road Transit)';
+      const cleanSuffix = trackingCode.replace(/[^A-Z0-9]/gi, '').slice(-4);
+      const waybillCode = `TCS-${cleanSuffix || '8821'}-PK`;
+
+      const recipientName = info.fullName || 'Valued Customer';
+      const contactInfo = [info.phone, info.email].filter(Boolean).join(' · ') || '+92 300 0000000';
+      const fullAddress = [info.address, info.apartment].filter(Boolean).join(', ') || 'Delivery Address';
+      const cityPostal = info.city ? (info.postal ? `${info.city} (${info.postal})` : info.city) : 'Pakistan';
 
       const itemsList = Array.isArray(raw.items) && raw.items.length > 0
         ? raw.items.map(function (it) {
-            let img = it.image || '../images/products/placeholder-necklace.svg';
+            let img = it.image || 'https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400';
             if (img.startsWith('images/')) img = '../' + img;
+            if (img.includes('placeholder.png')) img = 'https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400';
             const unitPrice = Number(it.price) || 0;
             const qty = Number(it.quantity) || 1;
             return {
               name: `${it.name || 'Handcrafted Jewellery'} × ${qty}`,
-              meta: it.material || it.metal || '18k Gold Vermeil & Stones',
+              meta: it.material || it.metal || 'Handcrafted Heritage Piece',
               price: 'PKR ' + (unitPrice * qty).toLocaleString(),
               image: img
             };
@@ -576,12 +585,12 @@
               name: 'Mehrunisa Kundan Choker × 1',
               meta: '18k Gold Vermeil · Kundan & Polki Stones',
               price: 'PKR 14,500',
-              image: '../images/products/placeholder-necklace.svg'
+              image: 'https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400'
             }
           ];
 
       const subtotalVal = totals.subtotal !== undefined ? Number(totals.subtotal) : 14500;
-      const shippingVal = totals.shipping !== undefined ? Number(totals.shipping) : 0;
+      const shippingVal = totals.shipping !== undefined ? Number(totals.shipping) : (isExpress ? 500 : 0);
       const totalVal = totals.total !== undefined ? Number(totals.total) : subtotalVal + shippingVal;
 
       return {
@@ -590,11 +599,11 @@
         status: 'Order Placed',
         statusTitle: 'Order Placed & Confirmed',
         estimatedDelivery: etaStr,
-        etaBadge: `${etaStr} (1–3 Business Days)`,
-        recipient: info.fullName || 'Valued Patron',
-        contact: `${info.phone || '+92 300 0000000'}${info.email ? ' · ' + info.email : ''}`,
-        address: `${info.address || 'Street Address'}${info.apartment ? ', ' + info.apartment : ''}`,
-        city: info.city || 'Islamabad',
+        etaBadge: `${etaStr} (${isExpress ? '1–2' : '3–5'} Business Days)`,
+        recipient: recipientName,
+        contact: contactInfo,
+        address: fullAddress,
+        city: cityPostal,
         paymentMethod: paymentText,
         courier: courierName,
         waybill: waybillCode,
@@ -604,30 +613,30 @@
         total: 'PKR ' + totalVal.toLocaleString(),
         stepperSteps: [
           { name: '1. Order Placed', time: `${dateStr} · Confirmed` },
-          { name: '2. Artisan Crafting', time: 'Scheduled for Bench' },
-          { name: '3. Quality Check', time: 'Pending QA Assay' },
-          { name: '4. Dispatched (In Transit)', time: 'Pending Dispatch' },
-          { name: '5. Delivered', time: 'Pending Delivery' }
+          { name: '2. Artisan Crafting', time: 'Bench Crafting Scheduled' },
+          { name: '3. Quality Check', time: 'Pending 10-Pt Assay' },
+          { name: '4. Dispatched (In Transit)', time: `Scheduled for ${info.city || 'Transit'}` },
+          { name: '5. Delivered', time: `Est. ${etaStr}` }
         ],
         milestones: [
           {
             tag: 'Progress Status Tracker',
-            date: `${dateStr} · Checkout`,
-            hub: 'Zaverat Digital Gateway',
-            note: 'Order confirmed and verified via checkout. Precious metals allocated for atelier workshop bench.',
+            date: `${dateStr} · ${timeStr}`,
+            hub: 'Zaverat Web Checkout',
+            note: `Order ${trackingCode} confirmed for ${recipientName}. Precious jewellery pieces reserved and sent to artisan bench.`,
             active: true
           },
           {
             tag: 'Progress Status Tracker',
-            date: 'Upcoming Business Day',
+            date: 'Next Business Morning',
             hub: 'Islamabad Heritage Studio',
-            note: 'Master jeweller queued to prepare materials and initialize stone seating and casting.'
+            note: 'Master jeweller queued to prepare materials, gemstone seats, and precision structural casting.'
           },
           {
             tag: 'Tracking Timeline',
-            date: 'Pending Handcrafted Dispatch',
-            hub: `${info.city || 'Regional'} Courier Express Line`,
-            note: 'Insured parcel envelope reserved with tamper-evident seal.'
+            date: `Est. ${etaStr}`,
+            hub: `${info.city || 'Destination'} Courier Hub`,
+            note: `Insured parcel dispatch routed via ${courierName} to ${fullAddress}.`
           }
         ]
       };
@@ -776,12 +785,12 @@
           <div class="track-item-row">
             <div class="track-item-media">
               <img
-                src="${it.image || '../images/products/placeholder-necklace.svg'}"
+                src="${it.image || 'https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400'}"
                 alt="${it.name}"
                 width="54"
                 height="54"
                 class="track-item-img"
-                onerror="this.onerror=null;this.src='../images/products/placeholder-necklace.svg';"
+                onerror="this.onerror=null;this.src='https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400';"
               >
             </div>
             <div class="track-item-details">
@@ -795,6 +804,16 @@
 
       const subtotal = document.getElementById('track-subtotal');
       if (subtotal) subtotal.textContent = order.subtotal;
+
+      const shippingEl = document.getElementById('track-shipping');
+      if (shippingEl) {
+        shippingEl.textContent = order.shipping || 'FREE';
+        if (order.shipping === 'FREE' || !order.shipping) {
+          shippingEl.className = 'track-free-text';
+        } else {
+          shippingEl.className = '';
+        }
+      }
 
       const total = document.getElementById('track-total');
       if (total) total.textContent = order.total;
@@ -850,58 +869,55 @@
       });
     }
 
-    document.querySelectorAll('.track-pill').forEach(pill => {
-      pill.addEventListener('click', function () {
-        const id = this.dataset.id;
-        if (id) loadOrder(id, true);
+    function setupPillListeners() {
+      document.querySelectorAll('.track-pill').forEach(pill => {
+        pill.onclick = function () {
+          const id = this.dataset.id;
+          if (id) loadOrder(id, true);
+        };
       });
-    });
+    }
 
-    // 9. Add quick pill for recent checkout order if present
+    // 9. Check for user's order in localStorage and prepend dynamic pill
+    let recentCheckoutOrder = null;
     try {
       const lastRaw = localStorage.getItem('zaverat_last_order');
       if (lastRaw) {
-        const lastOrder = JSON.parse(lastRaw);
-        if (lastOrder && lastOrder.tracking && !DEMO_ORDERS[lastOrder.tracking.toUpperCase()]) {
+        const parsed = JSON.parse(lastRaw);
+        if (parsed && parsed.tracking) {
+          recentCheckoutOrder = parsed;
           const pillsWrap = document.querySelector('.track-samples-pills');
-          if (pillsWrap) {
+          if (pillsWrap && !pillsWrap.querySelector(`[data-id="${parsed.tracking}"]`)) {
             const pillBtn = document.createElement('button');
             pillBtn.type = 'button';
-            pillBtn.className = 'track-pill';
-            pillBtn.dataset.id = lastOrder.tracking;
-            pillBtn.innerHTML = `<strong>${lastOrder.tracking}</strong> <span class="track-pill-status">(Recent Order)</span>`;
-            pillBtn.addEventListener('click', function () {
-              loadOrder(lastOrder.tracking, true);
-            });
-            pillsWrap.appendChild(pillBtn);
+            pillBtn.className = 'track-pill is-active';
+            pillBtn.dataset.id = parsed.tracking;
+            pillBtn.innerHTML = `<strong>${parsed.tracking}</strong> <span class="track-pill-status">(Your Order)</span>`;
+            pillsWrap.insertBefore(pillBtn, pillsWrap.firstChild);
           }
         }
       }
     } catch (e) {}
 
-    // 10. Initialization Logic
+    setupPillListeners();
+
+    // 10. Initialization Logic - Prioritize the real order placed in checkout!
     const params = new URLSearchParams(window.location.search);
     const queryOrder = params.get('order') || params.get('id');
 
+    let loaded = false;
     if (queryOrder) {
-      loadOrder(queryOrder, false);
-    } else {
-      let loadedFromCheckout = false;
-      if (document.referrer && document.referrer.includes('checkout')) {
-        try {
-          const lastRaw = localStorage.getItem('zaverat_last_order');
-          if (lastRaw) {
-            const parsed = JSON.parse(lastRaw);
-            if (parsed && parsed.tracking) {
-              loadedFromCheckout = loadOrder(parsed.tracking, true);
-            }
-          }
-        } catch (e) {}
-      }
+      loaded = loadOrder(queryOrder, false);
+    }
 
-      if (!loadedFromCheckout) {
-        loadOrder('ZVR-2026-2401', false);
-      }
+    // If no query parameter or query order wasn't found, auto-load the user's checkout order
+    if (!loaded && recentCheckoutOrder && recentCheckoutOrder.tracking) {
+      loaded = loadOrder(recentCheckoutOrder.tracking, false);
+    }
+
+    // Fallback to sample demo order only if no user checkout order exists
+    if (!loaded) {
+      loadOrder('ZVR-2026-2401', false);
     }
   })();
   </script>

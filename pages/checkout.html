@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -186,8 +186,9 @@
               <p>Thank you for your purchase! Your order number is <strong id="order-number"></strong>.</p>
               <div id="receipt-details" class="receipt-details"></div>
               <div class="receipt-actions">
+                <a id="receipt-track-btn" href="../pages/order-tracking.html" class="btn primary">Track Your Order &rarr;</a>
                 <button type="button" onclick="window.print()" class="btn">Print Receipt</button>
-                <a href="../index.html" class="btn primary">Continue Shopping</a>
+                <a href="../index.html" class="btn">Continue Shopping</a>
               </div>
             </div>
 
@@ -319,7 +320,7 @@
         name: prod.name || 'Item',
         price: prod.price || 0,
         quantity: it.quantity,
-        image: prod.image ? `../${prod.image}` : '../images/placeholder.png'
+        image: prod.image ? `../${prod.image}` : 'https://images.pexels.com/photos/33154729/pexels-photo-33154729.jpeg?auto=compress&cs=tinysrgb&w=400'
       };
     });
 
@@ -639,6 +640,11 @@
         // Clear cart in shared storage & reset navbar badge
         ZaveratStorage.saveCart([]);
         window.localStorage.setItem('zaverat_last_order', JSON.stringify(order));
+        try {
+          const prevOrders = JSON.parse(window.localStorage.getItem('zaverat_orders') || '[]');
+          prevOrders.unshift(order);
+          window.localStorage.setItem('zaverat_orders', JSON.stringify(prevOrders));
+        } catch (e) {}
 
         const cartBadge = document.getElementById('cart-count');
         if (cartBadge) cartBadge.textContent = '0';
@@ -650,11 +656,18 @@
         if (form) toggle(form, false);
         if (summaryColumn) toggle(summaryColumn, false);
 
-        // Populate Order Receipt with customer & order details
-        document.getElementById('order-number').textContent = `#${trackingCode}`;
+        // Populate Order Receipt with customer & order details and direct tracking link
+        const trackingUrl = `../pages/order-tracking.html?order=${encodeURIComponent(trackingCode)}`;
+        document.getElementById('order-number').innerHTML = `<a href="${trackingUrl}" title="Click to track your order" style="color: inherit; text-decoration: underline;">#${trackingCode}</a>`;
+        const trackBtn = document.getElementById('receipt-track-btn');
+        if (trackBtn) {
+          trackBtn.href = trackingUrl;
+        }
+
         const receiptDetails = document.getElementById('receipt-details');
         if (receiptDetails) {
           receiptDetails.innerHTML = `
+            <p><strong>Tracking Status:</strong> <span><a href="${trackingUrl}" style="color: var(--color-primary); font-weight: 700; text-decoration: underline;">Track Order #${trackingCode} &rarr;</a></span></p>
             <p><strong>Recipient:</strong> <span>${fullName}</span></p>
             <p><strong>Email:</strong> <span>${email}</span></p>
             <p><strong>Phone:</strong> <span>${phone}</span></p>

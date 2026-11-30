@@ -24,7 +24,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-01",
       badge: "Bestseller",
-      image: "images/products/placeholder-necklace.svg",
+      image: "https://images.unsplash.com/photo-1616539327427-2b5c1e9f5c6a?auto=format&fit=crop&w=400",
       description: "Hand-set kundan choker crafted in Lahore using traditional foil-backing techniques and freshwater pearl drops."
     },
     {
@@ -40,7 +40,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-02",
       badge: "Handmade",
-      image: "images/products/placeholder-earrings.svg",
+      image: "https://images.unsplash.com/photo-1587313526284-6a6b6c1b2c5a?auto=format&fit=crop&w=400",
       description: "Lightweight bell-shaped sterling silver jhumkas finished with hand-strung pearl ghungroo drops."
     },
     {
@@ -56,7 +56,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-03",
       badge: "Limited",
-      image: "images/products/placeholder-cuff.svg",
+      image: "https://images.unsplash.com/photo-1517949904318-8af41c6e28ae?auto=format&fit=crop&w=400",
       description: "Adjustable open hammered brass cuff featuring hand-twisted wire filigree and a turquoise cabochon centre."
     },
     {
@@ -72,7 +72,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-02",
       badge: "New",
-      image: "images/products/placeholder-ring.svg",
+      image: "https://images.unsplash.com/photo-1497981150639-0c7c8b793995?auto=format&fit=crop&w=400",
       description: "Hand-engraved sterling silver signet band set with a matte black onyx stone and subtle gold bezel accents."
     },
     {
