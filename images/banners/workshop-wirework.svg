@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600">
+  <defs>
+    <radialGradient id="wwBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#3D2314"/>
+      <stop offset="60%" stop-color="#24140B"/>
+      <stop offset="100%" stop-color="#120A05"/>
+    </radialGradient>
+    <linearGradient id="wwGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5E4B7"/>
+      <stop offset="45%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#805322"/>
+    </linearGradient>
+    <linearGradient id="wwSilver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="50%" stop-color="#D0C8BE"/>
+      <stop offset="100%" stop-color="#8A8278"/>
+    </linearGradient>
+    <radialGradient id="wwSpot" cx="45%" cy="45%" r="40%">
+      <stop offset="0%" stop-color="#C29963" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#C29963" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="600" fill="url(#wwBg)"/>
+  <rect width="900" height="600" fill="url(#wwSpot)"/>
+
+  <!-- Subtle Studio Grid -->
+  <g opacity="0.05" stroke="#C29963" stroke-width="0.75">
+    <line x1="0" y1="150" x2="900" y2="150"/>
+    <line x1="0" y1="300" x2="900" y2="300"/>
+    <line x1="0" y1="450" x2="900" y2="450"/>
+    <line x1="225" y1="0" x2="225" y2="600"/>
+    <line x1="450" y1="0" x2="450" y2="600"/>
+    <line x1="675" y1="0" x2="675" y2="600"/>
+  </g>
+
+  <!-- Fine Border Frame -->
+  <rect x="24" y="24" width="852" height="552" fill="none" stroke="#C29963" stroke-width="1" opacity="0.35"/>
+  <rect x="36" y="36" width="828" height="528" fill="none" stroke="#C29963" stroke-width="0.5" opacity="0.2"/>
+
+  <!-- Wooden Jeweller Bench Surface -->
+  <path d="M0 380 Q450 365 900 380 L900 600 L0 600 Z" fill="#1C1008"/>
+  <line x1="0" y1="380" x2="900" y2="380" stroke="#C29963" stroke-width="1.2" opacity="0.3"/>
+
+  <!-- Bench Pin (V-Notched Wooden Wedge) -->
+  <path d="M360 380 L440 380 L470 510 L440 500 L420 540 L400 500 L370 510 Z" fill="#2E1C0F" stroke="#C29963" stroke-width="0.8" opacity="0.7"/>
+
+  <!-- Coiled Wire Spool Left -->
+  <g transform="translate(180, 390)">
+    <circle cx="0" cy="0" r="75" fill="none" stroke="url(#wwGold)" stroke-width="4" opacity="0.85"/>
+    <circle cx="0" cy="0" r="66" fill="none" stroke="url(#wwGold)" stroke-width="3" opacity="0.7"/>
+    <circle cx="0" cy="0" r="58" fill="none" stroke="url(#wwGold)" stroke-width="2.5" opacity="0.8"/>
+    <circle cx="0" cy="0" r="50" fill="none" stroke="url(#wwGold)" stroke-width="2" opacity="0.6"/>
+    <circle cx="0" cy="0" r="42" fill="none" stroke="url(#wwGold)" stroke-width="3" opacity="0.75"/>
+    <ellipse cx="0" cy="0" rx="30" ry="26" fill="#120A05" stroke="#C29963" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- Pliers / Hand Tools Right -->
+  <g transform="translate(710, 420) rotate(-35)">
+    <!-- Round-nose pliers jaws -->
+    <path d="M-12 -90 L-4 0 L-10 110" fill="none" stroke="url(#wwSilver)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M12 -90 L4 0 L10 110" fill="none" stroke="url(#wwSilver)" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="10" fill="#C29963" stroke="#805322" stroke-width="2"/>
+    <!-- Handles with dark grip -->
+    <path d="M-10 20 L-25 110" stroke="#5E3A24" stroke-width="12" stroke-linecap="round"/>
+    <path d="M10 20 L25 110" stroke="#5E3A24" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- Centerpiece: Intricate Filigree Wirework in Progress -->
+  <g transform="translate(450, 270)">
+    <!-- Outer delicate wire circle -->
+    <circle cx="0" cy="0" r="130" fill="none" stroke="url(#wwGold)" stroke-width="2" opacity="0.4"/>
+    <circle cx="0" cy="0" r="115" fill="none" stroke="url(#wwSilver)" stroke-width="1.5" stroke-dasharray="3,3" opacity="0.8"/>
+
+    <!-- Central Filigree Medallion -->
+    <circle cx="0" cy="0" r="50" fill="#24140B" stroke="url(#wwGold)" stroke-width="2.5"/>
+    <circle cx="0" cy="0" r="22" fill="#5E3A24" stroke="#F5E4B7" stroke-width="1.5"/>
+    <circle cx="0" cy="0" r="7" fill="#F5E4B7"/>
+
+    <!-- 8 Twisted Wire Filigree Petals -->
+    <path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwGold)" stroke-width="2" filter="url(#glow)"/>
+    <g transform="rotate(45)"><path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwSilver)" stroke-width="1.8"/></g>
+    <g transform="rotate(90)"><path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwGold)" stroke-width="2"/></g>
+    <g transform="rotate(135)"><path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwSilver)" stroke-width="1.8"/></g>
+    <g transform="rotate(180)"><path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwGold)" stroke-width="2"/></g>
+    <g transform="rotate(225)"><path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwSilver)" stroke-width="1.8"/></g>
+    <g transform="rotate(270)"><path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwGold)" stroke-width="2"/></g>
+    <g transform="rotate(315)"><path d="M0 -22 C-20 -50 -25 -80 0 -115 C25 -80 20 -50 0 -22" fill="none" stroke="url(#wwSilver)" stroke-width="1.8"/></g>
+
+    <!-- Flowing active wire being bent -->
+    <path d="M0 -115 Q-50 -180 -120 -160 T-220 -110 T-310 90" fill="none" stroke="url(#wwGold)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="0" cy="-115" r="4" fill="#FFFFFF"/>
+  </g>
+
+  <!-- Editorial Badge -->
+  <g transform="translate(60, 80)">
+    <rect width="180" height="32" rx="4" fill="#5E3A24" opacity="0.85"/>
+    <rect width="180" height="32" rx="4" fill="none" stroke="#C29963" stroke-width="0.8"/>
+    <text x="90" y="20" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="12" fill="#FAF7F2" letter-spacing="2">BENCH WORKSHOP</text>
+  </g>
+</svg>

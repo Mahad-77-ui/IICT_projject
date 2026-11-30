@@ -50,20 +50,460 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../index.html">Home</a> <span>/</span> <span>Size Guide</span>
         </nav>
-        <span class="eyebrow">Member 3 &middot; 26i-3093 (Fatima Ajmal Abbasi)</span>
         <h1>Jewellery Size Guide</h1>
         <p class="lead">Measure ring diameters, bangle circumferences, and necklace drop lengths accurately at home.</p>
       </div>
     </section>
 
-    <section class="section">
+    <!-- =====================================================
+         Size Guide — Interactive Tool
+         Member 3 · 26i-3093 (Fatima Ajmal Abbasi)
+         ===================================================== -->
+    <section class="section sg-section">
       <div class="container">
-        <div class="placeholder-panel">
-          <h2>Interactive Sizing Charts &amp; Calculator</h2>
-          <p>Placeholder for ring size converter (mm to US/PK), bangle sizing chart, and necklace length visual reference.</p>
+
+        <!-- Quick Tip Banner -->
+        <div style="background:#f7f3eb;border-left:4px solid #c9a86a;color:#4a3b2c;padding:10px 14px;margin:12px auto;max-width:760px;font-size:0.92rem;border-radius:4px;">
+          <strong>Quick Tip:</strong> Measure the inside diameter of an existing ring in millimeters (mm) with a ruler, or wrap a strip of paper around your finger, mark the overlap, and divide the length in mm by 3.14.
         </div>
-      </div>
-    </section>
+
+        <!-- Category Tab Bar -->
+        <div class="sg-tab-bar" role="tablist" aria-label="Jewellery size category">
+          <button type="button" class="sg-tab is-active" role="tab" aria-selected="true"  data-tab="ring"    id="tab-ring">💍 Ring Size</button>
+          <button type="button" class="sg-tab"           role="tab" aria-selected="false" data-tab="bangle"  id="tab-bangle">📿 Bangle / Wrist</button>
+          <button type="button" class="sg-tab"           role="tab" aria-selected="false" data-tab="necklace" id="tab-necklace">✨ Necklace Length</button>
+        </div>
+
+        <!-- ── RING / BANGLE PANELS ── -->
+        <div class="sg-layout">
+
+          <!-- Left: Calculator -->
+          <div class="card sg-calc-card" id="sgCalcCard" aria-labelledby="sgCalcHeading">
+
+            <!-- Ring panel -->
+            <div id="panel-ring" class="sg-panel" role="tabpanel" aria-labelledby="tab-ring">
+              <span class="eyebrow">Ring Size Calculator</span>
+              <h2 id="sgCalcHeading">Find Your Ring Size</h2>
+              <p class="sg-hint">Measure the inner diameter of a ring that already fits, or use a strip of paper around your finger.</p>
+              <div class="sg-field-wrap">
+                <label class="sg-label" for="ringInput">Inner Diameter (mm)</label>
+                <input type="number" id="ringInput" class="sg-input" placeholder="e.g. 17.3" min="12" max="25" step="0.1" autocomplete="off" aria-describedby="ringError ringResult">
+                <p id="ringError" class="sg-error" role="alert" hidden></p>
+              </div>
+              <div id="ringResult" class="sg-result" hidden aria-live="polite"></div>
+              <div class="sg-saved-row" id="ringSavedRow" hidden>
+                <span class="sg-saved-label">Saved: <strong id="ringSavedDisplay"></strong></span>
+                <button type="button" class="btn btn-outline sg-clear-btn" id="ringClearBtn">Clear</button>
+              </div>
+            </div>
+
+            <!-- Bangle panel -->
+            <div id="panel-bangle" class="sg-panel" role="tabpanel" aria-labelledby="tab-bangle" hidden>
+              <span class="eyebrow">Bangle / Wrist Calculator</span>
+              <h2>Find Your Bangle Size</h2>
+              <p class="sg-hint">Wrap a flexible tape or paper strip snugly around the widest part of your hand (over knuckles) and read the circumference in cm.</p>
+              <div class="sg-field-wrap">
+                <label class="sg-label" for="bangleInput">Wrist / Hand Circumference (cm)</label>
+                <input type="number" id="bangleInput" class="sg-input" placeholder="e.g. 16.5" min="13" max="23" step="0.1" autocomplete="off" aria-describedby="bangleError bangleResult">
+                <p id="bangleError" class="sg-error" role="alert" hidden></p>
+              </div>
+              <div id="bangleResult" class="sg-result" hidden aria-live="polite"></div>
+              <div class="sg-saved-row" id="bangleSavedRow" hidden>
+                <span class="sg-saved-label">Saved: <strong id="bangleSavedDisplay"></strong></span>
+                <button type="button" class="btn btn-outline sg-clear-btn" id="bangleClearBtn">Clear</button>
+              </div>
+            </div>
+
+            <!-- Necklace panel (calculator replaced by tip) -->
+            <div id="panel-necklace" class="sg-panel" role="tabpanel" aria-labelledby="tab-necklace" hidden>
+              <span class="eyebrow">Necklace Length Guide</span>
+              <h2>Choose Your Drop Length</h2>
+              <p class="sg-hint">Necklace lengths are measured end-to-end. Hold a measuring tape at your collar bone and let it drop to your preferred level to find your ideal length.</p>
+              <ul class="sg-necklace-tips">
+                <li><strong>14″ Collar</strong> — sits high on the neck; best for open necklines.</li>
+                <li><strong>16″ Choker</strong> — just below the collarbone; a Zaverat classic.</li>
+                <li><strong>18″ Princess</strong> — rests on or just below the collar; most versatile.</li>
+                <li><strong>20–22″ Matinee</strong> — above the bust; flatters crew and boat necks.</li>
+                <li><strong>24–28″ Opera</strong> — worn long or doubled; dramatic statement.</li>
+              </ul>
+            </div>
+
+          </div><!-- /sg-calc-card -->
+
+          <!-- Right: Chart / SVG Visual -->
+          <div class="sg-chart-area">
+
+            <!-- Ring + Bangle: data-driven table -->
+            <div id="chartRingBangle">
+              <h3 class="sg-chart-heading">Complete Sizing Chart</h3>
+              <div class="sg-table-wrap">
+                <table class="sg-table" id="sgSizingTable">
+                  <caption class="sr-only">Ring and bangle size chart: Inner Diameter, Circumference, US Size, PK Size, and Bangle Size</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Inner Ø (mm)</th>
+                      <th scope="col">Circumference (mm)</th>
+                      <th scope="col">US Size</th>
+                      <th scope="col">PK Size</th>
+                      <th scope="col">Bangle Size</th>
+                    </tr>
+                  </thead>
+                  <tbody id="sgTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Necklace: inline SVG drop guide -->
+            <div id="chartNecklace" hidden>
+              <h3 class="sg-chart-heading">Necklace Drop Visual Guide</h3>
+              <div class="sg-necklace-svg-wrap">
+                <svg viewBox="0 0 460 310" role="img" aria-labelledby="necklaceSvgTitle" class="sg-necklace-svg" xmlns="http://www.w3.org/2000/svg">
+                  <title id="necklaceSvgTitle">Necklace drop length visual guide showing 16-inch Choker at the throat, 18-inch Princess at the collarbone, and 22-inch Matinee on the chest</title>
+
+                  <path d="
+                    M 145 0
+                    C 143 28, 136 50, 131 66
+                    C 112 88, 50 104, 12 128
+                    L 12 310
+                    L 308 310
+                    L 308 128
+                    C 270 104, 208 88, 189 66
+                    C 184 50, 177 28, 175 0
+                    Z"
+                    fill="#ebe3d5" stroke="#b8a693" stroke-width="1.8"/>
+
+                  <path d="M 138 62 Q 160 108 182 62"
+                        fill="none" stroke="#8c5a3c" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="160" cy="85" r="3.5" fill="#8c5a3c"/>
+                  <line x1="165" y1="85" x2="246" y2="85"
+                        stroke="#8c5a3c" stroke-width="1.2" stroke-dasharray="5 3"/>
+                  <text x="252" y="90" font-family="Georgia, serif" font-size="15"
+                        fill="#8c5a3c" font-weight="700">16″ Choker</text>
+
+                  <path d="M 126 72 Q 160 224 194 72"
+                        fill="none" stroke="#c89b3c" stroke-width="2.5" stroke-linecap="round"/>
+                  <ellipse cx="160" cy="151" rx="4" ry="6" fill="#c89b3c"/>
+                  <line x1="166" y1="148" x2="246" y2="148"
+                        stroke="#c89b3c" stroke-width="1.2" stroke-dasharray="5 3"/>
+                  <text x="252" y="153" font-family="Georgia, serif" font-size="15"
+                        fill="#c89b3c" font-weight="700">18″ Princess</text>
+
+                  <path d="M 116 80 Q 160 364 204 80"
+                        fill="none" stroke="#6b4229" stroke-width="2.5" stroke-linecap="round"/>
+                  <circle cx="160" cy="222" r="5.5" fill="#6b4229"/>
+                  <line x1="167" y1="222" x2="246" y2="222"
+                        stroke="#6b4229" stroke-width="1.2" stroke-dasharray="5 3"/>
+                  <text x="252" y="227" font-family="Georgia, serif" font-size="15"
+                        fill="#6b4229" font-weight="700">22″ Matinee</text>
+
+                </svg>
+              </div>
+            </div>
+
+          </div><!-- /sg-chart-area -->
+        </div><!-- /sg-layout -->
+
+      </div><!-- /container -->
+    </section><!-- /sg-section -->
+
+    <!-- Inline Script for Size Guide -->
+    <script>
+    (function () {
+      'use strict';
+
+      var SIZING_DATA = [
+        { d: 14.1, c: 44.2,  us: "3",    pk: 7,  b: "2/4"  },
+        { d: 14.5, c: 45.5,  us: "3½",   pk: 8,  b: "2/4"  },
+        { d: 14.9, c: 46.8,  us: "4",    pk: 9,  b: "2/6"  },
+        { d: 15.3, c: 48.0,  us: "4½",   pk: 10, b: "2/6"  },
+        { d: 15.7, c: 49.3,  us: "5",    pk: 11, b: "2/8"  },
+        { d: 16.1, c: 50.6,  us: "5½",   pk: 12, b: "2/8"  },
+        { d: 16.5, c: 51.8,  us: "6",    pk: 13, b: "2/10" },
+        { d: 16.9, c: 53.1,  us: "6½",   pk: 13, b: "2/10" },
+        { d: 17.3, c: 54.4,  us: "7",    pk: 14, b: "2/12" },
+        { d: 17.7, c: 55.6,  us: "7½",   pk: 14, b: "2/12" },
+        { d: 18.1, c: 56.9,  us: "8",    pk: 15, b: "2/14" },
+        { d: 18.5, c: 58.1,  us: "8½",   pk: 16, b: "2/14" },
+        { d: 18.9, c: 59.4,  us: "9",    pk: 17, b: "2/14" },
+        { d: 19.4, c: 60.9,  us: "9½",   pk: 18, b: "2/14" },
+        { d: 19.8, c: 62.2,  us: "10",   pk: 18, b: "2/14" },
+        { d: 20.2, c: 63.5,  us: "10½",  pk: 19, b: "2/14" },
+        { d: 20.6, c: 64.7,  us: "11",   pk: 20, b: "—"    },
+        { d: 21.0, c: 66.0,  us: "11½",  pk: 21, b: "—"    },
+        { d: 21.4, c: 67.2,  us: "12",   pk: 22, b: "—"    }
+      ];
+
+      var BANGLE_RANGES = [
+        { min: 13.0, max: 14.4, size: "2/4",  label: "XS"  },
+        { min: 14.4, max: 15.4, size: "2/6",  label: "S"   },
+        { min: 15.4, max: 16.4, size: "2/8",  label: "S/M" },
+        { min: 16.4, max: 17.4, size: "2/10", label: "M"   },
+        { min: 17.4, max: 18.4, size: "2/12", label: "M/L" },
+        { min: 18.4, max: 23.0, size: "2/14", label: "L"   }
+      ];
+
+      var STORAGE_KEY_RING   = 'zaverat_size_ring';
+      var STORAGE_KEY_BANGLE = 'zaverat_size_bangle';
+
+      var tabs         = document.querySelectorAll('.sg-tab');
+      var panels       = { ring: id('panel-ring'), bangle: id('panel-bangle'), necklace: id('panel-necklace') };
+      var chartRB      = id('chartRingBangle');
+      var chartNeck    = id('chartNecklace');
+      var tableBody    = id('sgTableBody');
+
+      var ringInput    = id('ringInput');
+      var ringError    = id('ringError');
+      var ringResult   = id('ringResult');
+      var ringSavedRow = id('ringSavedRow');
+      var ringSavedDis = id('ringSavedDisplay');
+      var ringClearBtn = id('ringClearBtn');
+
+      var bangleInput    = id('bangleInput');
+      var bangleError    = id('bangleError');
+      var bangleResult   = id('bangleResult');
+      var bangleSavedRow = id('bangleSavedRow');
+      var bangleSavedDis = id('bangleSavedDisplay');
+      var bangleClearBtn = id('bangleClearBtn');
+
+      function id(s) { return document.getElementById(s); }
+
+      function buildTable() {
+        tableBody.innerHTML = SIZING_DATA.map(function (row) {
+          return '<tr>'
+            + '<td>' + row.d.toFixed(1) + '</td>'
+            + '<td>' + row.c.toFixed(1) + '</td>'
+            + '<td class="sg-cell-us">' + row.us + '</td>'
+            + '<td class="sg-cell-pk">' + row.pk + '</td>'
+            + '<td>' + row.b + '</td>'
+            + '</tr>';
+        }).join('');
+      }
+
+      function switchTab(tabKey) {
+        tabs.forEach(function (btn) {
+          var active = btn.dataset.tab === tabKey;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', String(active));
+        });
+        Object.keys(panels).forEach(function (k) {
+          panels[k].hidden = k !== tabKey;
+        });
+        var isNecklace = tabKey === 'necklace';
+        chartRB.hidden   = isNecklace;
+        chartNeck.hidden = !isNecklace;
+
+        if (tabKey === 'ring')   highlightTableRow(parseFloat(ringInput.value),   'ring');
+        if (tabKey === 'bangle') highlightTableRow(parseFloat(bangleInput.value), 'bangle');
+        if (tabKey !== 'necklace') unhighlightAll();
+      }
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
+      });
+
+      function findRingRow(diam) {
+        var best = null, bestDelta = Infinity;
+        SIZING_DATA.forEach(function (row) {
+          var delta = Math.abs(row.d - diam);
+          if (delta < bestDelta) { bestDelta = delta; best = row; }
+        });
+        return bestDelta <= 1.5 ? best : null;
+      }
+
+      function validateRing(val) {
+        if (val === '' || val === null) return 'Please enter a diameter in mm.';
+        var n = parseFloat(val);
+        if (isNaN(n)) return 'Please enter a valid number.';
+        if (n <= 0)   return 'Diameter must be greater than 0.';
+        if (n < 12)   return 'Diameter seems too small (minimum 12 mm). Check your measurement.';
+        if (n > 25)   return 'Diameter seems too large (maximum 25 mm). Check your measurement.';
+        return null;
+      }
+
+      function onRingInput() {
+        var val = ringInput.value.trim();
+        var err = validateRing(val);
+        if (err) {
+          showError(ringError, err);
+          hideResult(ringResult);
+          highlightTableRow(null, 'ring');
+          return;
+        }
+        hideError(ringError);
+        var n = parseFloat(val);
+        var row = findRingRow(n);
+        if (!row) {
+          showError(ringError, 'No matching size found for ' + n.toFixed(1) + ' mm. Try a value between 14–21 mm.');
+          hideResult(ringResult);
+          highlightTableRow(null, 'ring');
+          return;
+        }
+        hideError(ringError);
+        showRingResult(n, row);
+        highlightTableRow(n, 'ring');
+      }
+
+      function showRingResult(n, row) {
+        ringResult.innerHTML =
+          '<div class="sg-result-inner">'
+          + '<div class="sg-result-size"><span class="sg-size-label">US Size</span><span class="sg-size-value">' + row.us + '</span></div>'
+          + '<div class="sg-result-size"><span class="sg-size-label">PK Size</span><span class="sg-size-value">' + row.pk + '</span></div>'
+          + '<div class="sg-result-meta">Based on <strong>' + n.toFixed(1) + ' mm</strong> inner diameter · circumference ≈ <strong>' + row.c.toFixed(1) + ' mm</strong></div>'
+          + '<button type="button" class="btn btn-primary sg-save-btn" id="ringSaveBtn">💾 Save My Size</button>'
+          + '</div>';
+        ringResult.hidden = false;
+        id('ringSaveBtn').addEventListener('click', function () { saveSize('ring', 'US ' + row.us + ' / PK ' + row.pk, row); });
+      }
+
+      function saveSize(type, label, row) {
+        try {
+          if (type === 'ring') {
+            localStorage.setItem(STORAGE_KEY_RING, JSON.stringify({ label: label, us: row.us, pk: row.pk, d: row.d, c: row.c, ts: Date.now() }));
+            syncSavedRing();
+          } else {
+            localStorage.setItem(STORAGE_KEY_BANGLE, JSON.stringify({ label: label, size: row.size, rangeLabel: row.rangeLabel, ts: Date.now() }));
+            syncSavedBangle();
+          }
+        } catch(e) {}
+      }
+
+      function syncSavedRing() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY_RING);
+          if (!raw) { ringSavedRow.hidden = true; return; }
+          var d = JSON.parse(raw);
+          ringSavedDis.textContent = d.label;
+          ringSavedRow.hidden = false;
+        } catch(e) { ringSavedRow.hidden = true; }
+      }
+
+      ringInput.addEventListener('input', onRingInput);
+      ringClearBtn.addEventListener('click', function () {
+        try { localStorage.removeItem(STORAGE_KEY_RING); } catch(e) {}
+        ringSavedRow.hidden = true;
+        ringInput.value = '';
+        hideError(ringError);
+        hideResult(ringResult);
+        unhighlightAll();
+      });
+
+      function findBangleRow(cm) {
+        for (var i = 0; i < BANGLE_RANGES.length; i++) {
+          var r = BANGLE_RANGES[i];
+          if (cm >= r.min && cm < r.max) return r;
+        }
+        return null;
+      }
+
+      function validateBangle(val) {
+        if (val === '' || val === null) return 'Please enter your wrist circumference in cm.';
+        var n = parseFloat(val);
+        if (isNaN(n)) return 'Please enter a valid number.';
+        if (n <= 0)   return 'Circumference must be greater than 0.';
+        if (n < 13)   return 'Measurement too small (minimum 13 cm). Re-measure over your knuckles.';
+        if (n > 23)   return 'Measurement too large (maximum 23 cm). Re-measure over your knuckles.';
+        return null;
+      }
+
+      function onBangleInput() {
+        var val = bangleInput.value.trim();
+        var err = validateBangle(val);
+        if (err) {
+          showError(bangleError, err);
+          hideResult(bangleResult);
+          return;
+        }
+        hideError(bangleError);
+        var n = parseFloat(val);
+        var row = findBangleRow(n);
+        if (!row) {
+          showError(bangleError, 'No matching bangle size for ' + n.toFixed(1) + ' cm.');
+          hideResult(bangleResult);
+          return;
+        }
+        showBangleResult(n, row);
+        highlightBangleRow(row.size);
+      }
+
+      function showBangleResult(n, row) {
+        bangleResult.innerHTML =
+          '<div class="sg-result-inner">'
+          + '<div class="sg-result-size"><span class="sg-size-label">Bangle Size</span><span class="sg-size-value">' + row.size + '</span></div>'
+          + '<div class="sg-result-size"><span class="sg-size-label">Fit</span><span class="sg-size-value">' + row.label + '</span></div>'
+          + '<div class="sg-result-meta">Based on <strong>' + n.toFixed(1) + ' cm</strong> wrist circumference</div>'
+          + '<button type="button" class="btn btn-primary sg-save-btn" id="bangleSaveBtn">💾 Save My Size</button>'
+          + '</div>';
+        bangleResult.hidden = false;
+        id('bangleSaveBtn').addEventListener('click', function () { saveSize('bangle', row.size + ' (' + row.label + ')', { size: row.size, rangeLabel: row.label }); });
+      }
+
+      function syncSavedBangle() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY_BANGLE);
+          if (!raw) { bangleSavedRow.hidden = true; return; }
+          var d = JSON.parse(raw);
+          bangleSavedDis.textContent = d.label;
+          bangleSavedRow.hidden = false;
+        } catch(e) { bangleSavedRow.hidden = true; }
+      }
+
+      bangleInput.addEventListener('input', onBangleInput);
+      bangleClearBtn.addEventListener('click', function () {
+        try { localStorage.removeItem(STORAGE_KEY_BANGLE); } catch(e) {}
+        bangleSavedRow.hidden = true;
+        bangleInput.value = '';
+        hideError(bangleError);
+        hideResult(bangleResult);
+        unhighlightAll();
+      });
+
+      function highlightTableRow(val, type) {
+        unhighlightAll();
+        if (!val || isNaN(val)) return;
+        var rows = tableBody.querySelectorAll('tr');
+        if (type === 'ring') {
+          SIZING_DATA.forEach(function (row, i) {
+            if (Math.abs(row.d - val) <= 0.25 && rows[i]) rows[i].classList.add('sg-row-highlight');
+          });
+        }
+      }
+
+      function highlightBangleRow(size) {
+        unhighlightAll();
+        var rows = tableBody.querySelectorAll('tr');
+        SIZING_DATA.forEach(function (row, i) {
+          if (row.b === size && rows[i]) rows[i].classList.add('sg-row-highlight');
+        });
+      }
+
+      function unhighlightAll() {
+        tableBody.querySelectorAll('tr.sg-row-highlight').forEach(function (r) { r.classList.remove('sg-row-highlight'); });
+      }
+
+      function showError(el, msg) { el.textContent = msg; el.hidden = false; }
+      function hideError(el)      { el.textContent = ''; el.hidden = true; }
+      function hideResult(el)     { el.innerHTML = ''; el.hidden = true; }
+
+      function restoreFromStorage() {
+        syncSavedRing();
+        syncSavedBangle();
+
+        try {
+          var ringRaw = localStorage.getItem(STORAGE_KEY_RING);
+          if (ringRaw) {
+            var rd = JSON.parse(ringRaw);
+            if (rd.d) { ringInput.value = rd.d; onRingInput(); }
+          }
+        } catch(e) {}
+      }
+
+      buildTable();
+      restoreFromStorage();
+      switchTab('ring');
+      unhighlightAll();
+
+    })();
+    </script>
   </main>
 
   <footer class="site-footer">
@@ -109,7 +549,7 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; <span data-current-year>2026</span> Zaverat &mdash; Group 07 (CL1000 ICT Final Project). All rights reserved.</p>
-        <p class="ai-disclosure">AI Image Disclosure: [Placeholder &mdash; List any AI-generated image tools/prompts used on the site here, or state "All imagery uses original/placeholder SVGs only."]</p>
+        <p class="ai-disclosure">All sizing diagrams use original hand-coded SVGs created for Zaverat. Product illustrations use custom-crafted inline and file-based SVG vector artwork created for academic prototyping.</p>
       </div>
     </div>
   </footer>

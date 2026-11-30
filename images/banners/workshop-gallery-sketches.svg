@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <radialGradient id="gsBg2" cx="50%" cy="40%" r="65%">
+      <stop offset="0%" stop-color="#331D11"/>
+      <stop offset="70%" stop-color="#1A0E08"/>
+      <stop offset="100%" stop-color="#090503"/>
+    </radialGradient>
+    <linearGradient id="parch2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF6ED"/>
+      <stop offset="70%" stop-color="#F1E4C9"/>
+      <stop offset="100%" stop-color="#DECCA8"/>
+    </linearGradient>
+    <linearGradient id="goldInk" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0CC"/>
+      <stop offset="50%" stop-color="#C29963"/>
+      <stop offset="100%" stop-color="#7B4C1E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#gsBg2)"/>
+  <rect x="20" y="20" width="760" height="560" fill="none" stroke="#C29963" stroke-width="0.8" opacity="0.3"/>
+
+  <!-- Leather-bound Jeweller Sketchbook Open -->
+  <g transform="translate(100, 80)">
+    <!-- Book Shadow -->
+    <rect x="-10" y="-10" width="620" height="460" rx="8" fill="#000" opacity="0.6"/>
+    <!-- Dark Leather Cover Rim -->
+    <rect x="-6" y="-6" width="612" height="452" rx="6" fill="#3D2111" stroke="#5E3A24" stroke-width="2"/>
+    <!-- Left Page -->
+    <path d="M0 0 L295 0 L295 440 L0 440 Z" fill="url(#parch2)"/>
+    <!-- Book Spine Gutter -->
+    <rect x="295" y="0" width="10" height="440" fill="#CCA875" opacity="0.7"/>
+    <!-- Right Page -->
+    <path d="M305 0 L600 0 L600 440 L305 440 Z" fill="url(#parch2)"/>
+
+    <!-- Left Page Content: Architectural Motif & Floral Filigree Study -->
+    <g transform="translate(145, 210)">
+      <circle cx="0" cy="-40" r="70" fill="none" stroke="#5E3A24" stroke-width="1.2"/>
+      <circle cx="0" cy="-40" r="50" fill="none" stroke="#C29963" stroke-width="1.8" stroke-dasharray="4,2"/>
+      <!-- Paisley (Kalka) Motif Drawing -->
+      <path d="M0 30 C-40 0 -40 -60 0 -90 C40 -60 30 -10 10 10 C0 25 -10 35 0 30" fill="none" stroke="#5E3A24" stroke-width="2"/>
+      <!-- Gouache color wash -->
+      <path d="M0 25 C-32 5 -32 -50 0 -80 C32 -50 25 -10 8 8 Z" fill="#C29963" opacity="0.35"/>
+      <circle cx="0" cy="-35" r="8" fill="#5E3A24"/>
+      <!-- Annotation script -->
+      <text x="0" y="110" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="11" fill="#5C4E44" font-style="italic">Chased 22k Kundan Collar Profile</text>
+      <text x="0" y="130" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="9" fill="#8C796B">Scale 1:1 · Bench Prototype A-4</text>
+    </g>
+
+    <!-- Right Page Content: Technical Choker Elevation & Stone Layout -->
+    <g transform="translate(450, 160)">
+      <text x="0" y="-40" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="12" fill="#5E3A24" font-weight="bold">HEIRLOOM CHOKER LINK SPEC</text>
+      <!-- Articulated links technical layout -->
+      <g transform="translate(-100, 20)">
+        <rect x="0" y="0" width="45" height="55" rx="4" fill="none" stroke="#5E3A24" stroke-width="1.5"/>
+        <circle cx="22" cy="27" r="14" fill="#139655" opacity="0.8" stroke="#5E3A24" stroke-width="1"/>
+      </g>
+      <g transform="translate(-40, 20)">
+        <rect x="0" y="0" width="45" height="55" rx="4" fill="none" stroke="#5E3A24" stroke-width="1.5"/>
+        <circle cx="22" cy="27" r="14" fill="#D90429" opacity="0.8" stroke="#5E3A24" stroke-width="1"/>
+      </g>
+      <g transform="translate(20, 20)">
+        <rect x="0" y="0" width="45" height="55" rx="4" fill="none" stroke="#5E3A24" stroke-width="1.5"/>
+        <circle cx="22" cy="27" r="14" fill="#139655" opacity="0.8" stroke="#5E3A24" stroke-width="1"/>
+      </g>
+      <g transform="translate(80, 20)">
+        <rect x="0" y="0" width="45" height="55" rx="4" fill="none" stroke="#5E3A24" stroke-width="1.5"/>
+        <circle cx="22" cy="27" r="14" fill="#D90429" opacity="0.8" stroke="#5E3A24" stroke-width="1"/>
+      </g>
+      <!-- Drop Pearl Pendants -->
+      <line x1="-77" y1="75" x2="-77" y2="105" stroke="#5E3A24" stroke-width="1"/>
+      <circle cx="-77" cy="112" r="7" fill="#FFF" stroke="#C29963" stroke-width="1"/>
+      <line x1="-17" y1="75" x2="-17" y2="115" stroke="#5E3A24" stroke-width="1"/>
+      <circle cx="-17" cy="123" r="8" fill="#FFF" stroke="#C29963" stroke-width="1"/>
+      <line x1="43" y1="75" x2="43" y2="105" stroke="#5E3A24" stroke-width="1"/>
+      <circle cx="43" cy="112" r="7" fill="#FFF" stroke="#C29963" stroke-width="1"/>
+      <line x1="103" y1="75" x2="103" y2="95" stroke="#5E3A24" stroke-width="1"/>
+      <circle cx="103" cy="102" r="6" fill="#FFF" stroke="#C29963" stroke-width="1"/>
+
+      <!-- Measurement lines -->
+      <line x1="-100" y1="10" x2="125" y2="10" stroke="#C29963" stroke-width="0.8"/>
+      <text x="12" y="5" text-anchor="middle" font-family="'Palatino Linotype', serif" font-size="9" fill="#5E3A24">120 mm Total Width</text>
+    </g>
+
+    <!-- Vintage Dip Pen Across Page -->
+    <g transform="translate(420, 390) rotate(-18)">
+      <polygon points="-4,0 0,-18 4,0 2,160 -2,160" fill="#2A150A"/>
+      <polygon points="-4,0 0,-25 4,0" fill="url(#goldInk)" stroke="#4A2800" stroke-width="0.8"/>
+      <line x1="0" y1="-25" x2="0" y2="-5" stroke="#1A0A00" stroke-width="0.8"/>
+    </g>
+  </g>
+
+  <!-- Title Overlay Plaque -->
+  <g transform="translate(50, 60)">
+    <text font-family="'Palatino Linotype', serif" font-size="14" fill="#C29963" letter-spacing="3">DESIGN DRAFTING &amp; SCHEMATICS</text>
+  </g>
+</svg>

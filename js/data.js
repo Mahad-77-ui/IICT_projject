@@ -24,7 +24,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-01",
       badge: "Bestseller",
-      image: "https://images.unsplash.com/photo-1616539327427-2b5c1e9f5c6a?auto=format&fit=crop&w=400",
+      image: "images/banners/about-hero-jewellery.jpg",
       description: "Hand-set kundan choker crafted in Lahore using traditional foil-backing techniques and freshwater pearl drops."
     },
     {
@@ -40,7 +40,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-02",
       badge: "Handmade",
-      image: "https://images.unsplash.com/photo-1587313526284-6a6b6c1b2c5a?auto=format&fit=crop&w=400",
+      image: "images/products/lahori-jhumka.jpg",
       description: "Lightweight bell-shaped sterling silver jhumkas finished with hand-strung pearl ghungroo drops."
     },
     {
@@ -56,7 +56,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-03",
       badge: "Limited",
-      image: "https://images.unsplash.com/photo-1517949904318-8af41c6e28ae?auto=format&fit=crop&w=400",
+      image: "images/products/chitrali-cuff.jpg",
       description: "Adjustable open hammered brass cuff featuring hand-twisted wire filigree and a turquoise cabochon centre."
     },
     {
@@ -72,7 +72,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-02",
       badge: "New",
-      image: "https://images.unsplash.com/photo-1497981150639-0c7c8b793995?auto=format&fit=crop&w=400",
+      image: "images/products/sufi-signet-ring.jpg",
       description: "Hand-engraved sterling silver signet band set with a matte black onyx stone and subtle gold bezel accents."
     },
     {
@@ -88,7 +88,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-01",
       badge: "Heirloom",
-      image: "images/products/swat-emerald-necklace.svg",
+      image: "images/banners/about-heritage-craft.jpg",
       description: "Faceted Swat valley emerald suspended from a fine 18k gold vermeil chain with delicate pearl side accents."
     },
     {
@@ -104,7 +104,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-02",
       badge: "Classic",
-      image: "images/products/pearl-elegance.svg",
+      image: "images/products/pearl-elegance.jpg",
       description: "Luminous freshwater pearls paired with a hand-formed gold vermeil filigree medallion and teardrop centre."
     },
     {
@@ -120,7 +120,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-03",
       badge: "Artisan Pick",
-      image: "images/products/multani-chandbali.svg",
+      image: "images/products/multani-chandbali.jpg",
       description: "Crescent chandbali earrings cast in warm antique brass with carnelian cabochons and ivory pearl fringe."
     },
     {
@@ -136,7 +136,7 @@ window.ZAVERAT_DATA = {
       inStock: false,
       artisanId: "art-02",
       badge: "Small Batch",
-      image: "images/products/hunza-lapis-bangle.svg",
+      image: "images/products/chitrali-cuff.jpg",
       description: "Hand-forged 925 silver bangle inlaid with deep ultramarine lapis lazuli stations speckled with natural pyrite."
     },
     {
@@ -152,7 +152,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-01",
       badge: "Signature",
-      image: "images/products/shalimar-ruby-kangan.svg",
+      image: "images/products/chitrali-cuff.jpg",
       description: "Traditional Mughal-inspired gold vermeil kangan adorned with oval ruby cabochons and fine gold granulation."
     },
     {
@@ -168,7 +168,7 @@ window.ZAVERAT_DATA = {
       inStock: true,
       artisanId: "art-03",
       badge: "Everyday",
-      image: "images/products/ziarat-garnet-ring.svg",
+      image: "images/products/ziarat-garnet-ring.jpg",
       description: "Hand-pierced antique brass filigree crown ring showcasing a deep wine-red almandine garnet centrepiece."
     }
   ],
